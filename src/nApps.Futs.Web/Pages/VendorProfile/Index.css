@@ -1,0 +1,132 @@
+.vendor-profile-shell {
+    display: grid;
+    grid-template-columns: 260px 1fr;
+    gap: 1.25rem;
+}
+
+.vendor-profile-tabs {
+    background: var(--lpx-card-bg, var(--bs-light));
+    border: 1px solid var(--lpx-border-color, var(--bs-border-color));
+    border-radius: 0.85rem;
+    padding: 0.6rem;
+    height: fit-content;
+    position: sticky;
+    top: 1rem;
+}
+
+.vendor-profile-tabs .nav-link {
+    border-radius: 0.7rem;
+    color: var(--bs-secondary-color);
+    font-weight: 600;
+    display: flex;
+    gap: 0.55rem;
+    align-items: center;
+    text-align: left;
+    padding: 0.72rem 0.85rem;
+    transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.tab-icon {
+    width: 1.45rem;
+    height: 1.45rem;
+    border-radius: 0.38rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.8rem;
+    border: 1px solid transparent;
+}
+
+.tab-icon i {
+    text-align: center;
+    opacity: 0.92;
+}
+
+.tab-icon-company {
+    color: #0b5ed7;
+    background: rgba(13, 110, 253, 0.12);
+    border-color: rgba(13, 110, 253, 0.22);
+}
+
+.tab-icon-tax {
+    color: #0f766e;
+    background: rgba(15, 118, 110, 0.12);
+    border-color: rgba(15, 118, 110, 0.24);
+}
+
+.tab-icon-contact {
+    color: #7c3aed;
+    background: rgba(124, 58, 237, 0.12);
+    border-color: rgba(124, 58, 237, 0.24);
+}
+
+.tab-icon-location {
+    color: #dc2626;
+    background: rgba(220, 38, 38, 0.12);
+    border-color: rgba(220, 38, 38, 0.24);
+}
+
+.tab-icon-additional {
+    color: #ca8a04;
+    background: rgba(202, 138, 4, 0.12);
+    border-color: rgba(202, 138, 4, 0.24);
+}
+
+.tab-icon-notes {
+    color: #475569;
+    background: rgba(71, 85, 105, 0.12);
+    border-color: rgba(71, 85, 105, 0.24);
+}
+
+.vendor-profile-tabs .nav-link:hover {
+    background: rgba(var(--bs-primary-rgb), 0.08);
+    color: var(--bs-emphasis-color);
+    transform: translateX(2px);
+}
+
+.vendor-profile-tabs .nav-link.active {
+    background: linear-gradient(90deg, rgba(var(--bs-primary-rgb), 0.18), rgba(var(--bs-primary-rgb), 0.07));
+    color: var(--bs-primary);
+    border: 1px solid rgba(var(--bs-primary-rgb), 0.25);
+}
+
+.vendor-profile-content .tab-pane {
+    border: 1px solid var(--lpx-border-color, var(--bs-border-color));
+    border-radius: 0.85rem;
+    padding: 1.1rem 1rem;
+    background: var(--lpx-card-bg, var(--bs-body-bg));
+}
+
+.tab-title {
+    font-size: 1rem;
+    font-weight: 700;
+    margin-bottom: 0.15rem;
+}
+
+.tab-subtitle {
+    color: var(--bs-secondary-color);
+    margin-bottom: 1rem;
+}
+
+#additional-info-table input.form-control {
+    min-width: 180px;
+}
+
+@media (max-width: 991.98px) {
+    .vendor-profile-shell {
+        grid-template-columns: 1fr;
+    }
+
+    .vendor-profile-tabs {
+        position: static;
+        flex-direction: row !important;
+        overflow-x: auto;
+        white-space: nowrap;
+        gap: 0.4rem;
+    }
+
+    .vendor-profile-tabs .nav-link {
+        display: inline-flex;
+        width: auto;
+    }
+}

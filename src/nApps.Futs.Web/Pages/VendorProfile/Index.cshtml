@@ -1,0 +1,210 @@
+@page
+@using nApps.Futs.Localization
+@using nApps.Futs.Web.Pages.VendorProfile
+@using Microsoft.Extensions.Localization
+@model IndexModel
+@inject IStringLocalizer<FutsResource> L
+
+@section styles
+{
+    <abp-style src="/Pages/VendorProfile/Index.css" />
+}
+
+@section scripts
+{
+    <abp-script src="/Pages/VendorProfile/Index.js" />
+}
+
+<abp-card>
+    <abp-card-header>
+        <abp-row>
+            <abp-column size-md="_8">
+                <abp-card-title>@L["Menu:VendorProfile"]</abp-card-title>
+            </abp-column>
+            <abp-column size-md="_4" class="text-end">
+                <abp-button form="VendorProfileForm" type="submit" text="@L["Save"].Value" icon="save" button-type="Primary" />
+            </abp-column>
+        </abp-row>
+    </abp-card-header>
+    <abp-card-body>
+        <form id="VendorProfileForm" method="post">
+            <div class="vendor-profile-shell">
+                <div class="vendor-profile-tabs nav flex-column nav-pills" id="vendor-profile-tabs" role="tablist" aria-orientation="vertical">
+                    <button class="nav-link active" id="tab-company-tab" data-bs-toggle="pill" data-bs-target="#tab-company" type="button" role="tab" aria-controls="tab-company" aria-selected="true">
+                        <span class="tab-icon tab-icon-company"><i class="fa fa-building" aria-hidden="true"></i></span>
+                        @L["VendorTab:Company"]
+                    </button>
+                    <button class="nav-link" id="tab-tax-tab" data-bs-toggle="pill" data-bs-target="#tab-tax" type="button" role="tab" aria-controls="tab-tax" aria-selected="false">
+                        <span class="tab-icon tab-icon-tax"><i class="fa fa-file-invoice" aria-hidden="true"></i></span>
+                        @L["VendorTab:TaxAndRegistration"]
+                    </button>
+                    <button class="nav-link" id="tab-contact-tab" data-bs-toggle="pill" data-bs-target="#tab-contact" type="button" role="tab" aria-controls="tab-contact" aria-selected="false">
+                        <span class="tab-icon tab-icon-contact"><i class="fa fa-address-card" aria-hidden="true"></i></span>
+                        @L["VendorTab:Contact"]
+                    </button>
+                    <button class="nav-link" id="tab-location-tab" data-bs-toggle="pill" data-bs-target="#tab-location" type="button" role="tab" aria-controls="tab-location" aria-selected="false">
+                        <span class="tab-icon tab-icon-location"><i class="fa fa-map-marker-alt" aria-hidden="true"></i></span>
+                        @L["VendorTab:Location"]
+                    </button>
+                    <button class="nav-link" id="tab-additional-tab" data-bs-toggle="pill" data-bs-target="#tab-additional" type="button" role="tab" aria-controls="tab-additional" aria-selected="false">
+                        <span class="tab-icon tab-icon-additional"><i class="fa fa-list" aria-hidden="true"></i></span>
+                        @L["VendorTab:AdditionalInfo"]
+                    </button>
+                    <button class="nav-link" id="tab-notes-tab" data-bs-toggle="pill" data-bs-target="#tab-notes" type="button" role="tab" aria-controls="tab-notes" aria-selected="false">
+                        <span class="tab-icon tab-icon-notes"><i class="fa fa-sticky-note" aria-hidden="true"></i></span>
+                        @L["VendorTab:Notes"]
+                    </button>
+                </div>
+
+                <div class="vendor-profile-content tab-content" id="vendor-profile-tabs-content">
+                    <div class="tab-pane fade show active" id="tab-company" role="tabpanel" aria-labelledby="tab-company-tab" tabindex="0">
+                        <h6 class="tab-title">@L["VendorTab:Company"]</h6>
+                        <p class="tab-subtitle">@L["VendorTab:CompanyHelp"]</p>
+
+                        <abp-row>
+                            <abp-column size-md="_4">
+                                <abp-input asp-for="VendorProfile.VendorCode" label="@L["VendorCode"]" />
+                            </abp-column>
+                            <abp-column size-md="_4">
+                                <abp-input asp-for="VendorProfile.LegalName" label="@L["LegalName"]" />
+                            </abp-column>
+                            <abp-column size-md="_4">
+                                <abp-input asp-for="VendorProfile.DisplayName" label="@L["DisplayName"]" />
+                            </abp-column>
+                        </abp-row>
+
+                        <abp-row>
+                            <abp-column size-md="_4">
+                                <abp-input asp-for="VendorProfile.BusinessType" label="@L["BusinessType"]" />
+                            </abp-column>
+                            <abp-column size-md="_8">
+                                <abp-input asp-for="VendorProfile.Website" label="@L["Website"]" />
+                            </abp-column>
+                        </abp-row>
+                    </div>
+
+                    <div class="tab-pane fade" id="tab-tax" role="tabpanel" aria-labelledby="tab-tax-tab" tabindex="0">
+                        <h6 class="tab-title">@L["VendorTab:TaxAndRegistration"]</h6>
+                        <p class="tab-subtitle">@L["VendorTab:TaxAndRegistrationHelp"]</p>
+
+                        <abp-row>
+                            <abp-column size-md="_6">
+                                <abp-input asp-for="VendorProfile.RegistrationNumber" label="@L["RegistrationNumber"]" />
+                            </abp-column>
+                            <abp-column size-md="_6">
+                                <abp-input asp-for="VendorProfile.GSTNumber" label="@L["GSTNumber"]" />
+                            </abp-column>
+                        </abp-row>
+
+                        <abp-row>
+                            <abp-column size-md="_6">
+                                <abp-input asp-for="VendorProfile.PANNumber" label="@L["PANNumber"]" />
+                            </abp-column>
+                            <abp-column size-md="_6">
+                                <abp-input asp-for="VendorProfile.TaxIdentificationNumber" label="@L["TaxIdentificationNumber"]" />
+                            </abp-column>
+                        </abp-row>
+                    </div>
+
+                    <div class="tab-pane fade" id="tab-contact" role="tabpanel" aria-labelledby="tab-contact-tab" tabindex="0">
+                        <h6 class="tab-title">@L["VendorTab:Contact"]</h6>
+                        <p class="tab-subtitle">@L["VendorTab:ContactHelp"]</p>
+
+                        <abp-row>
+                            <abp-column size-md="_4">
+                                <abp-input asp-for="VendorProfile.Email" label="@L["Email"]" />
+                            </abp-column>
+                            <abp-column size-md="_4">
+                                <abp-input asp-for="VendorProfile.Phone" label="@L["Phone"]" />
+                            </abp-column>
+                            <abp-column size-md="_4">
+                                <abp-input asp-for="VendorProfile.AlternatePhone" label="@L["AlternatePhone"]" />
+                            </abp-column>
+                        </abp-row>
+
+                        <abp-row>
+                            <abp-column size-md="_6">
+                                <abp-input asp-for="VendorProfile.PrimaryContactId" label="@L["PrimaryContactId"]" />
+                            </abp-column>
+                        </abp-row>
+                    </div>
+
+                    <div class="tab-pane fade" id="tab-location" role="tabpanel" aria-labelledby="tab-location-tab" tabindex="0">
+                        <h6 class="tab-title">@L["VendorTab:Location"]</h6>
+                        <p class="tab-subtitle">@L["VendorTab:LocationHelp"]</p>
+
+                        <abp-row>
+                            <abp-column size-md="_4">
+                                <abp-input asp-for="VendorProfile.Country" label="@L["Country"]" />
+                            </abp-column>
+                            <abp-column size-md="_4">
+                                <abp-input asp-for="VendorProfile.State" label="@L["State"]" />
+                            </abp-column>
+                            <abp-column size-md="_4">
+                                <abp-input asp-for="VendorProfile.City" label="@L["City"]" />
+                            </abp-column>
+                        </abp-row>
+
+                        <abp-row>
+                            <abp-column size-md="_12">
+                                <label asp-for="VendorProfile.Location" class="form-label">@L["Location"]</label>
+                                <textarea asp-for="VendorProfile.Location" rows="4" class="form-control"></textarea>
+                                <span asp-validation-for="VendorProfile.Location" class="text-danger"></span>
+                            </abp-column>
+                        </abp-row>
+
+                        <abp-row>
+                            <abp-column size-md="_3">
+                                <abp-input asp-for="VendorProfile.Latitude" label="@L["Latitude"]" />
+                            </abp-column>
+                            <abp-column size-md="_3">
+                                <abp-input asp-for="VendorProfile.Longitude" label="@L["Longitude"]" />
+                            </abp-column>
+                            <abp-column size-md="_3">
+                                <abp-input asp-for="VendorProfile.Timezone" label="@L["Timezone"]" />
+                            </abp-column>
+                            <abp-column size-md="_3">
+                                <abp-input asp-for="VendorProfile.Currency" label="@L["Currency"]" />
+                            </abp-column>
+                        </abp-row>
+                    </div>
+
+                    <div class="tab-pane fade" id="tab-additional" role="tabpanel" aria-labelledby="tab-additional-tab" tabindex="0">
+                        <h6 class="tab-title">@L["VendorTab:AdditionalInfo"]</h6>
+                        <p class="tab-subtitle">@L["VendorTab:AdditionalInfoHelp"]</p>
+
+                        <input type="hidden" asp-for="VendorProfile.AdditionalInfoJson" id="AdditionalInfoJson" />
+
+                        <div class="table-responsive">
+                            <table class="table align-middle" id="additional-info-table">
+                                <thead>
+                                    <tr>
+                                        <th>@L["AdditionalInfoKey"]</th>
+                                        <th>@L["AdditionalInfoValue"]</th>
+                                        <th class="text-end">@L["Actions"]</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="additional-info-body" data-remove-text="@L["Remove"]"></tbody>
+                            </table>
+                        </div>
+
+                        <abp-button id="AddAdditionalInfoRowButton" type="button" text="@L["AddAttribute"].Value" icon="plus" button-type="Outline_Primary" />
+                    </div>
+
+                    <div class="tab-pane fade" id="tab-notes" role="tabpanel" aria-labelledby="tab-notes-tab" tabindex="0">
+                        <h6 class="tab-title">@L["VendorTab:Notes"]</h6>
+                        <p class="tab-subtitle">@L["VendorTab:NotesHelp"]</p>
+
+                        <abp-row>
+                            <abp-column>
+                                <label asp-for="VendorProfile.Remarks" class="form-label">@L["Remarks"]</label>
+                                <textarea asp-for="VendorProfile.Remarks" rows="7" class="form-control"></textarea>
+                                <span asp-validation-for="VendorProfile.Remarks" class="text-danger"></span>
+                            </abp-column>
+                        </abp-row>
+                    </div>
+                </div>
+            </div>
+        </form>
+    </abp-card-body>
+</abp-card>

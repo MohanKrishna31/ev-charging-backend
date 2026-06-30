@@ -20,6 +20,12 @@ public class FutsPermissionDefinitionProvider : PermissionDefinitionProvider
         authorsPermission.AddChild(FutsPermissions.Authors.Create, L("Permission:Authors.Create"));
         authorsPermission.AddChild(FutsPermissions.Authors.Edit, L("Permission:Authors.Edit"));
         authorsPermission.AddChild(FutsPermissions.Authors.Delete, L("Permission:Authors.Delete"));
+
+        myGroup.AddPermission(
+            FutsPermissions.VendorProfile.Manage,
+            L("Permission:VendorProfile.Manage"),
+            multiTenancySide: MultiTenancySides.Tenant
+        );
         //Define your own permissions here. Example:
         //myGroup.AddPermission(FutsPermissions.MyPermission1, L("Permission:MyPermission1"));
     }

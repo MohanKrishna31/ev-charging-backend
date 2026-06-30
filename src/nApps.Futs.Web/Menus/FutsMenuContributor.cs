@@ -30,6 +30,16 @@ public class FutsMenuContributor : IMenuContributor
                 order: 1
             )
         );
+
+        context.Menu.AddItem(
+            new ApplicationMenuItem(
+                FutsMenus.VendorProfile,
+                l["Menu:VendorProfile"],
+                "~/VendorProfile",
+                icon: "fa fa-building",
+                order: 2
+            ).RequirePermissions(FutsPermissions.VendorProfile.Manage)
+        );
         //Administration
         var administration = context.Menu.GetAdministration();
         administration.Order = 6;
