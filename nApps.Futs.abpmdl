@@ -1,0 +1,118 @@
+{
+  "template": "app",
+  "imports": {
+    "Volo.Abp.LeptonXLiteTheme": {
+      "version": "5.4.1",
+      "isInstalled": true,
+      "creationTime": "06/30/2026 03:16:00 +00:00"
+    },
+    "Volo.Abp.Account": {
+      "version": "10.4.1",
+      "isInstalled": true,
+      "creationTime": "06/30/2026 03:16:00 +00:00"
+    },
+    "Volo.Abp.OpenIddict": {
+      "version": "10.4.1",
+      "isInstalled": true,
+      "creationTime": "06/30/2026 03:16:00 +00:00"
+    },
+    "Volo.Abp.Identity": {
+      "version": "10.4.1",
+      "isInstalled": true,
+      "creationTime": "06/30/2026 03:16:00 +00:00"
+    },
+    "Volo.Abp.TenantManagement": {
+      "version": "10.4.1",
+      "isInstalled": true,
+      "creationTime": "06/30/2026 03:16:00 +00:00"
+    },
+    "Volo.Abp.SettingManagement": {
+      "version": "10.4.1",
+      "isInstalled": true,
+      "creationTime": "06/30/2026 03:16:00 +00:00"
+    },
+    "Volo.Abp.PermissionManagement": {
+      "version": "10.4.1",
+      "isInstalled": true,
+      "creationTime": "06/30/2026 03:16:00 +00:00"
+    },
+    "Volo.Abp.FeatureManagement": {
+      "version": "10.4.1",
+      "isInstalled": true,
+      "creationTime": "06/30/2026 03:16:00 +00:00"
+    },
+    "Volo.Abp.BlobStoring.Database": {
+      "version": "10.4.1",
+      "isInstalled": true,
+      "creationTime": "06/30/2026 03:16:00 +00:00"
+    }
+  },
+  "folders": {
+    "items": {
+      "src": {},
+      "test": {}
+    }
+  },
+  "packages": {
+    "nApps.Futs.Application": {
+      "path": "src/nApps.Futs.Application/nApps.Futs.Application.abppkg",
+      "folder": "src"
+    },
+    "nApps.Futs.Application.Tests": {
+      "path": "test/nApps.Futs.Application.Tests/nApps.Futs.Application.Tests.abppkg",
+      "folder": "test"
+    },
+    "nApps.Futs.MongoDB": {
+      "path": "src/nApps.Futs.MongoDB/nApps.Futs.MongoDB.abppkg",
+      "folder": "src"
+    },
+    "nApps.Futs.MongoDB.Tests": {
+      "path": "test/nApps.Futs.MongoDB.Tests/nApps.Futs.MongoDB.Tests.abppkg",
+      "folder": "test"
+    },
+    "nApps.Futs.Domain.Shared": {
+      "path": "src/nApps.Futs.Domain.Shared/nApps.Futs.Domain.Shared.abppkg",
+      "folder": "src"
+    },
+    "nApps.Futs.Application.Contracts": {
+      "path": "src/nApps.Futs.Application.Contracts/nApps.Futs.Application.Contracts.abppkg",
+      "folder": "src"
+    },
+    "nApps.Futs.HttpApi": {
+      "path": "src/nApps.Futs.HttpApi/nApps.Futs.HttpApi.abppkg",
+      "folder": "src"
+    },
+    "nApps.Futs.HttpApi.Client": {
+      "path": "src/nApps.Futs.HttpApi.Client/nApps.Futs.HttpApi.Client.abppkg",
+      "folder": "src"
+    },
+    "nApps.Futs.Web": {
+      "path": "src/nApps.Futs.Web/nApps.Futs.Web.abppkg",
+      "folder": "src"
+    },
+    "nApps.Futs.Web.Tests": {
+      "path": "test/nApps.Futs.Web.Tests/nApps.Futs.Web.Tests.abppkg",
+      "folder": "test"
+    },
+    "nApps.Futs.TestBase": {
+      "path": "test/nApps.Futs.TestBase/nApps.Futs.TestBase.abppkg",
+      "folder": "test"
+    },
+    "nApps.Futs.Domain.Tests": {
+      "path": "test/nApps.Futs.Domain.Tests/nApps.Futs.Domain.Tests.abppkg",
+      "folder": "test"
+    },
+    "nApps.Futs.HttpApi.Client.ConsoleTestApp": {
+      "path": "test/nApps.Futs.HttpApi.Client.ConsoleTestApp/nApps.Futs.HttpApi.Client.ConsoleTestApp.abppkg",
+      "folder": "test"
+    },
+    "nApps.Futs.DbMigrator": {
+      "path": "src/nApps.Futs.DbMigrator/nApps.Futs.DbMigrator.abppkg",
+      "folder": "src"
+    },
+    "nApps.Futs.Domain": {
+      "path": "src/nApps.Futs.Domain/nApps.Futs.Domain.abppkg",
+      "folder": "src"
+    }
+  }
+}
