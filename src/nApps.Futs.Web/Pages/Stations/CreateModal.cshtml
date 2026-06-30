@@ -1,0 +1,152 @@
+@page
+@using Microsoft.Extensions.Localization
+@using nApps.Futs.Localization
+@using nApps.Futs.Web.Pages.Stations
+@using Volo.Abp.AspNetCore.Mvc.UI.Bootstrap.TagHelpers.Modal
+@model CreateModalModel
+@inject IStringLocalizer<FutsResource> L
+@{
+    Layout = null;
+}
+
+<link rel="stylesheet" href="/Pages/Stations/StationForm.css" />
+
+<form id="CreateStationForm" asp-page="/Stations/CreateModal" method="post" enctype="multipart/form-data" class="station-form-shell">
+    <abp-modal size="Large">
+        <abp-modal-header title="@L["NewStation"].Value"></abp-modal-header>
+        <abp-modal-body>
+            <div class="station-step-tabs" data-station-tabs>
+                <button type="button" class="station-step-btn is-active" data-target="create-basic"><span class="station-step-icon"><i class="fa fa-id-card"></i></span><span class="station-step-text">Basic</span></button>
+                <button type="button" class="station-step-btn" data-target="create-location"><span class="station-step-icon"><i class="fa fa-map-location-dot"></i></span><span class="station-step-text">Location</span></button>
+                <button type="button" class="station-step-btn" data-target="create-hours"><span class="station-step-icon"><i class="fa fa-clock"></i></span><span class="station-step-text">Hours & Amenities</span></button>
+                <button type="button" class="station-step-btn" data-target="create-other-info"><span class="station-step-icon"><i class="fa fa-list-check"></i></span><span class="station-step-text">Other Info</span></button>
+                <button type="button" class="station-step-btn" data-target="create-images"><span class="station-step-icon"><i class="fa fa-images"></i></span><span class="station-step-text">Images</span></button>
+            </div>
+
+            <div class="station-step-content">
+                <div class="station-step-pane is-active" id="create-basic">
+                    <abp-row>
+                        <abp-column size-md="_6">
+                            <abp-input asp-for="Station.StationCode" />
+                        </abp-column>
+                        <abp-column size-md="_6">
+                            <abp-input asp-for="Station.Name" />
+                        </abp-column>
+                    </abp-row>
+
+                    <abp-row>
+                        <abp-column>
+                            <label asp-for="Station.ContactInfo" class="form-label">@L["ContactInfo"]</label>
+                            <textarea asp-for="Station.ContactInfo" rows="3" class="form-control"></textarea>
+                            <span asp-validation-for="Station.ContactInfo" class="text-danger"></span>
+                        </abp-column>
+                    </abp-row>
+
+                    <abp-row>
+                        <abp-column size-md="_6">
+                            <abp-select asp-for="Station.Status" />
+                        </abp-column>
+                    </abp-row>
+                </div>
+
+                <div class="station-step-pane" id="create-location">
+                    <abp-row>
+                        <abp-column>
+                            <label asp-for="Station.Address" class="form-label">@L["Address"]</label>
+                            <textarea asp-for="Station.Address" rows="3" class="form-control"></textarea>
+                            <span asp-validation-for="Station.Address" class="text-danger"></span>
+                        </abp-column>
+                    </abp-row>
+
+                    <abp-row>
+                        <abp-column size-md="_6">
+                            <abp-input asp-for="Station.Latitude" />
+                        </abp-column>
+                        <abp-column size-md="_6">
+                            <abp-input asp-for="Station.Longitude" />
+                        </abp-column>
+                    </abp-row>
+                </div>
+
+                <div class="station-step-pane" id="create-hours">
+                    <abp-row>
+                        <abp-column>
+                            <div class="station-panel">
+                                <div class="station-panel-title">@L["BusinessHours"]</div>
+                                <input type="hidden" asp-for="Station.BusinessHours" class="js-business-hours-json" />
+                                <div class="station-hours-grid js-business-hours-container"></div>
+                            </div>
+                            <span asp-validation-for="Station.BusinessHours" class="text-danger"></span>
+                        </abp-column>
+                    </abp-row>
+
+                    <abp-row>
+                        <abp-column>
+                            <div class="station-panel">
+                                <div class="station-panel-title">@L["Facilities"]</div>
+                                <input type="hidden" asp-for="Station.Facilities" class="js-facilities-json" />
+
+                                <div class="station-facilities-catalog js-facilities-catalog">
+                                    <button type="button" class="station-facility-chip" data-key="wifi" data-label="Wi-Fi" data-icon="fa-wifi"><i class="fa fa-wifi"></i>Wi-Fi</button>
+                                    <button type="button" class="station-facility-chip" data-key="parking" data-label="Parking" data-icon="fa-square-parking"><i class="fa fa-square-parking"></i>Parking</button>
+                                    <button type="button" class="station-facility-chip" data-key="restroom" data-label="Restroom" data-icon="fa-restroom"><i class="fa fa-restroom"></i>Restroom</button>
+                                    <button type="button" class="station-facility-chip" data-key="cafe" data-label="Cafe" data-icon="fa-mug-hot"><i class="fa fa-mug-hot"></i>Cafe</button>
+                                    <button type="button" class="station-facility-chip" data-key="waiting-lounge" data-label="Waiting Lounge" data-icon="fa-couch"><i class="fa fa-couch"></i>Waiting Lounge</button>
+                                    <button type="button" class="station-facility-chip" data-key="wheelchair" data-label="Wheelchair Access" data-icon="fa-wheelchair"><i class="fa fa-wheelchair"></i>Wheelchair</button>
+                                    <button type="button" class="station-facility-chip" data-key="cctv" data-label="CCTV" data-icon="fa-video"><i class="fa fa-video"></i>CCTV</button>
+                                </div>
+
+                                <div class="input-group mt-3">
+                                    <input type="text" class="form-control js-custom-facility-text" placeholder="@L["CustomAmenity"]" />
+                                    <button type="button" class="btn btn-outline-primary js-add-custom-facility">@L["AddAmenity"]</button>
+                                </div>
+
+                                <div class="station-selected-facilities js-selected-facilities"></div>
+                            </div>
+                            <span asp-validation-for="Station.Facilities" class="text-danger"></span>
+                        </abp-column>
+                    </abp-row>
+                </div>
+
+                <div class="station-step-pane" id="create-other-info">
+                    <abp-row>
+                        <abp-column>
+                            <div class="station-panel">
+                                <div class="station-panel-title">@L["OtherInfo"]</div>
+                                <input type="hidden" asp-for="Station.OtherInfoJson" class="js-other-info-json" />
+
+                                <div class="table-responsive">
+                                    <table class="table table-sm align-middle">
+                                        <thead>
+                                            <tr>
+                                                <th>@L["AdditionalInfoKey"]</th>
+                                                <th>@L["AdditionalInfoValue"]</th>
+                                                <th style="width: 96px;">@L["Actions"]</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody class="js-other-info-body"></tbody>
+                                    </table>
+                                </div>
+
+                                <abp-button type="button" button-type="Outline_Primary" icon="plus" text="@L["AddAttribute"].Value" class="js-add-other-info-row" />
+                            </div>
+                            <span asp-validation-for="Station.OtherInfoJson" class="text-danger"></span>
+                        </abp-column>
+                    </abp-row>
+                </div>
+
+                <div class="station-step-pane" id="create-images">
+                    <abp-row>
+                        <abp-column>
+                            <label asp-for="UploadedImages" class="form-label">@L["StationImages"]</label>
+                            <input asp-for="UploadedImages" type="file" multiple accept="image/*" class="form-control js-upload-images-input" />
+                            <div class="station-image-previews js-upload-image-preview"></div>
+                        </abp-column>
+                    </abp-row>
+                </div>
+            </div>
+        </abp-modal-body>
+        <abp-modal-footer buttons="@(AbpModalButtons.Cancel|AbpModalButtons.Save)"></abp-modal-footer>
+    </abp-modal>
+</form>
+

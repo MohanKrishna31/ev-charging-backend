@@ -40,6 +40,16 @@ public class FutsMenuContributor : IMenuContributor
                 order: 2
             ).RequirePermissions(FutsPermissions.VendorProfile.Manage)
         );
+
+        context.Menu.AddItem(
+            new ApplicationMenuItem(
+                FutsMenus.StationManagement,
+                l["Menu:Stations"],
+                "~/Stations",
+                icon: "fa fa-charging-station",
+                order: 3
+            ).RequirePermissions(FutsPermissions.Stations.Default)
+        );
         //Administration
         var administration = context.Menu.GetAdministration();
         administration.Order = 6;
@@ -76,6 +86,12 @@ public class FutsMenuContributor : IMenuContributor
                     l["Menu:Authors"],
                     url: "/Authors"
                 ).RequirePermissions(FutsPermissions.Authors.Default)
+            ).AddItem(
+                new ApplicationMenuItem(
+                    FutsMenus.StationManagement,
+                    l["Menu:Stations"],
+                    url: "/Stations"
+                ).RequirePermissions(FutsPermissions.Stations.Default)
             )
         );
 

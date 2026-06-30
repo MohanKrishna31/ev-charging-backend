@@ -2,6 +2,7 @@ using Riok.Mapperly.Abstractions;
 using Volo.Abp.Mapperly;
 using nApps.Futs.Authors;
 using nApps.Futs.Books;
+using nApps.Futs.Stations;
 
 namespace nApps.Futs;
 
@@ -45,4 +46,34 @@ public partial class FutsAuthorToAuthorExcelDtoMapper : MapperBase<Author, Autho
     public override partial AuthorExcelDto Map(Author source);
 
     public override partial void Map(Author source, AuthorExcelDto destination);
+}
+
+[Mapper(RequiredMappingStrategy = RequiredMappingStrategy.Target)]
+public partial class FutsStationToStationDtoMapper : MapperBase<Station, StationDto>
+{
+    [MapperIgnoreTarget(nameof(StationDto.ImageCount))]
+    public override partial StationDto Map(Station source);
+
+    [MapperIgnoreTarget(nameof(StationDto.ImageCount))]
+    public override partial void Map(Station source, StationDto destination);
+}
+
+[Mapper(RequiredMappingStrategy = RequiredMappingStrategy.Target)]
+public partial class FutsCreateUpdateStationDtoToStationMapper : MapperBase<CreateUpdateStationDto, Station>
+{
+    [MapperIgnoreTarget(nameof(Station.Images))]
+    [MapperIgnoreTarget(nameof(Station.TenantId))]
+    public override partial Station Map(CreateUpdateStationDto source);
+
+    [MapperIgnoreTarget(nameof(Station.Images))]
+    [MapperIgnoreTarget(nameof(Station.TenantId))]
+    public override partial void Map(CreateUpdateStationDto source, Station destination);
+}
+
+[Mapper(RequiredMappingStrategy = RequiredMappingStrategy.Target)]
+public partial class FutsStationImageToStationImageDtoMapper : MapperBase<StationImage, StationImageDto>
+{
+    public override partial StationImageDto Map(StationImage source);
+
+    public override partial void Map(StationImage source, StationImageDto destination);
 }

@@ -163,6 +163,9 @@ public class FutsWebModule : AbpModule
             options.Conventions.AuthorizePage("/Books/Index", FutsPermissions.Books.Default);
             options.Conventions.AuthorizePage("/Books/CreateModal", FutsPermissions.Books.Create);
             options.Conventions.AuthorizePage("/Books/EditModal", FutsPermissions.Books.Edit);
+            options.Conventions.AuthorizePage("/Stations/Index", FutsPermissions.Stations.Default);
+            options.Conventions.AuthorizePage("/Stations/CreateModal", FutsPermissions.Stations.Create);
+            options.Conventions.AuthorizePage("/Stations/EditModal", FutsPermissions.Stations.Edit);
             options.Conventions.AuthorizePage("/VendorProfile/Index", FutsPermissions.VendorProfile.Manage);
         });
     }

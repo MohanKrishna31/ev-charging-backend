@@ -6,4 +6,5 @@ public class FutsMenus
 
     public const string Home = Prefix + ".Home";
     public const string VendorProfile = Prefix + ".VendorProfile";
+    public const string StationManagement = Prefix + ".StationManagement";
 }

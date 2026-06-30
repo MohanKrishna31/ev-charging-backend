@@ -1,0 +1,65 @@
+.station-page-shell {
+    border-top: 4px solid var(--bs-primary);
+}
+
+.station-page-shell .abp-card-header,
+.station-page-shell .card-header {
+    background: linear-gradient(90deg, rgba(var(--bs-primary-rgb), 0.1), rgba(var(--bs-info-rgb), 0.05));
+}
+
+#StationsTable_wrapper .dataTables_filter,
+#StationsTable_wrapper .dataTables_length {
+    margin-bottom: 0.75rem;
+}
+
+#StationsTable {
+    border-collapse: separate !important;
+    border-spacing: 0;
+}
+
+#StationsTable thead th {
+    background: #f6f8fb;
+    color: #3a4a5b;
+    font-weight: 600;
+    border-bottom: 1px solid #dee3ea;
+    white-space: nowrap;
+}
+
+#StationsTable tbody td {
+    vertical-align: middle;
+}
+
+.station-code-badge {
+    display: inline-block;
+    border: 1px solid #d5dce6;
+    background: #f8fafc;
+    border-radius: 999px;
+    padding: 0.2rem 0.55rem;
+    font-weight: 600;
+    font-size: 0.78rem;
+}
+
+.station-status-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    border-radius: 999px;
+    padding: 0.22rem 0.62rem;
+    font-size: 0.78rem;
+    font-weight: 600;
+}
+
+.station-status-active { background: #e9f8ef; color: #157347; }
+.station-status-inactive { background: #f2f3f5; color: #57606a; }
+.station-status-maintenance { background: #fff4df; color: #9a6700; }
+.station-status-construction { background: #e8f0ff; color: #1d4ed8; }
+
+.station-image-missing {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 110px;
+    color: #6b7280;
+    background: #f3f4f6;
+    font-size: 0.82rem;
+}

@@ -1,0 +1,40 @@
+@page
+@using Microsoft.AspNetCore.Authorization
+@using Microsoft.Extensions.Localization
+@using nApps.Futs.Localization
+@using nApps.Futs.Permissions
+@using nApps.Futs.Web.Pages.Stations
+@model IndexModel
+@inject IStringLocalizer<FutsResource> L
+@inject IAuthorizationService AuthorizationService
+
+@section styles
+{
+    <abp-style src="/Pages/Stations/Index.css" />
+}
+
+@section scripts
+{
+    <abp-script src="/Pages/Stations/StationForm.js" />
+    <abp-script src="/Pages/Stations/Index.js" />
+}
+
+<abp-card>
+    <abp-card-header>
+        <abp-row>
+            <abp-column size-md="_8">
+                <abp-card-title>@L["Menu:Stations"]</abp-card-title>
+                <small class="text-muted">@L["Menu:VendorProfile"] - @L["Menu:Stations"]</small>
+            </abp-column>
+            <abp-column size-md="_4" class="text-end">
+                @if (await AuthorizationService.IsGrantedAsync(FutsPermissions.Stations.Create))
+                {
+                    <abp-button id="NewStationButton" text="@L["NewStation"].Value" icon="plus" button-type="Primary" />
+                }
+            </abp-column>
+        </abp-row>
+    </abp-card-header>
+    <abp-card-body>
+        <abp-table striped-rows="true" id="StationsTable"></abp-table>
+    </abp-card-body>
+</abp-card>

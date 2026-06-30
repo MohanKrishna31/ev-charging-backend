@@ -26,6 +26,15 @@ public class FutsPermissionDefinitionProvider : PermissionDefinitionProvider
             L("Permission:VendorProfile.Manage"),
             multiTenancySide: MultiTenancySides.Tenant
         );
+
+        var stationsPermission = myGroup.AddPermission(
+            FutsPermissions.Stations.Default,
+            L("Permission:Stations"),
+            multiTenancySide: MultiTenancySides.Tenant
+        );
+        stationsPermission.AddChild(FutsPermissions.Stations.Create, L("Permission:Stations.Create"));
+        stationsPermission.AddChild(FutsPermissions.Stations.Edit, L("Permission:Stations.Edit"));
+        stationsPermission.AddChild(FutsPermissions.Stations.Delete, L("Permission:Stations.Delete"));
         //Define your own permissions here. Example:
         //myGroup.AddPermission(FutsPermissions.MyPermission1, L("Permission:MyPermission1"));
     }
