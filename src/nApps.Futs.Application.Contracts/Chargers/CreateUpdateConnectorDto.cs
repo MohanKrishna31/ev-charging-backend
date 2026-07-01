@@ -24,5 +24,9 @@ public class CreateUpdateConnectorDto
     [StringLength(ChargerConsts.MaxConnectorTariffLength)]
     public string? Tariff { get; set; }
 
+    public string? QrPayload { get; set; }
+
+    public string? QrImageBase64 { get; set; }
+
     public ConnectorStatus Status { get; set; } = ConnectorStatus.Unknown;
 }

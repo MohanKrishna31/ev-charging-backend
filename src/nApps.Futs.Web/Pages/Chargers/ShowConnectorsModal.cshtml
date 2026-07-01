@@ -28,6 +28,7 @@
                         <th>@L["MaxPower"].Value</th>
                         <th>@L["Tariff"].Value</th>
                         <th>@L["Status"].Value</th>
+                        <th>@L["QR"].Value</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -44,13 +45,23 @@
                                 <td>@(connector.MaxPower?.ToString() ?? "-")</td>
                                 <td>@(connector.Tariff ?? "-")</td>
                                 <td>@L["Enum:ConnectorStatus." + (int)connector.Status].Value</td>
+                                <td>
+                                    @if (!string.IsNullOrEmpty(connector.QrImageBase64))
+                                    {
+                                        <img src="data:image/png;base64,@connector.QrImageBase64" alt="QR Code" style="width: 80px; height: 80px;" />
+                                    }
+                                    else
+                                    {
+                                        <span class="text-muted">-</span>
+                                    }
+                                </td>
                             </tr>
                         }
                     }
                     else
                     {
                         <tr>
-                            <td colspan="8" class="text-center text-muted">@L["NoData"].Value</td>
+                            <td colspan="9" class="text-center text-muted">@L["NoData"].Value</td>
                         </tr>
                     }
                 </tbody>

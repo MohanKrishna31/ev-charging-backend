@@ -4,6 +4,7 @@ using System.Threading.Tasks;
 using Microsoft.AspNetCore.Authorization;
 using nApps.Futs.Permissions;
 using nApps.Futs.Stations;
+using QRCoder;
 using Volo.Abp.Application.Dtos;
 using Volo.Abp.Authorization;
 using Volo.Abp.Domain.Repositories;
@@ -66,6 +67,7 @@ public class ChargerAppService : FutsAppService, IChargerAppService
         foreach (var connector in charger.Connectors)
         {
             connector.ChargerId = charger.Id;
+            PopulateQrData(charger, connector);
         }
 
         await _repository.InsertAsync(charger, autoSave: true);
@@ -100,6 +102,7 @@ public class ChargerAppService : FutsAppService, IChargerAppService
         foreach (var connector in charger.Connectors)
         {
             connector.ChargerId = charger.Id;
+            PopulateQrData(charger, connector);
         }
 
         await _repository.UpdateAsync(charger, autoSave: true);
@@ -125,6 +128,18 @@ public class ChargerAppService : FutsAppService, IChargerAppService
     private ChargerDto MapToChargerDto(Charger charger)
     {
         return ObjectMapper.Map<Charger, ChargerDto>(charger);
+    }
+
+    private void PopulateQrData(Charger charger, Connector connector)
+    {
+        var tenantId = CurrentTenant.Id?.ToString("D") ?? "host";
+        var payload = $"tenant:{tenantId};station:{charger.StationId};charger:{charger.Id};connector:{connector.ConnectorNo}";
+        connector.QrPayload = payload;
+
+        var qrGenerator = new QRCodeGenerator();
+        var qrCodeData = qrGenerator.CreateQrCode(payload, QRCodeGenerator.ECCLevel.Q);
+        var qrCode = new PngByteQRCode(qrCodeData);
+        connector.QrImageBase64 = Convert.ToBase64String(qrCode.GetGraphic(20));
     }
 
     private void EnsureTenantScopedAccess(Charger charger)

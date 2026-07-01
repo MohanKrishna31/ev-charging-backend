@@ -151,6 +151,7 @@
     "Tariff": "Tariff",
     "AddConnector": "Add Connector",
     "ShowConnectors": "Show Connectors",
+    "QR": "QR Code",
     "NoData": "No data available",
     "Enum:ConnectorType.0": "Unknown",
     "Enum:ConnectorType.1": "Type 1",

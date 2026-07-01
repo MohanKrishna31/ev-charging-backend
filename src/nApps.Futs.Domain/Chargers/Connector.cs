@@ -21,6 +21,10 @@ public class Connector
 
     public string? Tariff { get; set; }
 
+    public string? QrPayload { get; set; }
+
+    public string? QrImageBase64 { get; set; }
+
     public ConnectorStatus Status { get; set; }
 
     public Connector()
