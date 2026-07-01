@@ -1,0 +1,907 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>EV Charging CMS Dashboard</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/microsoft-signalr/8.0.7/signalr.min.js"></script>
+  <style>
+    * { box-sizing: border-box; }
+    html, body { 
+      margin: 0; 
+      padding: 0; 
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      background: #0f172a;
+      color: #e5e7eb;
+      height: 100%;
+    }
+    body { padding: 20px; background: linear-gradient(135deg, #0f172a 0%, #1a1f35 100%); overflow-x: hidden; }
+    .container { max-width: 1400px; margin: 0 auto; }
+    .header { text-align: center; margin-bottom: 40px; }
+    .header h1 { font-size: 32px; color: #06b6d4; margin-bottom: 8px; font-weight: 700; }
+    .header p { color: #94a3b8; font-size: 14px; }
+    
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 24px; margin-bottom: 40px; }
+    .grid-full { grid-column: 1 / -1; }
+    
+    .card {
+      background: rgba(15, 23, 42, 0.8);
+      border: 1px solid #334155;
+      border-radius: 16px;
+      padding: 24px;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+    }
+    
+    .card h2 {
+      margin-top: 0;
+      margin-bottom: 20px;
+      font-size: 18px;
+      color: #e5e7eb;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    
+    /* Status Bar */
+    .status-bar {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+    .status-item {
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 12px;
+      padding: 16px;
+      text-align: center;
+    }
+    .status-item .label { font-size: 12px; color: #94a3b8; }
+    .status-item .value {
+      font-size: 28px;
+      font-weight: 700;
+      color: #22c55e;
+      margin-top: 8px;
+    }
+    .status-item .value.warning { color: #f59e0b; }
+    .status-item .value.error { color: #ef4444; }
+    
+    /* Charger Cards */
+    .chargers-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 16px;
+    }
+    .charger-card {
+      background: linear-gradient(135deg, rgba(34, 197, 94, 0.1) 0%, rgba(59, 130, 246, 0.1) 100%);
+      border: 1px solid #334155;
+      border-radius: 12px;
+      padding: 20px;
+    }
+    .charger-card.online { border-color: #22c55e; }
+    .charger-card.offline { border-color: #ef4444; opacity: 0.6; }
+    
+    .charger-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+    .charger-id {
+      font-size: 16px;
+      font-weight: 700;
+      color: #06b6d4;
+    }
+    .status-badge {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 99px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .status-badge.online { background: #22c55e; color: #0f172a; }
+    .status-badge.offline { background: #ef4444; color: white; }
+    
+    .charger-info { font-size: 12px; color: #cbd5e1; line-height: 1.6; }
+    .charger-info strong { color: #e5e7eb; }
+    
+    /* Connector Status */
+    .connectors-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      margin-top: 16px;
+    }
+    thead {
+      background: #1e293b;
+      border-bottom: 1px solid #334155;
+    }
+    th {
+      padding: 12px;
+      text-align: left;
+      color: #94a3b8;
+      font-weight: 600;
+    }
+    td {
+      padding: 12px;
+      border-bottom: 1px solid #1e293b;
+    }
+    tr:hover { background: rgba(34, 197, 94, 0.05); }
+    
+    .status-live {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 8px;
+      background: rgba(34, 197, 94, 0.2);
+      border-radius: 4px;
+      color: #22c55e;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .pulse-dot {
+      display: inline-block;
+      width: 6px;
+      height: 6px;
+      background: #22c55e;
+      border-radius: 50%;
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.3; }
+    }
+    
+    /* Meter Cards */
+    .meter-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-top: 12px;
+    }
+    .meter-card {
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 8px;
+      padding: 12px;
+      text-align: center;
+    }
+    .meter-label { font-size: 10px; color: #94a3b8; }
+    .meter-value {
+      font-size: 18px;
+      font-weight: 700;
+      color: #06b6d4;
+      margin-top: 4px;
+    }
+    
+    /* Progress Bar */
+    .progress-container {
+      margin-top: 16px;
+    }
+    .progress-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      color: #cbd5e1;
+      margin-bottom: 6px;
+    }
+    .progress-bar {
+      height: 8px;
+      background: #1e293b;
+      border-radius: 99px;
+      overflow: hidden;
+      border: 1px solid #334155;
+    }
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #06b6d4, #22c55e, #fbbf24);
+      transition: width 0.3s ease;
+      width: 0%;
+    }
+    
+    /* Commands */
+    .cmd-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 16px;
+    }
+    button {
+      padding: 10px 12px;
+      border: none;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .btn-start { background: #22c55e; color: #0f172a; }
+    .btn-start:hover { background: #16a34a; transform: translateY(-2px); }
+    .btn-stop { background: #ef4444; color: white; }
+    .btn-stop:hover { background: #dc2626; transform: translateY(-2px); }
+    .btn-secondary { background: #475569; color: white; }
+    .btn-secondary:hover { background: #334155; }
+    button:disabled { opacity: 0.5; cursor: not-allowed; }
+    
+    /* Active Session Highlight */
+    .active-session {
+      background: linear-gradient(135deg, rgba(34, 197, 94, 0.15) 0%, rgba(59, 130, 246, 0.15) 100%);
+      border: 2px solid #22c55e;
+    }
+    
+    /* Sessions Table */
+    .sessions-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 16px;
+    }
+    .session-card {
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 12px;
+      padding: 16px;
+    }
+    .session-card.active {
+      border-color: #22c55e;
+      background: rgba(34, 197, 94, 0.1);
+    }
+    .session-tx { font-size: 11px; color: #06b6d4; font-family: monospace; }
+    .session-cp { font-size: 14px; font-weight: 700; color: #e5e7eb; margin-top: 4px; }
+    .session-info { font-size: 12px; color: #cbd5e1; margin-top: 8px; line-height: 1.6; }
+    .session-info strong { color: #e5e7eb; }
+    .session-badge {
+      display: inline-block;
+      margin-top: 8px;
+      padding: 4px 8px;
+      background: #22c55e;
+      color: #0f172a;
+      border-radius: 4px;
+      font-size: 11px;
+      font-weight: 600;
+    }
+    .session-badge.completed { background: #3b82f6; color: white; }
+    
+    /* No Data */
+    .empty {
+      text-align: center;
+      color: #64748b;
+      padding: 40px 20px;
+      font-size: 14px;
+    }
+    
+    .alert {
+      background: rgba(3, 105, 161, 0.2);
+      border: 1px solid #0284c7;
+      border-radius: 8px;
+      padding: 12px;
+      font-size: 13px;
+      color: #e0f2fe;
+      margin-top: 12px;
+    }
+    
+    @media (max-width: 768px) {
+      .grid { grid-template-columns: 1fr; }
+      .status-bar { grid-template-columns: repeat(2, 1fr); }
+      .meter-grid { grid-template-columns: repeat(2, 1fr); }
+      .cmd-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  
+  <div class="header">
+    <h1>⚡ EV Charging CMS</h1>
+    <p>Live Dashboard | Real-time Monitoring | OCPP 1.6 & 2.0.1</p>
+  </div>
+
+  <!-- Status Bar -->
+  <div class="card">
+    <div class="status-bar">
+      <div class="status-item">
+        <div class="label">🔌 API Health</div>
+        <div class="value" id="health">—</div>
+      </div>
+      <div class="status-item">
+        <div class="label">🚗 Connected Chargers</div>
+        <div class="value" id="connectedCount">0</div>
+      </div>
+      <div class="status-item">
+        <div class="label">⚡ Active Sessions</div>
+        <div class="value" id="sessionCount">0</div>
+      </div>
+      <div class="status-item">
+        <div class="label">⏱️ Last Update</div>
+        <div class="value" id="lastUpdate" style="font-size: 14px;">—</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Charger Connection Status -->
+  <div class="card" style="margin-top: 24px;">
+    <h2>🔗 Charger Connections</h2>
+    <div id="connectionsContainer" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 12px;">
+      <div class="empty">No chargers connected</div>
+    </div>
+  </div>
+
+  <!-- Commands Section -->
+  <div class="card" style="margin-top: 24px;">
+    <h2>🎮 Charger Commands & Controls</h2>
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+      <div>
+        <label style="display: block; margin-bottom: 8px; color: #94a3b8; font-size: 13px;">📍 Charger ID:</label>
+        <select id="chargerSelect" style="width: 100%; padding: 10px; background: #1e293b; color: #e5e7eb; border: 1px solid #334155; border-radius: 6px; font-size: 13px;">
+          <option>CP001</option>
+          <option>CP201</option>
+        </select>
+      </div>
+      <div>
+        <label style="display: block; margin-bottom: 8px; color: #94a3b8; font-size: 13px;">🏷️ ID Tag:</label>
+        <input type="text" id="idTag" value="RFID001" style="width: 100%; padding: 10px; background: #1e293b; color: #e5e7eb; border: 1px solid #334155; border-radius: 6px; font-size: 13px;">
+      </div>
+    </div>
+
+    <!-- Command Buttons -->
+    <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-top: 16px;">
+      <button class="btn-start" onclick="remoteStart()">▶ Start Transaction</button>
+      <button class="btn-stop" onclick="remoteStop()">⏹ Stop Transaction</button>
+      <button class="btn-secondary" onclick="resetCharger()">🔄 Reset (Soft)</button>
+      <button class="btn-secondary" onclick="hardReset()">🔴 Reset (Hard)</button>
+      <button class="btn-secondary" onclick="unlockConnector()">🔓 Unlock Connector</button>
+      <button class="btn-secondary" onclick="changeAvailability()">✅ Make Operative</button>
+      <button class="btn-secondary" onclick="makeInoperative()">❌ Make Inoperative</button>
+      <button class="btn-secondary" onclick="clearCache()">🗑️ Clear Cache</button>
+      <button class="btn-secondary" onclick="triggerMessage()">📡 Trigger Message</button>
+      <button class="btn-secondary" onclick="reserveNow()">📅 Reserve Now</button>
+    </div>
+
+    <!-- Status Message -->
+    <div style="margin-top: 16px; padding: 12px; background: #1e293b; border-radius: 6px; border-left: 4px solid #06b6d4;">
+      <span id="commandStatus" style="color: #cbd5e1; font-size: 13px;">Ready</span>
+    </div>
+
+    <!-- Manual Demo Control Section -->
+    <div style="margin-top: 20px; padding: 16px; background: linear-gradient(135deg, rgba(34, 197, 94, 0.1) 0%, rgba(59, 130, 246, 0.1) 100%); border: 1px solid #22c55e; border-radius: 8px;">
+      <div style="font-size: 13px; color: #22c55e; font-weight: 600; margin-bottom: 12px;">🎬 MANUAL DEMO MODE (Full Control)</div>
+      
+      <!-- Row 1: Preset + Auto Mode -->
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px;">
+        <button class="btn-start" onclick="demoFullCycle()" style="background: linear-gradient(135deg, #22c55e, #16a34a); padding: 10px;">
+          ⚡ Auto Full Cycle (10 sec)
+        </button>
+        <button class="btn-secondary" onclick="demoStartCharging()" style="padding: 10px;">
+          ▶ Start Session
+        </button>
+      </div>
+      
+      <!-- Row 2: Manual Meter Control -->
+      <div style="background: rgba(15, 23, 42, 0.5); padding: 12px; border-radius: 6px; margin-bottom: 12px; border: 1px solid #1e293b;">
+        <div style="font-size: 11px; color: #94a3b8; font-weight: 600; margin-bottom: 8px;">📊 Manual Meter Updates</div>
+        <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 8px;">
+          <div>
+            <label style="font-size: 11px; color: #cbd5e1;">Power (kW)</label>
+            <input type="number" id="demoPower" value="7.4" min="0" max="350" step="0.1" style="width: 100%; padding: 6px; background: #1e293b; color: #e5e7eb; border: 1px solid #334155; border-radius: 4px; font-size: 12px;">
+          </div>
+          <div>
+            <label style="font-size: 11px; color: #cbd5e1;">Current (A)</label>
+            <input type="number" id="demoCurrent" value="32" min="0" max="250" step="1" style="width: 100%; padding: 6px; background: #1e293b; color: #e5e7eb; border: 1px solid #334155; border-radius: 4px; font-size: 12px;">
+          </div>
+          <div>
+            <label style="font-size: 11px; color: #cbd5e1;">Energy (kWh)</label>
+            <input type="number" id="demoEnergy" value="0" min="0" max="200" step="0.1" style="width: 100%; padding: 6px; background: #1e293b; color: #e5e7eb; border: 1px solid #334155; border-radius: 4px; font-size: 12px;">
+          </div>
+        </div>
+        <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 8px;">
+          <button class="btn-secondary" onclick="updateDemoMeter()" style="padding: 8px; font-size: 12px;">
+            📡 Update Meter
+          </button>
+          <button class="btn-stop" onclick="stopDemoCharging()" style="padding: 8px; font-size: 12px;">
+            ⏹ Stop Session
+          </button>
+        </div>
+      </div>
+      
+      <div style="font-size: 11px; color: #cbd5e1;">
+        💡 <strong>Auto Mode:</strong> Full cycle in 10 sec | <strong>Manual:</strong> You control meter updates for testing UI
+      </div>
+    </div>
+  </div>
+
+  <!-- Chargers Section -->
+  <div class="card" style="margin-top: 24px;">
+    <h2>🔌 Chargers & Connectors</h2>
+    <div id="chargersContainer" class="chargers-grid">
+      <div class="empty">Waiting for chargers to connect...</div>
+    </div>
+  </div>
+
+  <!-- Connectors Table -->
+  <div class="card" style="margin-top: 24px;">
+    <h2>📊 Live Connector Status</h2>
+    <div id="connectorsContainer">
+      <table class="connectors-table" id="connectorsTable" style="display: none;">
+        <thead>
+          <tr>
+            <th>Charger</th>
+            <th>Connector</th>
+            <th>Status</th>
+            <th>Vehicle</th>
+            <th>Transaction</th>
+            <th>Power</th>
+            <th>Current</th>
+            <th>Energy</th>
+            <th>Last Updated</th>
+          </tr>
+        </thead>
+        <tbody id="connectorsBody"></tbody>
+      </table>
+      <div class="empty" id="noConnectors">No connectors to display</div>
+    </div>
+  </div>
+
+  <!-- Active Sessions -->
+  <div class="card" style="margin-top: 24px;">
+    <h2>🔋 Active Charging Sessions</h2>
+    <div id="sessionsContainer" class="sessions-grid">
+      <div class="empty">No active sessions</div>
+    </div>
+  </div>
+
+  <!-- Session History -->
+  <div class="card" style="margin-top: 24px;">
+    <h2>📋 Session History</h2>
+    <table class="connectors-table" id="historyTable" style="display: none;">
+      <thead>
+        <tr>
+          <th>Transaction ID</th>
+          <th>Charger</th>
+          <th>Tag</th>
+          <th>Started</th>
+          <th>Ended</th>
+          <th>Energy (kWh)</th>
+          <th>Cost (₹)</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody id="historyBody"></tbody>
+    </table>
+    <div class="empty" id="noHistory">No session history yet</div>
+  </div>
+
+</div>
+
+<script>
+const hub = new signalR.HubConnectionBuilder()
+    .withUrl("/hubs/charging")
+    .withAutomaticReconnect()
+    .build();
+
+let chargers = {};
+let connectors = {};
+let sessions = {};
+
+// Connect to SignalR
+hub.start().then(() => {
+    console.log("✅ Connected to SignalR hub");
+    loadAllData();
+    setInterval(loadAllData, 5000);
+}).catch(err => {
+    console.error("❌ SignalR connection failed:", err);
+});
+
+// Real-time events
+hub.on("connectorStateChanged", (conn) => {
+    console.log("📡 Connector state changed:", conn);
+    connectors[`${conn.chargePointId}_${conn.connectorId}`] = conn;
+    renderConnectors();
+});
+
+hub.on("chargerOnline", (e) => {
+    console.log("🟢 Charger online:", e.chargePointId);
+    chargers[e.chargePointId] = { 
+      id: e.chargePointId, 
+      vendor: e.vendor,
+      model: e.model,
+      firmware: e.firmware,
+      online: true 
+    };
+    renderChargers();
+    loadAllData();
+});
+
+hub.on("chargerOffline", (e) => {
+    console.log("🔴 Charger offline:", e.chargePointId);
+    if (chargers[e.chargePointId]) {
+      chargers[e.chargePointId].online = false;
+    }
+    renderChargers();
+});
+
+hub.on("sessionStarted", (s) => {
+    console.log("✅ Session started:", s);
+    sessions[s.transactionId] = { ...s, status: "Active" };
+    renderSessions();
+});
+
+hub.on("sessionEnded", (e) => {
+    console.log("🏁 Session ended:", e);
+    if (sessions[e.transactionId]) {
+      sessions[e.transactionId].status = "Completed";
+    }
+    renderSessions();
+});
+
+async function loadAllData() {
+    try {
+        // Health
+        const h = await fetch("/health").then(r => r.json());
+        const health = h.mongodb === "ok" ? "✅ OK" : "⚠️ Degraded";
+        document.getElementById("health").textContent = health;
+        document.getElementById("health").className = h.mongodb === "ok" ? "value" : "value warning";
+
+        // Online chargers
+        const online = await fetch("/api/chargers/online").then(r => r.json());
+        document.getElementById("connectedCount").textContent = online.length;
+        renderConnections(online);
+
+        // All chargers
+        const allChargers = await fetch("/api/chargers").then(r => r.json());
+        allChargers.forEach(c => {
+            if (!chargers[c.chargePointId]) {
+                chargers[c.chargePointId] = c;
+            }
+            chargers[c.chargePointId].online = online.includes(c.chargePointId);
+        });
+        renderChargers();
+
+        // Connectors
+        const conns = await fetch("/api/connectors/live").then(r => r.json());
+        conns.forEach(c => {
+            connectors[`${c.chargePointId}_${c.connectorId}`] = c;
+        });
+        renderConnectors();
+
+        // Active sessions
+        const active = await fetch("/api/sessions/active?limit=100").then(r => r.json());
+        active.forEach(s => {
+            sessions[s.transactionId] = { ...s, status: "Active" };
+        });
+        document.getElementById("sessionCount").textContent = active.length;
+        renderSessions();
+
+        // History
+        const history = await fetch("/api/sessions/history?limit=50").then(r => r.json());
+        renderHistory(history);
+
+        document.getElementById("lastUpdate").textContent = new Date().toLocaleTimeString();
+    } catch (e) {
+        console.error("❌ Error loading data:", e);
+    }
+}
+
+function renderChargers() {
+    const html = Object.values(chargers).length === 0 
+        ? '<div class="empty">No chargers connected yet</div>'
+        : Object.values(chargers).map(c => `
+            <div class="charger-card ${c.online ? "online" : "offline"}">
+              <div class="charger-header">
+                <span class="charger-id">${c.chargePointId}</span>
+                <span class="status-badge ${c.online ? "online" : "offline"}">
+                  ${c.online ? "🟢 Online" : "🔴 Offline"}
+                </span>
+              </div>
+              <div class="charger-info">
+                <div><strong>Vendor:</strong> ${c.vendor || "—"}</div>
+                <div><strong>Model:</strong> ${c.model || "—"}</div>
+                <div><strong>Firmware:</strong> ${c.firmware || "—"}</div>
+                <div><strong>Last Heartbeat:</strong> ${c.lastHeartbeatUtc ? new Date(c.lastHeartbeatUtc).toLocaleTimeString() : "—"}</div>
+              </div>
+            </div>
+          `).join("");
+    
+    document.getElementById("chargersContainer").innerHTML = html;
+}
+
+function renderConnections(onlineChargerIds) {
+    if (onlineChargerIds.length === 0) {
+        document.getElementById("connectionsContainer").innerHTML = '<div class="empty">No chargers connected yet. Start the simulator!</div>';
+        return;
+    }
+
+    const html = onlineChargerIds.map(id => {
+        const charger = chargers[id] || { chargePointId: id };
+        return `
+            <div style="background: linear-gradient(135deg, rgba(34, 197, 94, 0.2) 0%, rgba(59, 130, 246, 0.15) 100%); border: 2px solid #22c55e; border-radius: 12px; padding: 16px;">
+              <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 12px;">
+                <span style="display: inline-block; width: 12px; height: 12px; background: #22c55e; border-radius: 50%; animation: pulse 2s infinite;"></span>
+                <span style="font-size: 14px; font-weight: 700; color: #22c55e;">🔗 Connected</span>
+              </div>
+              <div style="font-size: 16px; font-weight: 700; color: #06b6d4; margin-bottom: 8px;">📍 ${id}</div>
+              <div style="font-size: 12px; color: #cbd5e1; line-height: 1.6;">
+                <div><strong>Vendor:</strong> ${charger.vendor || "—"}</div>
+                <div><strong>Model:</strong> ${charger.model || "—"}</div>
+                <div><strong>Firmware:</strong> ${charger.firmware || "—"}</div>
+                <div><strong>Connected Since:</strong> ${charger.lastHeartbeatUtc ? new Date(charger.lastHeartbeatUtc).toLocaleTimeString() : "Just now"}</div>
+              </div>
+            </div>
+        `;
+    }).join("");
+
+    document.getElementById("connectionsContainer").innerHTML = html;
+}
+
+function renderConnectors() {
+    const conns = Object.values(connectors);
+    if (conns.length === 0) {
+        document.getElementById("connectorsTable").style.display = "none";
+        document.getElementById("noConnectors").style.display = "block";
+        return;
+    }
+
+    document.getElementById("connectorsTable").style.display = "table";
+    document.getElementById("noConnectors").style.display = "none";
+
+    const rows = conns.map(c => `
+        <tr>
+          <td>${c.chargePointId}</td>
+          <td>${c.connectorId}</td>
+          <td><span class="status-live"><span class="pulse-dot"></span> ${c.status}</span></td>
+          <td>${c.isVehicleConnected ? "🚗 Yes" : "—"}</td>
+          <td>${c.transactionId ? `<code style="font-size:10px">${c.transactionId}</code>` : "—"}</td>
+          <td>${(c.currentPowerKw ?? "—")} kW</td>
+          <td>${(c.currentAmp ?? "—")} A</td>
+          <td>${(c.energyKwh ?? "—")} kWh</td>
+          <td>${c.lastUpdatedUtc ? new Date(c.lastUpdatedUtc).toLocaleTimeString() : "—"}</td>
+        </tr>
+    `).join("");
+
+    document.getElementById("connectorsBody").innerHTML = rows;
+}
+
+function renderSessions() {
+    const active = Object.values(sessions).filter(s => s.status === "Active");
+    if (active.length === 0) {
+        document.getElementById("sessionsContainer").innerHTML = '<div class="empty">No active charging sessions</div>';
+        return;
+    }
+
+    const html = active.map(s => `
+        <div class="session-card active">
+          <div class="session-tx">TxID: ${s.transactionId}</div>
+          <div class="session-cp">🔋 ${s.chargePointId}</div>
+          <div class="session-info">
+            <div><strong>Tag:</strong> ${s.idTag || "—"}</div>
+            <div><strong>Started:</strong> ${new Date(s.startedUtc).toLocaleTimeString()}</div>
+            <div><strong>Energy:</strong> ${(s.energyKwh ?? 0).toFixed(2)} kWh</div>
+            <div><strong>Cost:</strong> ₹${(s.estimatedCost ?? 0).toFixed(0)}</div>
+          </div>
+          <div class="progress-container">
+            <div class="progress-label"><span>Charging</span><span>${Math.min(100, Math.round((s.energyKwh ?? 0) / 20 * 100))}%</span></div>
+            <div class="progress-bar">
+              <div class="progress-fill" style="width: ${Math.min(100, ((s.energyKwh ?? 0) / 20 * 100))}%"></div>
+            </div>
+          </div>
+        </div>
+    `).join("");
+
+    document.getElementById("sessionsContainer").innerHTML = html;
+}
+
+function renderHistory(history) {
+    if (history.length === 0) {
+        document.getElementById("historyTable").style.display = "none";
+        document.getElementById("noHistory").style.display = "block";
+        return;
+    }
+
+    document.getElementById("historyTable").style.display = "table";
+    document.getElementById("noHistory").style.display = "none";
+
+    const rows = history.map(s => `
+        <tr>
+          <td><code style="font-size:11px; color:#06b6d4">${s.transactionId}</code></td>
+          <td>${s.chargePointId}</td>
+          <td>${s.idTag || "—"}</td>
+          <td>${new Date(s.startedUtc).toLocaleTimeString()}</td>
+          <td>${s.endedUtc ? new Date(s.endedUtc).toLocaleTimeString() : "—"}</td>
+          <td><strong>${(s.energyKwh ?? 0).toFixed(2)}</strong></td>
+          <td><strong>₹${(s.estimatedCost ?? 0).toFixed(0)}</strong></td>
+          <td><span class="status-badge ${s.status === "Active" ? "" : "completed"}">${s.status}</span></td>
+        </tr>
+    `).join("");
+
+    document.getElementById("historyBody").innerHTML = rows;
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Charger Commands
+// ─────────────────────────────────────────────────────────────────────────────
+
+async function sendCommand(endpoint, body, label) {
+    const cp = document.getElementById("chargerSelect").value;
+    const status = document.getElementById("commandStatus");
+    status.textContent = `⏳ ${label}...`;
+    try {
+        const resp = await fetch(`/api/chargers/${cp}${endpoint}`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(body)
+        });
+        const result = await resp.json();
+        if (!resp.ok) {
+            status.textContent = `❌ ${result.error || "Charger not connected. Start simulator first!"}`;
+            return;
+        }
+        status.textContent = `✅ ${result.status || label + " successful"}`;
+    } catch (e) {
+        status.textContent = `❌ Error: ${e.message}`;
+    }
+}
+
+async function remoteStart() {
+    const tag = document.getElementById("idTag").value || "RFID001";
+    await sendCommand("/remote-start", { idTag: tag, connectorId: 1 }, "Starting charge");
+}
+
+async function remoteStop() {
+    const session = Object.values(sessions).find(s => s.status === "Active");
+    if (!session) {
+        document.getElementById("commandStatus").textContent = "❌ No active session to stop";
+        return;
+    }
+    await sendCommand("/remote-stop", { transactionId: session.transactionId }, "Stopping charge");
+}
+
+async function resetCharger() {
+    await sendCommand("/reset", { type: "Soft" }, "Resetting charger (Soft)");
+}
+
+async function hardReset() {
+    await sendCommand("/reset", { type: "Hard" }, "Resetting charger (Hard)");
+}
+
+async function unlockConnector() {
+    await sendCommand("/unlock", { connectorId: 1 }, "Unlocking connector");
+}
+
+async function changeAvailability() {
+    await sendCommand("/availability", { connectorId: 1, type: "Operative" }, "Making connector operative");
+}
+
+async function makeInoperative() {
+    await sendCommand("/availability", { connectorId: 1, type: "Inoperative" }, "Making connector inoperative");
+}
+
+async function clearCache() {
+    await sendCommand("/clear-cache", {}, "Clearing cache");
+}
+
+async function triggerMessage() {
+    await sendCommand("/trigger-message", { message: "Heartbeat" }, "Triggering message");
+}
+
+async function reserveNow() {
+    const tag = document.getElementById("idTag").value || "RFID001";
+    await sendCommand("/reserve", { idTag: tag }, "Creating reservation");
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Demo/Simulator Mode
+// ─────────────────────────────────────────────────────────────────────────────
+
+async function demoStartCharging() {
+    const tag = document.getElementById("idTag").value || "RFID-DEMO";
+    const status = document.getElementById("commandStatus");
+    status.textContent = "⏳ Starting demo session...";
+    try {
+        const resp = await fetch("/api/demo/start-charging", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ chargePointId: "DEMO-CP", idTag: tag })
+        });
+        const result = await resp.json();
+        window.currentDemoTxId = result.transactionId;
+        status.textContent = `✅ Demo session started (Tx: ${result.transactionId}) - Use Update Meter button to control`;
+        
+        // Reload data to show new session
+        setTimeout(loadAllData, 500);
+    } catch (e) {
+        status.textContent = `❌ Error: ${e.message}`;
+    }
+}
+
+async function updateDemoMeter() {
+    if (!window.currentDemoTxId) {
+        document.getElementById("commandStatus").textContent = "❌ No active session. Click 'Start Session' first!";
+        return;
+    }
+    
+    const power = parseFloat(document.getElementById("demoPower").value) || 7.4;
+    const current = parseFloat(document.getElementById("demoCurrent").value) || 32;
+    const energy = parseFloat(document.getElementById("demoEnergy").value) || 0;
+    const status = document.getElementById("commandStatus");
+    
+    status.textContent = `⏳ Updating meters... (${power}kW, ${current}A, ${energy}kWh)`;
+    try {
+        const resp = await fetch("/api/demo/meter-update", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+                chargePointId: "DEMO-CP",
+                transactionId: window.currentDemoTxId,
+                powerKw: power,
+                ampCurrent: current,
+                energyKwh: energy
+            })
+        });
+        const result = await resp.json();
+        status.textContent = `✅ Meters updated: ${energy} kWh, Cost: ₹${(energy * 18).toFixed(0)}`;
+        setTimeout(loadAllData, 300);
+    } catch (e) {
+        status.textContent = `❌ Error: ${e.message}`;
+    }
+}
+
+async function stopDemoCharging() {
+    if (!window.currentDemoTxId) {
+        document.getElementById("commandStatus").textContent = "❌ No active session to stop!";
+        return;
+    }
+    
+    const status = document.getElementById("commandStatus");
+    status.textContent = "⏳ Stopping demo session...";
+    try {
+        const resp = await fetch("/api/demo/stop-charging", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+                chargePointId: "DEMO-CP",
+                transactionId: window.currentDemoTxId
+            })
+        });
+        const result = await resp.json();
+        const energy = parseFloat(document.getElementById("demoEnergy").value) || 0;
+        status.textContent = `✅ Session stopped: ${energy} kWh, Cost: ₹${(energy * 18).toFixed(0)}`;
+        
+        // Reset for next session
+        window.currentDemoTxId = null;
+        document.getElementById("demoEnergy").value = "0";
+        setTimeout(loadAllData, 500);
+    } catch (e) {
+        status.textContent = `❌ Error: ${e.message}`;
+    }
+}
+
+async function demoFullCycle() {
+    const tag = document.getElementById("idTag").value || "RFID-DEMO";
+    const status = document.getElementById("commandStatus");
+    status.textContent = "🎬 Running demo cycle (10 sec)...";
+    try {
+        const resp = await fetch("/api/demo/full-cycle", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ 
+                chargePointId: "DEMO-CP", 
+                idTag: tag,
+                powerKw: 7.4,
+                durationSeconds: 10
+            })
+        });
+        const result = await resp.json();
+        status.textContent = `✅ Demo completed: ${result.energyDelivered} kWh, Cost: ₹${result.estimatedCost}`;
+        
+        // Reload data
+        setTimeout(loadAllData, 500);
+    } catch (e) {
+        status.textContent = `❌ Error: ${e.message}`;
+    }
+}
+
+// Initial load
+loadAllData();
+</script>
+
+</body>
+</html>
