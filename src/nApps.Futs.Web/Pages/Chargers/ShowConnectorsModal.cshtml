@@ -1,0 +1,61 @@
+@page
+@using Microsoft.Extensions.Localization
+@using nApps.Futs.Localization
+@using nApps.Futs.Chargers
+@using Volo.Abp.AspNetCore.Mvc.UI.Bootstrap.TagHelpers.Modal
+@model nApps.Futs.Web.Pages.Chargers.ShowConnectorsModalModel
+@inject IStringLocalizer<FutsResource> L
+@{
+    Layout = null;
+}
+
+<abp-modal size="Large">
+    <abp-modal-header title="@L["Connectors"].Value"></abp-modal-header>
+    <abp-modal-body>
+        <div class="mb-3">
+            <div><strong>@L["ChargerCode"].Value:</strong> @Model.Charger.ChargerCode</div>
+            <div><strong>@L["StationName"].Value:</strong> @Model.Charger.StationName</div>
+        </div>
+        <div class="table-responsive">
+            <table class="table table-sm align-middle">
+                <thead>
+                    <tr>
+                        <th>@L["ConnectorNo"].Value</th>
+                        <th>@L["ConnectorType"].Value</th>
+                        <th>@L["PowerType"].Value</th>
+                        <th>@L["Voltage"].Value</th>
+                        <th>@L["Current"].Value</th>
+                        <th>@L["MaxPower"].Value</th>
+                        <th>@L["Tariff"].Value</th>
+                        <th>@L["Status"].Value</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (Model.Charger.Connectors?.Any() == true)
+                    {
+                        foreach (var connector in Model.Charger.Connectors)
+                        {
+                            <tr>
+                                <td>@connector.ConnectorNo</td>
+                                <td>@L["Enum:ConnectorType." + (int)connector.ConnectorType].Value</td>
+                                <td>@L["Enum:PowerType." + (int)connector.PowerType].Value</td>
+                                <td>@(connector.Voltage?.ToString() ?? "-")</td>
+                                <td>@(connector.Current?.ToString() ?? "-")</td>
+                                <td>@(connector.MaxPower?.ToString() ?? "-")</td>
+                                <td>@(connector.Tariff ?? "-")</td>
+                                <td>@L["Enum:ConnectorStatus." + (int)connector.Status].Value</td>
+                            </tr>
+                        }
+                    }
+                    else
+                    {
+                        <tr>
+                            <td colspan="8" class="text-center text-muted">@L["NoData"].Value</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </abp-modal-body>
+    <abp-modal-footer buttons="@(AbpModalButtons.Cancel)"></abp-modal-footer>
+</abp-modal>

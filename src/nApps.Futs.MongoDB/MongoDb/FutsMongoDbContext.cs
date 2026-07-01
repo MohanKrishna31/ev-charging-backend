@@ -1,8 +1,10 @@
+using System;
 using Volo.Abp.Data;
 using Volo.Abp.MongoDB;
 using MongoDB.Driver;
 using nApps.Futs.Authors;
 using nApps.Futs.Books;
+using nApps.Futs.Chargers;
 using nApps.Futs.Stations;
 
 namespace nApps.Futs.MongoDB;
@@ -20,6 +22,8 @@ public class FutsMongoDbContext : AbpMongoDbContext
     public IMongoCollection<Book> Books => Collection<Book>();
 
     public IMongoCollection<Station> Stations => Collection<Station>();
+
+    public IMongoCollection<Charger> Chargers => Collection<Charger>();
 
     protected override void CreateModel(IMongoModelBuilder modelBuilder)
     {

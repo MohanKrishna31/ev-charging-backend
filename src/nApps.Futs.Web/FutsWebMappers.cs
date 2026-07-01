@@ -2,6 +2,7 @@ using Riok.Mapperly.Abstractions;
 using Volo.Abp.Mapperly;
 using nApps.Futs.Authors;
 using nApps.Futs.Books;
+using nApps.Futs.Chargers;
 using nApps.Futs.Stations;
 namespace nApps.Futs.Web;
 [Mapper(RequiredMappingStrategy = RequiredMappingStrategy.Target)]
@@ -22,4 +23,18 @@ public partial class FutsStationDtoToCreateUpdateStationDtoMapper : MapperBase<S
 {
     public override partial CreateUpdateStationDto Map(StationDto source);
     public override partial void Map(StationDto source, CreateUpdateStationDto destination);
+}
+
+[Mapper(RequiredMappingStrategy = RequiredMappingStrategy.Target)]
+public partial class FutsChargerDtoToCreateUpdateChargerDtoMapper : MapperBase<ChargerDto, CreateUpdateChargerDto>
+{
+    public override partial CreateUpdateChargerDto Map(ChargerDto source);
+    public override partial void Map(ChargerDto source, CreateUpdateChargerDto destination);
+}
+
+[Mapper(RequiredMappingStrategy = RequiredMappingStrategy.Target)]
+public partial class FutsConnectorDtoToCreateUpdateConnectorDtoMapper : MapperBase<ConnectorDto, CreateUpdateConnectorDto>
+{
+    public override partial CreateUpdateConnectorDto Map(ConnectorDto source);
+    public override partial void Map(ConnectorDto source, CreateUpdateConnectorDto destination);
 }

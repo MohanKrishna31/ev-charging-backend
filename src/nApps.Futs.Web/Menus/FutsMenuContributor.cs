@@ -50,6 +50,16 @@ public class FutsMenuContributor : IMenuContributor
                 order: 3
             ).RequirePermissions(FutsPermissions.Stations.Default)
         );
+
+        context.Menu.AddItem(
+            new ApplicationMenuItem(
+                FutsMenus.ChargerManagement,
+                l["Menu:Chargers"],
+                "~/Chargers",
+                icon: "fa fa-bolt",
+                order: 4
+            ).RequirePermissions(FutsPermissions.Chargers.Default)
+        );
         //Administration
         var administration = context.Menu.GetAdministration();
         administration.Order = 6;

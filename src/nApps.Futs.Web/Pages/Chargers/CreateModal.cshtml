@@ -1,0 +1,135 @@
+@page
+@using Microsoft.Extensions.Localization
+@using nApps.Futs.Localization
+@using nApps.Futs.Web.Pages.Chargers
+@using Volo.Abp.AspNetCore.Mvc.UI.Bootstrap.TagHelpers.Modal
+@model CreateModalModel
+@inject IStringLocalizer<FutsResource> L
+@{
+    Layout = null;
+}
+
+<link rel="stylesheet" href="/Pages/Stations/StationForm.css" />
+
+<form id="CreateChargerForm" asp-page="/Chargers/CreateModal" method="post" class="station-form-shell">
+    <abp-modal size="Large">
+        <abp-modal-header title="@L["NewCharger"].Value"></abp-modal-header>
+        <abp-modal-body>
+            <div class="station-step-tabs" data-station-tabs>
+                <button type="button" class="station-step-btn is-active" data-target="create-basic"><span class="station-step-icon"><i class="fa fa-id-badge"></i></span><span class="station-step-text">Basic</span></button>
+                <button type="button" class="station-step-btn" data-target="create-connection"><span class="station-step-icon"><i class="fa fa-network-wired"></i></span><span class="station-step-text">Connection</span></button>
+                <button type="button" class="station-step-btn" data-target="create-status"><span class="station-step-icon"><i class="fa fa-signal"></i></span><span class="station-step-text">Status</span></button>
+                <button type="button" class="station-step-btn" data-target="create-other-info"><span class="station-step-icon"><i class="fa fa-list-check"></i></span><span class="station-step-text">Other Info</span></button>
+            </div>
+
+            <div class="station-step-content">
+                <div class="station-step-pane is-active" id="create-basic">
+                    <abp-row>
+                        <abp-column size-md="_6">
+                            <abp-select asp-for="Charger.StationId" asp-items="Model.Stations" label="@L["Station"].Value" />
+                        </abp-column>
+                        <abp-column size-md="_6">
+                            <abp-input asp-for="Charger.ChargerCode" />
+                        </abp-column>
+                    </abp-row>
+
+                    <abp-row>
+                        <abp-column size-md="_6">
+                            <abp-input asp-for="Charger.SerialNumber" />
+                        </abp-column>
+                        <abp-column size-md="_6">
+                            <abp-input asp-for="Charger.Model" />
+                        </abp-column>
+                    </abp-row>
+
+                    <abp-row>
+                        <abp-column size-md="_6">
+                            <abp-input asp-for="Charger.Manufacturer" />
+                        </abp-column>
+                        <abp-column size-md="_6">
+                            <abp-input asp-for="Charger.Firmware" />
+                        </abp-column>
+                    </abp-row>
+                </div>
+
+                <div class="station-step-pane" id="create-connection">
+                    <abp-row>
+                        <abp-column>
+                            <abp-select asp-for="Charger.Protocol" />
+                        </abp-column>
+                    </abp-row>
+                    <abp-row>
+                        <abp-column>
+                            <abp-select asp-for="Charger.Network" />
+                        </abp-column>
+                    </abp-row>
+                    <abp-row>
+                        <abp-column>
+                            <abp-panel>
+                                <abp-panel-title>@L["Connectors"].Value</abp-panel-title>
+                                <input type="hidden" asp-for="ConnectorsJson" class="js-connectors-json" />
+
+                                <div class="connectors-inline-area">
+                                    <div class="table-responsive">
+                                        <table class="table table-sm align-middle">
+                                            <thead>
+                                                <tr>
+                                                    <th>@L["ConnectorNo"]</th>
+                                                    <th>@L["ConnectorType"]</th>
+                                                    <th>@L["PowerType"]</th>
+                                                    <th>@L["Voltage"]</th>
+                                                    <th>@L["Current"]</th>
+                                                    <th>@L["MaxPower"]</th>
+                                                    <th>@L["Tariff"]</th>
+                                                    <th>@L["Status"]</th>
+                                                    <th style="width: 96px;">@L["Actions"]</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody class="js-connectors-inline-body"></tbody>
+                                        </table>
+                                    </div>
+                                    <div class="mt-2">
+                                        <abp-button type="button" button-type="Outline_Primary" icon="plus" text="@L["AddConnector"].Value" class="js-add-connector-inline-row" />
+                                    </div>
+                                </div>
+                            </abp-panel>
+                        </abp-column>
+                    </abp-row>
+                </div>
+
+                <div class="station-step-pane" id="create-status">
+                    <abp-row>
+                        <abp-column>
+                            <abp-select asp-for="Charger.Status" />
+                        </abp-column>
+                    </abp-row>
+                </div>
+
+                <div class="station-step-pane" id="create-other-info">
+                    <abp-row>
+                        <abp-column>
+                            <div class="station-panel">
+                                <div class="station-panel-title">@L["OtherInfo"]</div>
+                                <input type="hidden" asp-for="Charger.OtherInfoJson" class="js-other-info-json" />
+                                <div class="table-responsive">
+                                    <table class="table table-sm align-middle">
+                                        <thead>
+                                            <tr>
+                                                <th>@L["AdditionalInfoKey"]</th>
+                                                <th>@L["AdditionalInfoValue"]</th>
+                                                <th style="width: 96px;">@L["Actions"]</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody class="js-other-info-body"></tbody>
+                                    </table>
+                                </div>
+                                <abp-button type="button" button-type="Outline_Primary" icon="plus" text="@L["AddAttribute"].Value" class="js-add-other-info-row" />
+                            </div>
+                        </abp-column>
+                    </abp-row>
+                </div>
+            </div>
+        </abp-modal-body>
+        <abp-modal-footer buttons="@(AbpModalButtons.Cancel|AbpModalButtons.Save)"></abp-modal-footer>
+    </abp-modal>
+</form>

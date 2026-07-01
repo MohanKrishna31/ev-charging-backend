@@ -35,6 +35,16 @@ public class FutsPermissionDefinitionProvider : PermissionDefinitionProvider
         stationsPermission.AddChild(FutsPermissions.Stations.Create, L("Permission:Stations.Create"));
         stationsPermission.AddChild(FutsPermissions.Stations.Edit, L("Permission:Stations.Edit"));
         stationsPermission.AddChild(FutsPermissions.Stations.Delete, L("Permission:Stations.Delete"));
+
+        var chargersPermission = myGroup.AddPermission(
+            FutsPermissions.Chargers.Default,
+            L("Permission:Chargers"),
+            multiTenancySide: MultiTenancySides.Tenant
+        );
+        chargersPermission.AddChild(FutsPermissions.Chargers.Create, L("Permission:Chargers.Create"));
+        chargersPermission.AddChild(FutsPermissions.Chargers.Edit, L("Permission:Chargers.Edit"));
+        chargersPermission.AddChild(FutsPermissions.Chargers.Delete, L("Permission:Chargers.Delete"));
+
         //Define your own permissions here. Example:
         //myGroup.AddPermission(FutsPermissions.MyPermission1, L("Permission:MyPermission1"));
     }

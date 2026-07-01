@@ -2,6 +2,7 @@ using Riok.Mapperly.Abstractions;
 using Volo.Abp.Mapperly;
 using nApps.Futs.Authors;
 using nApps.Futs.Books;
+using nApps.Futs.Chargers;
 using nApps.Futs.Stations;
 
 namespace nApps.Futs;
@@ -68,6 +69,44 @@ public partial class FutsCreateUpdateStationDtoToStationMapper : MapperBase<Crea
     [MapperIgnoreTarget(nameof(Station.Images))]
     [MapperIgnoreTarget(nameof(Station.TenantId))]
     public override partial void Map(CreateUpdateStationDto source, Station destination);
+}
+
+[Mapper(RequiredMappingStrategy = RequiredMappingStrategy.Target)]
+public partial class FutsChargerToChargerDtoMapper : MapperBase<Charger, ChargerDto>
+{
+    public override partial ChargerDto Map(Charger source);
+
+    public override partial void Map(Charger source, ChargerDto destination);
+}
+
+[Mapper(RequiredMappingStrategy = RequiredMappingStrategy.Target)]
+public partial class FutsCreateUpdateChargerDtoToChargerMapper : MapperBase<CreateUpdateChargerDto, Charger>
+{
+    [MapperIgnoreTarget(nameof(Charger.StationCode))]
+    [MapperIgnoreTarget(nameof(Charger.StationName))]
+    [MapperIgnoreTarget(nameof(Charger.TenantId))]
+    public override partial Charger Map(CreateUpdateChargerDto source);
+
+    [MapperIgnoreTarget(nameof(Charger.StationCode))]
+    [MapperIgnoreTarget(nameof(Charger.StationName))]
+    [MapperIgnoreTarget(nameof(Charger.TenantId))]
+    public override partial void Map(CreateUpdateChargerDto source, Charger destination);
+}
+
+[Mapper(RequiredMappingStrategy = RequiredMappingStrategy.Target)]
+public partial class FutsConnectorToConnectorDtoMapper : MapperBase<Connector, ConnectorDto>
+{
+    public override partial ConnectorDto Map(Connector source);
+
+    public override partial void Map(Connector source, ConnectorDto destination);
+}
+
+[Mapper(RequiredMappingStrategy = RequiredMappingStrategy.Target)]
+public partial class FutsCreateUpdateConnectorDtoToConnectorMapper : MapperBase<CreateUpdateConnectorDto, Connector>
+{
+    public override partial Connector Map(CreateUpdateConnectorDto source);
+
+    public override partial void Map(CreateUpdateConnectorDto source, Connector destination);
 }
 
 [Mapper(RequiredMappingStrategy = RequiredMappingStrategy.Target)]
