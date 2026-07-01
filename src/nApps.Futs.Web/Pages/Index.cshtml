@@ -21,6 +21,69 @@
 
 <div class="getting-started-page">
     <div class="row mb-3">
+        <div class="col-12">
+            <div class="row g-3">
+                <div class="col-sm-6 col-md-4 col-xl-3">
+                    <div class="card shadow-sm h-100">
+                        <div class="card-body">
+                            <div class="text-muted small">@L["KpiTotalChargers"].Value</div>
+                            <div class="fs-2 fw-bold">@Model.TotalChargers</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-sm-6 col-md-4 col-xl-3">
+                    <div class="card shadow-sm h-100">
+                        <div class="card-body">
+                            <div class="text-muted small">@L["KpiTotalConnectors"].Value</div>
+                            <div class="fs-2 fw-bold">@Model.TotalConnectors</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-sm-6 col-md-4 col-xl-3">
+                    <div class="card shadow-sm h-100">
+                        <div class="card-body">
+                            <div class="text-muted small">@L["KpiAvailableConnectors"].Value</div>
+                            <div class="fs-2 fw-bold text-primary">@Model.AvailableConnectors</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-sm-6 col-md-4 col-xl-3">
+                    <div class="card shadow-sm h-100">
+                        <div class="card-body">
+                            <div class="text-muted small">@L["KpiChargingConnectors"].Value</div>
+                            <div class="fs-2 fw-bold text-success">@Model.ChargingConnectors</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-sm-6 col-md-4 col-xl-3">
+                    <div class="card shadow-sm h-100">
+                        <div class="card-body">
+                            <div class="text-muted small">@L["KpiFaultConnectors"].Value</div>
+                            <div class="fs-2 fw-bold text-danger">@Model.FaultConnectors</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-sm-6 col-md-4 col-xl-3">
+                    <div class="card shadow-sm h-100">
+                        <div class="card-body">
+                            <div class="text-muted small">@L["KpiOutOfServiceConnectors"].Value</div>
+                            <div class="fs-2 fw-bold text-warning">@Model.OutOfServiceConnectors</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-sm-6 col-md-4 col-xl-3">
+                    <div class="card shadow-sm h-100">
+                        <div class="card-body">
+                            <div class="text-muted small">@L["KpiConnectedChargePoints"].Value</div>
+                            <div class="fs-2 fw-bold text-success">@Model.ConnectedChargePoints</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row mb-3">
         <div class="col-xl-6 col-12 d-flex">
             <div class="card h-lg-100 w-100 overflow-hidden getting-started-hero-card">
                 <div class="card-body">

@@ -520,10 +520,10 @@ static string ReadSetting(string label, string current)
 
 static class Config
 {
-    public static string ServerUrl    = "ws://localhost:5080";
-    public static string Cp16Id      = "CP001";
+    public static string ServerUrl    = "wss://localhost:44370";
+    public static string Cp16Id      = "dsadsa";
     public static string Cp16Secret  = "CP001-DEMO-SECRET";
-    public static string Cp201Id     = "CP201";
+    public static string Cp201Id     = "dsadsa";
     public static string Cp201Secret = "CP201-DEMO-SECRET";
 }
 

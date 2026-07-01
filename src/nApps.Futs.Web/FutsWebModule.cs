@@ -1,6 +1,7 @@
 ﻿using System.IO;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Hosting;
+using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.HttpOverrides;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.Extensions.Configuration;
@@ -8,6 +9,7 @@ using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 using nApps.Futs.MongoDB;
 using nApps.Futs.Localization;
+using nApps.Futs.Web.Ocpp;
 using nApps.Futs.MultiTenancy;
 using nApps.Futs.Permissions;
 using nApps.Futs.Web.Menus;
@@ -152,6 +154,9 @@ public class FutsWebModule : AbpModule
         ConfigureNavigationServices();
         ConfigureAutoApiControllers();
         ConfigureSwaggerServices(context.Services);
+        context.Services.AddSingleton<ChargerConnectionRegistry>();
+        context.Services.AddScoped<OcppStateService>();
+        context.Services.AddScoped<OcppWebSocketHandler>();
 
         Configure<PermissionManagementOptions>(options =>
         {
@@ -306,6 +311,17 @@ public class FutsWebModule : AbpModule
 
         app.UseCorrelationId();
         app.UseRouting();
+        app.UseWebSockets();
+        app.Use(next => async context =>
+        {
+            if (context.Request.Path.StartsWithSegments("/ocpp"))
+            {
+                var handler = context.RequestServices.GetRequiredService<OcppWebSocketHandler>();
+                await handler.HandleAsync(context);
+                return;
+            }
+            await next(context);
+        });
         app.MapAbpStaticAssets();
         app.UseAbpStudioLink();
         app.UseAbpSecurityHeaders();

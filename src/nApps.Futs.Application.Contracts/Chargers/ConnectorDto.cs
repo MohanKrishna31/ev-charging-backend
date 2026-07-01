@@ -19,6 +19,16 @@ public class ConnectorDto
 
     public int? MaxPower { get; set; }
 
+    public double? LastMeterEnergyWh { get; set; }
+
+    public double? LastMeterPowerW { get; set; }
+
+    public double? LastMeterCurrentA { get; set; }
+
+    public double? LastMeterVoltageV { get; set; }
+
+    public DateTime? LastMeterTimestamp { get; set; }
+
     public string? Tariff { get; set; }
 
     public string? QrPayload { get; set; }

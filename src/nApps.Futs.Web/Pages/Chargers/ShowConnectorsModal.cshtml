@@ -7,6 +7,21 @@
 @inject IStringLocalizer<FutsResource> L
 @{
     Layout = null;
+    var connectors = Model.Charger.Connectors ?? new List<ConnectorDto>();
+    var totalConnectors = connectors.Count;
+    var availableCount = connectors.Count(c => c.Status == ConnectorStatus.Available);
+    var chargingCount = connectors.Count(c => c.Status == ConnectorStatus.Charging);
+    var faultCount = connectors.Count(c => c.Status == ConnectorStatus.Fault);
+    var outOfServiceCount = connectors.Count(c => c.Status == ConnectorStatus.OutOfService);
+}
+
+@functions {
+    private static string GetConnectorStatusBadgeClass(ConnectorStatus status)
+        => status == ConnectorStatus.Available ? "bg-primary" :
+           status == ConnectorStatus.Charging ? "bg-success" :
+           status == ConnectorStatus.Fault ? "bg-danger" :
+           status == ConnectorStatus.OutOfService ? "bg-warning text-dark" :
+           "bg-secondary";
 }
 
 <abp-modal size="Large">
@@ -15,6 +30,41 @@
         <div class="mb-3">
             <div><strong>@L["ChargerCode"].Value:</strong> @Model.Charger.ChargerCode</div>
             <div><strong>@L["StationName"].Value:</strong> @Model.Charger.StationName</div>
+            <div id="OcppConnectionStatus" data-charge-point-id="@Model.Charger.ChargerCode">
+                <strong>@L["ConnectionStatus"].Value:</strong> <span class="badge bg-secondary">Loading...</span>
+            </div>
+        </div>
+        <div class="row gx-2 gy-2 mb-3">
+            <div class="col-6 col-md-2">
+                <div class="border rounded p-2 text-center bg-light">
+                    <div class="text-muted small">@L["ConnectorKpiTotal"].Value</div>
+                    <div id="ConnectorKpiTotal" class="fs-4 fw-bold">@totalConnectors</div>
+                </div>
+            </div>
+            <div class="col-6 col-md-2">
+                <div class="border rounded p-2 text-center bg-light">
+                    <div class="text-muted small">@L["ConnectorKpiAvailable"].Value</div>
+                    <div id="ConnectorKpiAvailable" class="fs-4 fw-bold">@availableCount</div>
+                </div>
+            </div>
+            <div class="col-6 col-md-2">
+                <div class="border rounded p-2 text-center bg-light">
+                    <div class="text-muted small">@L["ConnectorKpiCharging"].Value</div>
+                    <div id="ConnectorKpiCharging" class="fs-4 fw-bold">@chargingCount</div>
+                </div>
+            </div>
+            <div class="col-6 col-md-2">
+                <div class="border rounded p-2 text-center bg-light">
+                    <div class="text-muted small">@L["ConnectorKpiFault"].Value</div>
+                    <div id="ConnectorKpiFault" class="fs-4 fw-bold">@faultCount</div>
+                </div>
+            </div>
+            <div class="col-6 col-md-2">
+                <div class="border rounded p-2 text-center bg-light">
+                    <div class="text-muted small">@L["ConnectorKpiOutOfService"].Value</div>
+                    <div id="ConnectorKpiOutOfService" class="fs-4 fw-bold">@outOfServiceCount</div>
+                </div>
+            </div>
         </div>
         <div class="table-responsive">
             <table class="table table-sm align-middle">
@@ -23,11 +73,14 @@
                         <th>@L["ConnectorNo"].Value</th>
                         <th>@L["ConnectorType"].Value</th>
                         <th>@L["PowerType"].Value</th>
-                        <th>@L["Voltage"].Value</th>
+                                <th>@L["Voltage"].Value</th>
                         <th>@L["Current"].Value</th>
+                        <th>@L["Power"].Value</th>
+                        <th>@L["Energy"].Value</th>
                         <th>@L["MaxPower"].Value</th>
                         <th>@L["Tariff"].Value</th>
                         <th>@L["Status"].Value</th>
+                        <th>@L["Actions"].Value</th>
                         <th>@L["QR"].Value</th>
                     </tr>
                 </thead>
@@ -36,15 +89,29 @@
                     {
                         foreach (var connector in Model.Charger.Connectors)
                         {
-                            <tr>
+                            <tr data-connector-no="@connector.ConnectorNo">
                                 <td>@connector.ConnectorNo</td>
                                 <td>@L["Enum:ConnectorType." + (int)connector.ConnectorType].Value</td>
                                 <td>@L["Enum:PowerType." + (int)connector.PowerType].Value</td>
-                                <td>@(connector.Voltage?.ToString() ?? "-")</td>
-                                <td>@(connector.Current?.ToString() ?? "-")</td>
+                                <td class="connector-voltage">@(connector.Voltage?.ToString() ?? "-")</td>
+                                <td class="connector-current">@(connector.Current?.ToString() ?? "-")</td>
+                                <td class="connector-power">@(connector.LastMeterPowerW.HasValue ? (connector.LastMeterPowerW.Value / 1000.0).ToString("F2") : "-")</td>
+                                <td class="connector-energy">@(connector.LastMeterEnergyWh?.ToString("F0") ?? "-")</td>
                                 <td>@(connector.MaxPower?.ToString() ?? "-")</td>
                                 <td>@(connector.Tariff ?? "-")</td>
-                                <td>@L["Enum:ConnectorStatus." + (int)connector.Status].Value</td>
+                                <td>
+                                    <span class="badge connector-status-badge @GetConnectorStatusBadgeClass(connector.Status)">
+                                        @L["Enum:ConnectorStatus." + (int)connector.Status].Value
+                                    </span>
+                                </td>
+                                <td>
+                                    <div class="btn-group btn-group-sm" role="group">
+                                        <button type="button" class="btn btn-outline-primary request-start-transaction" data-connector-no="@connector.ConnectorNo">@L["Start"].Value</button>
+                                        <button type="button" class="btn btn-outline-danger request-stop-transaction" data-connector-no="@connector.ConnectorNo">@L["Stop"].Value</button>
+                                        <button type="button" class="btn btn-outline-warning unlock-connector" data-connector-no="@connector.ConnectorNo">@L["Unlock"].Value</button>
+                                        <button type="button" class="btn btn-outline-secondary change-availability" data-connector-no="@connector.ConnectorNo">@L["Availability"].Value</button>
+                                    </div>
+                                </td>
                                 <td>
                                     @if (!string.IsNullOrEmpty(connector.QrImageBase64))
                                     {
@@ -61,7 +128,7 @@
                     else
                     {
                         <tr>
-                            <td colspan="9" class="text-center text-muted">@L["NoData"].Value</td>
+                            <td colspan="10" class="text-center text-muted">@L["NoData"].Value</td>
                         </tr>
                     }
                 </tbody>

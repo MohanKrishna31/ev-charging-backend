@@ -104,8 +104,18 @@ public partial class FutsConnectorToConnectorDtoMapper : MapperBase<Connector, C
 [Mapper(RequiredMappingStrategy = RequiredMappingStrategy.Target)]
 public partial class FutsCreateUpdateConnectorDtoToConnectorMapper : MapperBase<CreateUpdateConnectorDto, Connector>
 {
+    [MapperIgnoreTarget(nameof(Connector.LastMeterEnergyWh))]
+    [MapperIgnoreTarget(nameof(Connector.LastMeterPowerW))]
+    [MapperIgnoreTarget(nameof(Connector.LastMeterCurrentA))]
+    [MapperIgnoreTarget(nameof(Connector.LastMeterVoltageV))]
+    [MapperIgnoreTarget(nameof(Connector.LastMeterTimestamp))]
     public override partial Connector Map(CreateUpdateConnectorDto source);
 
+    [MapperIgnoreTarget(nameof(Connector.LastMeterEnergyWh))]
+    [MapperIgnoreTarget(nameof(Connector.LastMeterPowerW))]
+    [MapperIgnoreTarget(nameof(Connector.LastMeterCurrentA))]
+    [MapperIgnoreTarget(nameof(Connector.LastMeterVoltageV))]
+    [MapperIgnoreTarget(nameof(Connector.LastMeterTimestamp))]
     public override partial void Map(CreateUpdateConnectorDto source, Connector destination);
 }
 
