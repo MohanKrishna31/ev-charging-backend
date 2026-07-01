@@ -31,23 +31,14 @@ public class FutsMenuContributor : IMenuContributor
             )
         );
 
-        context.Menu.AddItem(
-            new ApplicationMenuItem(
-                FutsMenus.VendorProfile,
-                l["Menu:VendorProfile"],
-                "~/VendorProfile",
-                icon: "fa fa-building",
-                order: 2
-            ).RequirePermissions(FutsPermissions.VendorProfile.Manage)
-        );
-
+      
         context.Menu.AddItem(
             new ApplicationMenuItem(
                 FutsMenus.StationManagement,
                 l["Menu:Stations"],
                 "~/Stations",
                 icon: "fa fa-charging-station",
-                order: 3
+                order: 2
             ).RequirePermissions(FutsPermissions.Stations.Default)
         );
 
@@ -57,9 +48,21 @@ public class FutsMenuContributor : IMenuContributor
                 l["Menu:Chargers"],
                 "~/Chargers",
                 icon: "fa fa-bolt",
-                order: 4
+                order: 3
             ).RequirePermissions(FutsPermissions.Chargers.Default)
         );
+
+        context.Menu.AddItem(
+          new ApplicationMenuItem(
+              FutsMenus.VendorProfile,
+              l["Menu:VendorProfile"],
+              "~/VendorProfile",
+              icon: "fa fa-building",
+              order: 4
+          ).RequirePermissions(FutsPermissions.VendorProfile.Manage)
+      );
+
+
         //Administration
         var administration = context.Menu.GetAdministration();
         administration.Order = 6;
@@ -78,32 +81,6 @@ public class FutsMenuContributor : IMenuContributor
         administration.SetSubItemOrder(SettingManagementMenuNames.GroupName, 3);
         //Administration->Settings
         administration.SetSubItemOrder(SettingManagementMenuNames.GroupName, 8);
-
-        context.Menu.AddItem(
-            new ApplicationMenuItem(
-                "BooksStore",
-                l["Menu:Futs"],
-                icon: "fa fa-book"
-            ).AddItem(
-                new ApplicationMenuItem(
-                    "BooksStore.Books",
-                    l["Menu:Books"],
-                    url: "/Books"
-                ).RequirePermissions(FutsPermissions.Books.Default)
-            ).AddItem(
-                new ApplicationMenuItem(
-                    "BooksStore.Authors",
-                    l["Menu:Authors"],
-                    url: "/Authors"
-                ).RequirePermissions(FutsPermissions.Authors.Default)
-            ).AddItem(
-                new ApplicationMenuItem(
-                    FutsMenus.StationManagement,
-                    l["Menu:Stations"],
-                    url: "/Stations"
-                ).RequirePermissions(FutsPermissions.Stations.Default)
-            )
-        );
 
         return Task.CompletedTask;
     }
