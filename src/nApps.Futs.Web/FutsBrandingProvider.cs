@@ -15,5 +15,5 @@ public class FutsBrandingProvider : DefaultBrandingProvider
         _localizer = localizer;
     }
 
-    public override string AppName => "Future Under The Sun";
+    public override string AppName => "FUTS CMS";
 }

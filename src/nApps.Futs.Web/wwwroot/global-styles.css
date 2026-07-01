@@ -6,3 +6,168 @@
     --lpx-logo: url('/images/logo/leptonxlite/logo-dark-thumbnail.png');
     background-position: left;
 }
+
+/* Custom overrides for ABP/Lepton UI */
+body {
+    font-family: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+.abp-page .card,
+.abp-page .card-body {
+    border-radius: 8px;
+}
+
+.lpx-sidebar,
+.lpx-topbar {
+    box-shadow: none;
+}
+
+.lpx-content {
+    background-color: #f7f8fa;
+}
+
+/* Theme color overrides for a corporate EV charging management UI */
+:root {
+    --lpx-theme-primary: #0c4a8a;
+    --lpx-theme-secondary: #1f2937;
+    --lpx-theme-accent: #14b8a6;
+}
+
+.lpx-sidebar {
+    background: linear-gradient(180deg, #071826 0%, #0d2035 100%);
+    color: #f8fafc;
+}
+
+.lpx-sidebar .nav-link,
+.lpx-sidebar a {
+    color: #dbeafe;
+}
+
+.lpx-sidebar .nav-link:hover,
+.lpx-sidebar .nav-link.active {
+    background: rgba(20, 184, 166, 0.15);
+    color: #ffffff;
+    border-left: 3px solid #14b8a6;
+}
+
+.lpx-topbar {
+    background: #f8fafc;
+    color: #111827;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.btn-primary,
+.btn-primary:hover,
+.btn-primary:focus,
+.btn-primary.disabled,
+.btn-primary:disabled,
+.page-item.active .page-link,
+.nav-pills .nav-link.active {
+    background-color: #0c4a8a;
+    border-color: #0c4a8a;
+    color: #ffffff;
+}
+
+.btn-secondary,
+.btn-secondary:hover,
+.btn-secondary:focus,
+.btn-secondary.disabled,
+.btn-secondary:disabled {
+    background-color: #475569;
+    border-color: #475569;
+    color: #ffffff;
+}
+
+.btn-success,
+.btn-success:hover,
+.btn-success:focus {
+    background-color: #14b8a6;
+    border-color: #14b8a6;
+    color: #ffffff;
+}
+
+.btn-secondary,
+.btn-secondary:hover,
+.btn-secondary:focus,
+.btn-secondary.disabled,
+.btn-secondary:disabled {
+    background-color: #4b5563;
+    border-color: #4b5563;
+    color: #ffffff;
+}
+
+.btn-success,
+.btn-success:hover,
+.btn-success:focus {
+    background-color: #16a34a;
+    border-color: #16a34a;
+    color: #ffffff;
+}
+
+/* Hide default Lepton/Volosoft footer branding */
+footer a[href*="leptontheme"],
+footer a[href*="volosoft"],
+.lpx-footer a[href*="leptontheme"],
+.lpx-footer a[href*="volosoft"],
+.abp-footer a[href*="leptontheme"],
+.abp-footer a[href*="volosoft"],
+.page-footer a[href*="leptontheme"],
+.page-footer a[href*="volosoft"],
+.footer a[href*="leptontheme"],
+.footer a[href*="volosoft"] {
+    display: none !important;
+}
+
+/* If footer has a copyright span or small text */
+footer span[class*="copyright"],
+footer small[class*="copyright"],
+footer .copyright,
+footer .footer-copyright {
+    display: none !important;
+}
+
+/* Hide any remaining footer branding text */
+footer small,
+footer span,
+footer p,
+footer div,
+footer a,
+.lpx-footer small,
+.lpx-footer span,
+.lpx-footer p,
+.lpx-footer div,
+.lpx-footer a,
+.abp-footer small,
+.abp-footer span,
+.abp-footer p,
+.abp-footer div,
+.abp-footer a,
+.page-footer small,
+.page-footer span,
+.page-footer p,
+.page-footer div,
+.page-footer a,
+.footer small,
+.footer span,
+.footer p,
+.footer div,
+.footer a {
+    color: transparent !important;
+    text-indent: -9999px !important;
+    line-height: 0 !important;
+    height: 0 !important;
+    overflow: hidden !important;
+}
+
+footer a[href*="leptontheme"],
+footer a[href*="volosoft"],
+.lpx-footer a[href*="leptontheme"],
+.lpx-footer a[href*="volosoft"],
+.abp-footer a[href*="leptontheme"],
+.abp-footer a[href*="volosoft"],
+.page-footer a[href*="leptontheme"],
+.page-footer a[href*="volosoft"],
+.footer a[href*="leptontheme"],
+.footer a[href*="volosoft"] {
+    display: none !important;
+}
