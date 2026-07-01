@@ -68,6 +68,26 @@
             energyCell.textContent = connector.lastMeterEnergyWh != null ? connector.lastMeterEnergyWh.toFixed(0) : '-';
         }
 
+        var targetCell = row.querySelector('.connector-target');
+        var progressCell = row.querySelector('.connector-progress');
+        if (targetCell && progressCell) {
+            var targetWh = connector.targetEnergyWh != null ? connector.targetEnergyWh : (connector.lastMeterEnergyWh != null ? 40000 : null);
+            if (targetWh != null) {
+                targetCell.textContent = (targetWh / 1000).toFixed(1) + ' kWh';
+                if (connector.lastMeterEnergyWh != null) {
+                    var percent = Math.round(Math.min(100, Math.max(0, (connector.lastMeterEnergyWh / targetWh) * 100)));
+                    progressCell.innerHTML = '<div class="progress" style="height: 18px;"><div class="progress-bar" role="progressbar" style="width: ' + percent + '%;" aria-valuenow="' + percent + '" aria-valuemin="0" aria-valuemax="100">' + percent + '%</div></div>';
+                }
+                else {
+                    progressCell.innerHTML = '<span class="text-muted">-</span>';
+                }
+            }
+            else {
+                targetCell.textContent = '-';
+                progressCell.innerHTML = '<span class="text-muted">-</span>';
+            }
+        }
+
         var powerCell = row.querySelector('.connector-power');
         if (powerCell) {
             powerCell.textContent = connector.lastMeterPowerW != null ? (connector.lastMeterPowerW / 1000).toFixed(2) : '-';

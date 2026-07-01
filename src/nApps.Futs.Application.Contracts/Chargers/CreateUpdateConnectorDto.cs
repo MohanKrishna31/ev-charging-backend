@@ -21,6 +21,8 @@ public class CreateUpdateConnectorDto
 
     public int? MaxPower { get; set; }
 
+    public double? TargetEnergyWh { get; set; }
+
     [StringLength(ChargerConsts.MaxConnectorTariffLength)]
     public string? Tariff { get; set; }
 

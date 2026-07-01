@@ -23,6 +23,7 @@ public sealed record OcppConnectorDetailsDto(
     double? LastMeterPowerW,
     double? LastMeterCurrentA,
     double? LastMeterVoltageV,
+    double? TargetEnergyWh,
     DateTime? LastMeterTimestamp);
 public sealed record OcppChargerDetailsDto(
     string ChargerCode,

@@ -17,6 +17,7 @@ namespace nApps.Futs.Web.Ocpp;
 [Route("api/ocpp/command")]
 public class OcppCommandController : AbpController
 {
+    private const double DefaultTargetEnergyWh = 40000.0;
     private readonly ChargerConnectionRegistry _registry;
     private readonly IRepository<Charger, Guid> _chargerRepository;
 
@@ -65,6 +66,7 @@ public class OcppCommandController : AbpController
             connector.LastMeterPowerW,
             connector.LastMeterCurrentA,
             connector.LastMeterVoltageV,
+            connector.TargetEnergyWh ?? (connector.LastMeterEnergyWh.HasValue ? DefaultTargetEnergyWh : null),
             connector.LastMeterTimestamp)).ToList();
 
         var details = new OcppChargerDetailsDto(

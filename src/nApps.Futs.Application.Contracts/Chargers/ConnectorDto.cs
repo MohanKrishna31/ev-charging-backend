@@ -19,6 +19,8 @@ public class ConnectorDto
 
     public int? MaxPower { get; set; }
 
+    public double? TargetEnergyWh { get; set; }
+
     public double? LastMeterEnergyWh { get; set; }
 
     public double? LastMeterPowerW { get; set; }

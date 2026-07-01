@@ -77,6 +77,8 @@
                         <th>@L["Current"].Value</th>
                         <th>@L["Power"].Value</th>
                         <th>@L["Energy"].Value</th>
+                        <th>Target</th>
+                        <th>Progress</th>
                         <th>@L["MaxPower"].Value</th>
                         <th>@L["Tariff"].Value</th>
                         <th>@L["Status"].Value</th>
@@ -97,6 +99,8 @@
                                 <td class="connector-current">@(connector.Current?.ToString() ?? "-")</td>
                                 <td class="connector-power">@(connector.LastMeterPowerW.HasValue ? (connector.LastMeterPowerW.Value / 1000.0).ToString("F2") : "-")</td>
                                 <td class="connector-energy">@(connector.LastMeterEnergyWh?.ToString("F0") ?? "-")</td>
+                                <td class="connector-target text-end">-</td>
+                                <td class="connector-progress">-</td>
                                 <td>@(connector.MaxPower?.ToString() ?? "-")</td>
                                 <td>@(connector.Tariff ?? "-")</td>
                                 <td>
@@ -128,7 +132,7 @@
                     else
                     {
                         <tr>
-                            <td colspan="10" class="text-center text-muted">@L["NoData"].Value</td>
+                            <td colspan="12" class="text-center text-muted">@L["NoData"].Value</td>
                         </tr>
                     }
                 </tbody>
