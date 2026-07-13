@@ -4,33 +4,40 @@ namespace nApps.Futs.Stations;
 
 public class CreateUpdateStationDto
 {
-    [Required]
-    [StringLength(StationConsts.MaxStationCodeLength)]
+    [Required(ErrorMessage = "Station Code is required")]
+    [StringLength(StationConsts.MaxStationCodeLength, ErrorMessage = "Station Code cannot exceed {1} characters")]
     public string StationCode { get; set; } = string.Empty;
 
-    [Required]
-    [StringLength(StationConsts.MaxNameLength)]
+    [Required(ErrorMessage = "Station Name is required")]
+    [StringLength(StationConsts.MaxNameLength, ErrorMessage = "Station Name cannot exceed {1} characters")]
     public string Name { get; set; } = string.Empty;
 
-    [StringLength(StationConsts.MaxAddressLength)]
+    [Required(ErrorMessage = "Address is required")]
+    [StringLength(StationConsts.MaxAddressLength, ErrorMessage = "Address cannot exceed {1} characters")]
     public string? Address { get; set; }
 
+    [Required(ErrorMessage = "Latitude is required")]
     public double? Latitude { get; set; }
 
+    [Required(ErrorMessage = "Longitude is required")]
     public double? Longitude { get; set; }
 
-    [StringLength(StationConsts.MaxContactInfoLength)]
+    [Required(ErrorMessage = "Contact Info is required")]
+    [StringLength(StationConsts.MaxContactInfoLength, ErrorMessage = "Contact Info cannot exceed {1} characters")]
     public string? ContactInfo { get; set; }
 
-    [StringLength(StationConsts.MaxBusinessHoursLength)]
+    [Required(ErrorMessage = "Business Hours are required")]
+    [StringLength(StationConsts.MaxBusinessHoursLength, ErrorMessage = "Business Hours cannot exceed {1} characters")]
     public string? BusinessHours { get; set; }
 
-    [StringLength(StationConsts.MaxFacilitiesLength)]
+    [Required(ErrorMessage = "Facilities are required")]
+    [StringLength(StationConsts.MaxFacilitiesLength, ErrorMessage = "Facilities cannot exceed {1} characters")]
     public string? Facilities { get; set; }
 
-    [StringLength(StationConsts.MaxOtherInfoJsonLength)]
+    [Required(ErrorMessage = "Other Info is required")]
+    [StringLength(StationConsts.MaxOtherInfoJsonLength, ErrorMessage = "Other Info cannot exceed {1} characters")]
     public string? OtherInfoJson { get; set; }
 
-    [Required]
+    [Required(ErrorMessage = "Status is required")]
     public StationStatus Status { get; set; } = StationStatus.Active;
 }

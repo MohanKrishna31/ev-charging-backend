@@ -8,4 +8,5 @@ public class FutsMenus
     public const string VendorProfile = Prefix + ".VendorProfile";
     public const string StationManagement = Prefix + ".StationManagement";
     public const string ChargerManagement = Prefix + ".ChargerManagement";
+    public const string SessionManagement = Prefix + ".SessionManagement";
 }

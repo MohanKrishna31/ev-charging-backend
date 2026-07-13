@@ -4,7 +4,6 @@
     z-index: 2;
 }
 
-
 .getting-started-hero-card .card-body {
     position: relative;
 }
@@ -162,5 +161,24 @@
 
 .lpx-theme-dark .mvc-razor-pages {
     background-image: url('/images/getting-started/mvc-razor-pages.svg');
+}
+
+/* =========================================================
+   DARK MODE FIXES FOR HOME PAGE CARDS
+   ========================================================= */
+[data-theme="dark"] .card .text-primary {
+    color: #60a5fa !important;
+}
+
+[data-theme="dark"] .card .text-success {
+    color: #34d399 !important;
+}
+
+[data-theme="dark"] .card .text-danger {
+    color: #f87171 !important;
+}
+
+[data-theme="dark"] .card .text-warning {
+    color: #fbbf24 !important;
 }
 /* Getting-Started End */

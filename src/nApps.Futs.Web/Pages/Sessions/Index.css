@@ -1,0 +1,92 @@
+.session-status-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 600;
+}
+
+.session-status-upcoming {
+    background: var(--ev-border);
+    color: var(--ev-text-muted);
+}
+
+.session-status-preparing {
+    background: var(--ev-primary);
+    color: #ffffff;
+}
+
+.session-status-charging {
+    background: var(--ev-success);
+    color: #ffffff;
+}
+
+.session-status-suspended {
+    background: var(--ev-warning);
+    color: #111827;
+}
+
+.session-status-completed {
+    background: #0dcaf0;
+    color: #111827;
+}
+
+.session-status-stopped {
+    background: var(--ev-border);
+    color: var(--ev-text-muted);
+}
+
+.session-status-cancelled {
+    background: var(--ev-danger);
+    color: #ffffff;
+}
+
+.session-status-faulted {
+    background: #6f42c1;
+    color: #ffffff;
+}
+
+/* =========================================================
+   DARK MODE FIXES
+   ========================================================= */
+[data-theme="dark"] .session-status-upcoming {
+    background: #1e293b;
+    color: #94a3b8;
+}
+
+[data-theme="dark"] .session-status-preparing {
+    background: #3b82f6;
+    color: #ffffff;
+}
+
+[data-theme="dark"] .session-status-charging {
+    background: #2b8c4a;
+    color: #ffffff;
+}
+
+[data-theme="dark"] .session-status-suspended {
+    background: #d4a017;
+    color: #111827;
+}
+
+[data-theme="dark"] .session-status-completed {
+    background: #22b8d1;
+    color: #111827;
+}
+
+[data-theme="dark"] .session-status-stopped {
+    background: #1e293b;
+    color: #94a3b8;
+}
+
+[data-theme="dark"] .session-status-cancelled {
+    background: #c0392b;
+    color: #ffffff;
+}
+
+[data-theme="dark"] .session-status-faulted {
+    background: #7c3aed;
+    color: #ffffff;
+}

@@ -53,12 +53,22 @@ public class FutsMenuContributor : IMenuContributor
         );
 
         context.Menu.AddItem(
+            new ApplicationMenuItem(
+                FutsMenus.SessionManagement,
+                l["Menu:Sessions"],
+                "~/Sessions",
+                icon: "fa fa-history",
+                order: 4
+                ).RequirePermissions(FutsPermissions.Sessions.Default)
+        );
+
+        context.Menu.AddItem(
           new ApplicationMenuItem(
               FutsMenus.VendorProfile,
               l["Menu:VendorProfile"],
               "~/VendorProfile",
               icon: "fa fa-building",
-              order: 4
+              order: 5
           ).RequirePermissions(FutsPermissions.VendorProfile.Manage)
       );
 

@@ -1,0 +1,39 @@
+﻿@page
+@using Microsoft.AspNetCore.Authorization
+@using Microsoft.Extensions.Localization
+@using nApps.Futs.Localization
+@using nApps.Futs.Permissions
+@model nApps.Futs.Web.Pages.Sessions.IndexModel
+@inject IStringLocalizer<FutsResource> L
+@inject IAuthorizationService AuthorizationService
+
+@section styles{
+    <abp-style src="/Pages/Sessions/Index.css" />
+}
+
+@section scripts{
+    <abp-script src="/Pages/Sessions/Index.js"></abp-script>
+    <abp-script src="/Pages/Sessions/CreateModal.js"></abp-script>
+    <abp-script src="/Pages/Sessions/ViewModal.js"></abp-script>
+}
+
+<abp-card>
+    <abp-card-header>
+        <abp-row>
+            <abp-column size-md="_8">
+                <abp-card-title>@L["Menu:Sessions"]</abp-card-title>
+            </abp-column>
+            <abp-column size-md="_4" class="text-end">
+                @if (await AuthorizationService.IsGrantedAsync(FutsPermissions.Sessions.Create))
+                {
+                    <abp-button id="NewSessionButton" text="@L["NewSession"]" icon="plus" button-type="Primary" />
+                }
+            </abp-column>
+        </abp-row>
+    </abp-card-header>
+    <abp-card-body>
+        <abp-table striped-rows="true" id="SessionsTable"></abp-table>
+    </abp-card-body>
+</abp-card>
+
+<!-- The modal is loaded via ABP ModalManager, no need to define it here -->

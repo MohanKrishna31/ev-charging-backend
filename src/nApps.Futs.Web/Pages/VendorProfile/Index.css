@@ -1,132 +1,240 @@
-.vendor-profile-shell {
-    display: grid;
-    grid-template-columns: 260px 1fr;
-    gap: 1.25rem;
+/* =========================================================
+   EV LANE EXACT PALETTE SCOPE
+   NOTE: Global --ev-* variables are now defined in global-styles.css
+   ========================================================= */
+#VendorProfileThemeScope {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    /* Expands component to fill LeptonX padding */
+    margin: -1.5rem;
+    padding: 1.5rem;
+    min-height: calc(100vh - 80px);
+    /* Inherits CSS variables from :root and [data-theme="dark"] */
 }
 
-.vendor-profile-tabs {
-    background: var(--lpx-card-bg, var(--bs-light));
-    border: 1px solid var(--lpx-border-color, var(--bs-border-color));
-    border-radius: 0.85rem;
-    padding: 0.6rem;
-    height: fit-content;
-    position: sticky;
-    top: 1rem;
-}
+    /* =========================================================
+   HEADER STYLING
+   ========================================================= */
+    #VendorProfileThemeScope .ev-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-end;
+        margin-bottom: 1.5rem;
+    }
 
-.vendor-profile-tabs .nav-link {
-    border-radius: 0.7rem;
-    color: var(--bs-secondary-color);
-    font-weight: 600;
-    display: flex;
-    gap: 0.55rem;
-    align-items: center;
-    text-align: left;
-    padding: 0.72rem 0.85rem;
-    transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
-}
+    #VendorProfileThemeScope .ev-page-title {
+        font-size: 1.5rem;
+        font-weight: 600;
+        color: var(--ev-text-main) !important;
+    }
 
+    #VendorProfileThemeScope .ev-page-subtitle {
+        font-size: 0.9rem;
+        color: var(--ev-text-muted) !important;
+        margin-top: 0.25rem;
+    }
+
+    /* =========================================================
+   BUTTONS
+   ========================================================= */
+    #VendorProfileThemeScope .ev-btn-primary {
+        background-color: var(--ev-accent) !important;
+        border: 1px solid var(--ev-accent) !important;
+        color: #ffffff !important;
+        border-radius: 6px;
+        padding: 0.5rem 1.25rem;
+        font-size: 0.95rem;
+        font-weight: 500;
+        transition: all 0.2s;
+    }
+
+    #VendorProfileThemeScope .ev-btn-outline {
+        background-color: transparent !important;
+        border: 1px solid var(--ev-border) !important;
+        color: var(--ev-text-main) !important;
+        border-radius: 6px;
+        padding: 0.4rem 1rem;
+        font-size: 0.85rem;
+        font-weight: 500;
+    }
+
+    /* =========================================================
+   UNIFIED SETTINGS CARD
+   ========================================================= */
+    #VendorProfileThemeScope .ev-settings-card {
+        display: flex;
+        background-color: var(--ev-card-bg);
+        border: 1px solid var(--ev-border);
+        border-radius: 8px;
+        min-height: 550px;
+        overflow: hidden;
+    }
+
+    /* Sidebar Inside the Card */
+    #VendorProfileThemeScope .ev-settings-sidebar {
+        width: 280px;
+        border-right: 1px solid var(--ev-border);
+        background-color: var(--ev-card-bg);
+        padding: 1.5rem 1rem;
+    }
+
+        #VendorProfileThemeScope .ev-settings-sidebar .nav-link {
+            color: var(--ev-text-muted) !important;
+            background-color: transparent !important;
+            border: none;
+            border-radius: 6px;
+            padding: 0.65rem 0.85rem;
+            text-align: left;
+            font-weight: 500;
+            font-size: 0.9rem;
+            margin-bottom: 0.25rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+            #VendorProfileThemeScope .ev-settings-sidebar .nav-link:hover {
+                background-color: rgba(128,128,128,0.05) !important;
+                color: var(--ev-text-main) !important;
+            }
+
+            #VendorProfileThemeScope .ev-settings-sidebar .nav-link.active {
+                color: var(--ev-text-main) !important;
+                background-color: var(--ev-accent-bg) !important;
+            }
+
+    /* Content Area Inside the Card */
+    #VendorProfileThemeScope .ev-settings-content {
+        flex: 1;
+        padding: 2.5rem;
+        background-color: var(--ev-card-bg);
+    }
+
+/* -----------------------------------------------------
+   RESTORED COLORED ICONS
+   ----------------------------------------------------- */
 .tab-icon {
-    width: 1.45rem;
-    height: 1.45rem;
-    border-radius: 0.38rem;
+    width: 2rem;
+    height: 2rem;
+    border-radius: 0.5rem;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    font-size: 0.8rem;
-    border: 1px solid transparent;
-}
-
-.tab-icon i {
-    text-align: center;
-    opacity: 0.92;
+    font-size: 0.95rem;
 }
 
 .tab-icon-company {
     color: #0b5ed7;
-    background: rgba(13, 110, 253, 0.12);
-    border-color: rgba(13, 110, 253, 0.22);
+    background: rgba(13, 110, 253, 0.1);
 }
 
 .tab-icon-tax {
     color: #0f766e;
-    background: rgba(15, 118, 110, 0.12);
-    border-color: rgba(15, 118, 110, 0.24);
+    background: rgba(15, 118, 110, 0.1);
 }
 
 .tab-icon-contact {
     color: #7c3aed;
-    background: rgba(124, 58, 237, 0.12);
-    border-color: rgba(124, 58, 237, 0.24);
+    background: rgba(124, 58, 237, 0.1);
 }
 
 .tab-icon-location {
     color: #dc2626;
-    background: rgba(220, 38, 38, 0.12);
-    border-color: rgba(220, 38, 38, 0.24);
+    background: rgba(220, 38, 38, 0.1);
 }
 
 .tab-icon-additional {
     color: #ca8a04;
-    background: rgba(202, 138, 4, 0.12);
-    border-color: rgba(202, 138, 4, 0.24);
+    background: rgba(202, 138, 4, 0.1);
 }
 
 .tab-icon-notes {
     color: #475569;
-    background: rgba(71, 85, 105, 0.12);
-    border-color: rgba(71, 85, 105, 0.24);
+    background: rgba(71, 85, 105, 0.1);
 }
 
-.vendor-profile-tabs .nav-link:hover {
-    background: rgba(var(--bs-primary-rgb), 0.08);
-    color: var(--bs-emphasis-color);
-    transform: translateX(2px);
+/* =========================================================
+   FORMS & INPUTS (Scoped)
+   ========================================================= */
+#VendorProfileThemeScope .ev-pane-title {
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: var(--ev-text-main);
+    margin-bottom: 2rem;
 }
 
-.vendor-profile-tabs .nav-link.active {
-    background: linear-gradient(90deg, rgba(var(--bs-primary-rgb), 0.18), rgba(var(--bs-primary-rgb), 0.07));
-    color: var(--bs-primary);
-    border: 1px solid rgba(var(--bs-primary-rgb), 0.25);
+#VendorProfileThemeScope label,
+#VendorProfileThemeScope .form-label {
+    color: var(--ev-text-muted) !important;
+    font-size: 0.85rem;
+    font-weight: 500;
+    margin-bottom: 0.4rem;
 }
 
-.vendor-profile-content .tab-pane {
-    border: 1px solid var(--lpx-border-color, var(--bs-border-color));
-    border-radius: 0.85rem;
-    padding: 1.1rem 1rem;
-    background: var(--lpx-card-bg, var(--bs-body-bg));
+#VendorProfileThemeScope .form-control,
+#VendorProfileThemeScope .form-select {
+    background-color: var(--ev-input-bg) !important;
+    border: 1px solid var(--ev-input-border) !important;
+    color: var(--ev-text-main) !important;
+    border-radius: 6px;
+    padding: 0.65rem 0.85rem;
+    font-size: 0.9rem;
+    box-shadow: none !important;
+    transition: all 0.2s;
 }
 
-.tab-title {
-    font-size: 1rem;
-    font-weight: 700;
-    margin-bottom: 0.15rem;
-}
-
-.tab-subtitle {
-    color: var(--bs-secondary-color);
-    margin-bottom: 1rem;
-}
-
-#additional-info-table input.form-control {
-    min-width: 180px;
-}
-
-@media (max-width: 991.98px) {
-    .vendor-profile-shell {
-        grid-template-columns: 1fr;
+    #VendorProfileThemeScope .form-control:focus,
+    #VendorProfileThemeScope .form-select:focus {
+        border-color: var(--ev-accent) !important;
     }
 
-    .vendor-profile-tabs {
-        position: static;
-        flex-direction: row !important;
-        overflow-x: auto;
-        white-space: nowrap;
-        gap: 0.4rem;
+    #VendorProfileThemeScope .form-control::placeholder {
+        color: var(--ev-text-muted) !important;
+        opacity: 0.6;
     }
 
-    .vendor-profile-tabs .nav-link {
-        display: inline-flex;
-        width: auto;
+/* =========================================================
+   DYNAMIC TABLE
+   ========================================================= */
+#VendorProfileThemeScope .ev-dynamic-table td {
+    padding: 0.5rem 0;
+    background: transparent !important;
+    border-bottom: 1px solid var(--ev-border);
+}
+
+#VendorProfileThemeScope .ev-dynamic-table tr:last-child td {
+    border-bottom: none;
+}
+
+#VendorProfileThemeScope .ev-dynamic-input {
+    margin-bottom: 0 !important;
+}
+
+/* Animations & Responsive */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(5px);
     }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (max-width: 991px) {
+    #VendorProfileThemeScope .ev-settings-card {
+        flex-direction: column;
+    }
+
+    #VendorProfileThemeScope .ev-settings-sidebar {
+        width: 100%;
+        border-right: none;
+        border-bottom: 1px solid var(--ev-border);
+    }
+
+        #VendorProfileThemeScope .ev-settings-sidebar .nav-link {
+            display: inline-flex;
+            width: auto;
+        }
 }

@@ -9,170 +9,211 @@
     Layout = null;
 }
 
-<link rel="stylesheet" href="/Pages/Stations/StationForm.css" />
+<link rel="stylesheet" href="/Pages/Stations/StationForm.css?v=@Guid.NewGuid().ToString()" />
 
 <form id="EditStationForm" asp-page="/Stations/EditModal" method="post" enctype="multipart/form-data" class="station-form-shell">
-    <abp-modal size="Large">
+    <!-- Changed modal size from Large to ExtraLarge -->
+    <abp-modal size="ExtraLarge">
         <abp-modal-header title="@L["Edit"].Value"></abp-modal-header>
         <abp-modal-body>
             <abp-input asp-for="Id" />
 
-            <div class="station-step-tabs" data-station-tabs>
-                <button type="button" class="station-step-btn is-active" data-target="edit-basic"><span class="station-step-icon"><i class="fa fa-id-card"></i></span><span class="station-step-text">Basic</span></button>
-                <button type="button" class="station-step-btn" data-target="edit-location"><span class="station-step-icon"><i class="fa fa-map-location-dot"></i></span><span class="station-step-text">Location</span></button>
-                <button type="button" class="station-step-btn" data-target="edit-hours"><span class="station-step-icon"><i class="fa fa-clock"></i></span><span class="station-step-text">Hours & Amenities</span></button>
-                <button type="button" class="station-step-btn" data-target="edit-other-info"><span class="station-step-icon"><i class="fa fa-list-check"></i></span><span class="station-step-text">Other Info</span></button>
-                <button type="button" class="station-step-btn" data-target="edit-images"><span class="station-step-icon"><i class="fa fa-images"></i></span><span class="station-step-text">Images</span></button>
-            </div>
+            <!-- ========================================= -->
+            <!-- SIDEBAR NAVIGATION + CONTENT (Vendor Profile Style) -->
+            <!-- ========================================= -->
+            <div class="ev-settings-card">
 
-            <div class="station-step-content">
-                <div class="station-step-pane is-active" id="edit-basic">
-                    <abp-row>
-                        <abp-column size-md="_6">
-                            <abp-input asp-for="Station.StationCode" />
-                        </abp-column>
-                        <abp-column size-md="_6">
-                            <abp-input asp-for="Station.Name" />
-                        </abp-column>
-                    </abp-row>
-
-                    <abp-row>
-                        <abp-column>
-                            <label asp-for="Station.ContactInfo" class="form-label">@L["ContactInfo"]</label>
-                            <textarea asp-for="Station.ContactInfo" rows="3" class="form-control"></textarea>
-                            <span asp-validation-for="Station.ContactInfo" class="text-danger"></span>
-                        </abp-column>
-                    </abp-row>
-
-                    <abp-row>
-                        <abp-column size-md="_6">
-                            <abp-select asp-for="Station.Status" />
-                        </abp-column>
-                    </abp-row>
+                <!-- Left Sidebar -->
+                <div class="ev-settings-sidebar" role="tablist">
+                    <button class="ev-sidebar-btn active" data-target="tab-basic" type="button" role="tab">
+                        <span class="ev-tab-icon ev-tab-icon-basic"><i class="fa fa-id-card"></i></span>
+                        <span class="ev-tab-label">Basic</span>
+                    </button>
+                    <button class="ev-sidebar-btn" data-target="tab-location" type="button" role="tab">
+                        <span class="ev-tab-icon ev-tab-icon-location"><i class="fa fa-map-location-dot"></i></span>
+                        <span class="ev-tab-label">Location</span>
+                    </button>
+                    <button class="ev-sidebar-btn" data-target="tab-hours" type="button" role="tab">
+                        <span class="ev-tab-icon ev-tab-icon-hours"><i class="fa fa-clock"></i></span>
+                        <span class="ev-tab-label">Hours &amp; Amenities</span>
+                    </button>
+                    <button class="ev-sidebar-btn" data-target="tab-other" type="button" role="tab">
+                        <span class="ev-tab-icon ev-tab-icon-other"><i class="fa fa-list-check"></i></span>
+                        <span class="ev-tab-label">Other Info</span>
+                    </button>
+                    <button class="ev-sidebar-btn" data-target="tab-images" type="button" role="tab">
+                        <span class="ev-tab-icon ev-tab-icon-images"><i class="fa fa-images"></i></span>
+                        <span class="ev-tab-label">Images</span>
+                    </button>
                 </div>
 
-                <div class="station-step-pane" id="edit-location">
-                    <abp-row>
-                        <abp-column>
-                            <label asp-for="Station.Address" class="form-label">@L["Address"]</label>
-                            <textarea asp-for="Station.Address" rows="3" class="form-control"></textarea>
-                            <span asp-validation-for="Station.Address" class="text-danger"></span>
-                        </abp-column>
-                    </abp-row>
+                <!-- Right Content -->
+                <div class="ev-settings-content">
 
-                    <abp-row>
-                        <abp-column size-md="_6">
-                            <abp-input asp-for="Station.Latitude" />
-                        </abp-column>
-                        <abp-column size-md="_6">
-                            <abp-input asp-for="Station.Longitude" />
-                        </abp-column>
-                    </abp-row>
-                </div>
+                    <!-- Tab: Basic -->
+                    <div class="ev-tab-pane active" id="tab-basic" role="tabpanel">
+                        <h5 class="ev-pane-title">Station Configuration</h5>
 
-                <div class="station-step-pane" id="edit-hours">
-                    <abp-row>
-                        <abp-column>
-                            <div class="station-panel">
-                                <div class="station-panel-title">@L["BusinessHours"]</div>
-                                <input type="hidden" asp-for="Station.BusinessHours" class="js-business-hours-json" />
-                                <div class="station-hours-grid js-business-hours-container"></div>
-                            </div>
-                            <span asp-validation-for="Station.BusinessHours" class="text-danger"></span>
-                        </abp-column>
-                    </abp-row>
+                        <abp-row>
+                            <abp-column size-md="_6">
+                                <abp-input asp-for="Station.StationCode" />
+                            </abp-column>
+                            <abp-column size-md="_6">
+                                <abp-input asp-for="Station.Name" />
+                            </abp-column>
+                        </abp-row>
 
-                    <abp-row>
-                        <abp-column>
-                            <div class="station-panel">
-                                <div class="station-panel-title">@L["Facilities"]</div>
-                                <input type="hidden" asp-for="Station.Facilities" class="js-facilities-json" />
+                        <abp-row>
+                            <abp-column>
+                                <label asp-for="Station.ContactInfo" class="form-label">@L["ContactInfo"]</label>
+                                <textarea asp-for="Station.ContactInfo" rows="3" class="form-control"></textarea>
+                                <span asp-validation-for="Station.ContactInfo" class="text-danger"></span>
+                            </abp-column>
+                        </abp-row>
 
-                                <div class="station-facilities-catalog js-facilities-catalog">
-                                    <button type="button" class="station-facility-chip" data-key="wifi" data-label="Wi-Fi" data-icon="fa-wifi"><i class="fa fa-wifi"></i>Wi-Fi</button>
-                                    <button type="button" class="station-facility-chip" data-key="parking" data-label="Parking" data-icon="fa-square-parking"><i class="fa fa-square-parking"></i>Parking</button>
-                                    <button type="button" class="station-facility-chip" data-key="restroom" data-label="Restroom" data-icon="fa-restroom"><i class="fa fa-restroom"></i>Restroom</button>
-                                    <button type="button" class="station-facility-chip" data-key="cafe" data-label="Cafe" data-icon="fa-mug-hot"><i class="fa fa-mug-hot"></i>Cafe</button>
-                                    <button type="button" class="station-facility-chip" data-key="waiting-lounge" data-label="Waiting Lounge" data-icon="fa-couch"><i class="fa fa-couch"></i>Waiting Lounge</button>
-                                    <button type="button" class="station-facility-chip" data-key="wheelchair" data-label="Wheelchair Access" data-icon="fa-wheelchair"><i class="fa fa-wheelchair"></i>Wheelchair</button>
-                                    <button type="button" class="station-facility-chip" data-key="cctv" data-label="CCTV" data-icon="fa-video"><i class="fa fa-video"></i>CCTV</button>
+                        <abp-row>
+                            <abp-column size-md="_6">
+                                <abp-select asp-for="Station.Status" />
+                            </abp-column>
+                        </abp-row>
+                    </div>
+
+                    <!-- Tab: Location -->
+                    <div class="ev-tab-pane" id="tab-location" role="tabpanel">
+                        <h5 class="ev-pane-title">Location Configuration</h5>
+
+                        <abp-row>
+                            <abp-column>
+                                <label asp-for="Station.Address" class="form-label">@L["Address"]</label>
+                                <textarea asp-for="Station.Address" rows="3" class="form-control"></textarea>
+                                <span asp-validation-for="Station.Address" class="text-danger"></span>
+                            </abp-column>
+                        </abp-row>
+
+                        <abp-row>
+                            <abp-column size-md="_6">
+                                <abp-input asp-for="Station.Latitude" />
+                            </abp-column>
+                            <abp-column size-md="_6">
+                                <abp-input asp-for="Station.Longitude" />
+                            </abp-column>
+                        </abp-row>
+                    </div>
+
+                    <!-- Tab: Hours & Amenities -->
+                    <div class="ev-tab-pane" id="tab-hours" role="tabpanel">
+                        <h5 class="ev-pane-title">Hours &amp; Amenities</h5>
+
+                        <abp-row>
+                            <abp-column>
+                                <div class="station-panel">
+                                    <div class="station-panel-title">@L["BusinessHours"]</div>
+                                    <input type="hidden" asp-for="Station.BusinessHours" class="js-business-hours-json" />
+                                    <div class="station-hours-grid js-business-hours-container"></div>
                                 </div>
+                                <span asp-validation-for="Station.BusinessHours" class="text-danger"></span>
+                            </abp-column>
+                        </abp-row>
 
-                                <div class="input-group mt-3">
-                                    <input type="text" class="form-control js-custom-facility-text" placeholder="@L["CustomAmenity"]" />
-                                    <button type="button" class="btn btn-outline-primary js-add-custom-facility">@L["AddAmenity"]</button>
+                        <abp-row>
+                            <abp-column>
+                                <div class="station-panel">
+                                    <div class="station-panel-title">@L["Facilities"]</div>
+                                    <input type="hidden" asp-for="Station.Facilities" class="js-facilities-json" />
+
+                                    <div class="station-facilities-catalog js-facilities-catalog">
+                                        <button type="button" class="station-facility-chip" data-key="wifi" data-label="Wi-Fi" data-icon="fa-wifi"><i class="fa fa-wifi"></i>Wi-Fi</button>
+                                        <button type="button" class="station-facility-chip" data-key="parking" data-label="Parking" data-icon="fa-square-parking"><i class="fa fa-square-parking"></i>Parking</button>
+                                        <button type="button" class="station-facility-chip" data-key="restroom" data-label="Restroom" data-icon="fa-restroom"><i class="fa fa-restroom"></i>Restroom</button>
+                                        <button type="button" class="station-facility-chip" data-key="cafe" data-label="Cafe" data-icon="fa-mug-hot"><i class="fa fa-mug-hot"></i>Cafe</button>
+                                        <button type="button" class="station-facility-chip" data-key="waiting-lounge" data-label="Waiting Lounge" data-icon="fa-couch"><i class="fa fa-couch"></i>Waiting Lounge</button>
+                                        <button type="button" class="station-facility-chip" data-key="wheelchair" data-label="Wheelchair Access" data-icon="fa-wheelchair"><i class="fa fa-wheelchair"></i>Wheelchair</button>
+                                        <button type="button" class="station-facility-chip" data-key="cctv" data-label="CCTV" data-icon="fa-video"><i class="fa fa-video"></i>CCTV</button>
+                                    </div>
+
+                                    <div class="input-group mt-3">
+                                        <input type="text" class="form-control js-custom-facility-text" placeholder="@L["CustomAmenity"]" />
+                                        <button type="button" class="btn btn-outline-primary js-add-custom-facility">@L["AddAmenity"]</button>
+                                    </div>
+
+                                    <div class="station-selected-facilities js-selected-facilities"></div>
                                 </div>
+                                <span asp-validation-for="Station.Facilities" class="text-danger"></span>
+                            </abp-column>
+                        </abp-row>
+                    </div>
 
-                                <div class="station-selected-facilities js-selected-facilities"></div>
-                            </div>
-                            <span asp-validation-for="Station.Facilities" class="text-danger"></span>
-                        </abp-column>
-                    </abp-row>
-                </div>
+                    <!-- Tab: Other Info -->
+                    <div class="ev-tab-pane" id="tab-other" role="tabpanel">
+                        <h5 class="ev-pane-title">Other Information</h5>
 
-                <div class="station-step-pane" id="edit-other-info">
-                    <abp-row>
-                        <abp-column>
-                            <div class="station-panel">
-                                <div class="station-panel-title">@L["OtherInfo"]</div>
-                                <input type="hidden" asp-for="Station.OtherInfoJson" class="js-other-info-json" />
+                        <abp-row>
+                            <abp-column>
+                                <div class="station-panel">
+                                    <div class="station-panel-title">@L["OtherInfo"]</div>
+                                    <input type="hidden" asp-for="Station.OtherInfoJson" class="js-other-info-json" />
 
-                                <div class="table-responsive">
-                                    <table class="table table-sm align-middle">
-                                        <thead>
-                                            <tr>
-                                                <th>@L["AdditionalInfoKey"]</th>
-                                                <th>@L["AdditionalInfoValue"]</th>
-                                                <th style="width: 96px;">@L["Actions"]</th>
-                                            </tr>
-                                        </thead>
-                                        <tbody class="js-other-info-body"></tbody>
-                                    </table>
+                                    <div class="table-responsive">
+                                        <table class="table table-sm align-middle">
+                                            <thead>
+                                                <tr>
+                                                    <th>@L["AdditionalInfoKey"]</th>
+                                                    <th>@L["AdditionalInfoValue"]</th>
+                                                    <th style="width: 96px;">@L["Actions"]</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody class="js-other-info-body"></tbody>
+                                        </table>
+                                    </div>
+
+                                    <abp-button type="button" button-type="Outline_Primary" icon="plus" text="@L["AddAttribute"].Value" class="js-add-other-info-row" />
                                 </div>
+                                <span asp-validation-for="Station.OtherInfoJson" class="text-danger"></span>
+                            </abp-column>
+                        </abp-row>
+                    </div>
 
-                                <abp-button type="button" button-type="Outline_Primary" icon="plus" text="@L["AddAttribute"].Value" class="js-add-other-info-row" />
-                            </div>
-                            <span asp-validation-for="Station.OtherInfoJson" class="text-danger"></span>
-                        </abp-column>
-                    </abp-row>
-                </div>
+                    <!-- Tab: Images -->
+                    <div class="ev-tab-pane" id="tab-images" role="tabpanel">
+                        <h5 class="ev-pane-title">Station Images</h5>
 
-                <div class="station-step-pane" id="edit-images">
-                    <abp-row>
-                        <abp-column>
-                            <label asp-for="UploadedImages" class="form-label">@L["StationImages"]</label>
-                            <input asp-for="UploadedImages" type="file" multiple accept="image/*" class="form-control js-upload-images-input" />
-                            <div class="station-image-previews js-upload-image-preview"></div>
-                        </abp-column>
-                    </abp-row>
+                        <abp-row>
+                            <abp-column>
+                                <label asp-for="UploadedImages" class="form-label">@L["StationImages"]</label>
+                                <input asp-for="UploadedImages" type="file" multiple accept="image/*" class="form-control js-upload-images-input" />
+                                <div class="station-image-previews js-upload-image-preview"></div>
+                            </abp-column>
+                        </abp-row>
 
-                    @if (Model.ExistingImages.Count > 0)
-                    {
-                        <hr />
-                        <h6>@L["UploadedImages"]</h6>
-                        <div class="station-existing-grid">
-                            @for (var i = 0; i < Model.ExistingImages.Count; i++)
-                            {
-                                <div class="station-existing-item">
-                                    @if (!string.IsNullOrWhiteSpace(Model.ExistingImages[i].PreviewDataUrl))
-                                    {
-                                        <img src="@Model.ExistingImages[i].PreviewDataUrl" alt="@Model.ExistingImages[i].FileName" />
-                                    }
-                                    else
-                                    {
-                                        <div class="station-image-missing">Image unavailable</div>
-                                    }
-                                    <div class="station-existing-meta">
-                                        <div class="small text-truncate" title="@Model.ExistingImages[i].FileName">@Model.ExistingImages[i].FileName</div>
-                                        <div class="form-check mt-1">
-                                            <input class="form-check-input" type="checkbox" name="RemovedImageBlobNames" value="@Model.ExistingImages[i].BlobName" id="remove_@i" />
-                                            <label class="form-check-label small" for="remove_@i">@L["Remove"]</label>
+                        @if (Model.ExistingImages.Count > 0)
+                        {
+                            <hr />
+                            <h6>@L["UploadedImages"]</h6>
+                            <div class="station-existing-grid">
+                                @for (var i = 0; i < Model.ExistingImages.Count; i++)
+                                {
+                                    <div class="station-existing-item">
+                                        @if (!string.IsNullOrWhiteSpace(Model.ExistingImages[i].PreviewDataUrl))
+                                        {
+                                            <img src="@Model.ExistingImages[i].PreviewDataUrl" alt="@Model.ExistingImages[i].FileName" />
+                                        }
+                                        else
+                                        {
+                                            <div class="station-image-missing">Image unavailable</div>
+                                        }
+                                        <div class="station-existing-meta">
+                                            <div class="small text-truncate" title="@Model.ExistingImages[i].FileName">@Model.ExistingImages[i].FileName</div>
+                                            <div class="form-check mt-1">
+                                                <input class="form-check-input" type="checkbox" name="RemovedImageBlobNames" value="@Model.ExistingImages[i].BlobName" id="remove_@i" />
+                                                <label class="form-check-label small" for="remove_@i">@L["Remove"]</label>
+                                            </div>
                                         </div>
                                     </div>
-                                </div>
-                            }
-                        </div>
-                    }
+                                }
+                            </div>
+                        }
+                    </div>
+
                 </div>
             </div>
         </abp-modal-body>
@@ -180,3 +221,27 @@
     </abp-modal>
 </form>
 
+<script>
+    // Tab switching logic
+    (function() {
+        var sidebarBtns = document.querySelectorAll('.ev-sidebar-btn');
+        var tabPanes = document.querySelectorAll('.ev-tab-pane');
+
+        sidebarBtns.forEach(function(btn) {
+            btn.addEventListener('click', function() {
+                var target = this.getAttribute('data-target');
+
+                // Remove active class from all buttons
+                sidebarBtns.forEach(function(b) { b.classList.remove('active'); });
+                this.classList.add('active');
+
+                // Hide all panes, show target
+                tabPanes.forEach(function(pane) { pane.classList.remove('active'); });
+                var targetPane = document.getElementById(target);
+                if (targetPane) {
+                    targetPane.classList.add('active');
+                }
+            });
+        });
+    })();
+</script>

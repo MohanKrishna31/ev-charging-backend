@@ -28,62 +28,62 @@
     <abp-modal-header title="@L["Connectors"].Value"></abp-modal-header>
     <abp-modal-body>
         <div class="mb-3">
-            <div><strong>@L["ChargerCode"].Value:</strong> @Model.Charger.ChargerCode</div>
-            <div><strong>@L["StationName"].Value:</strong> @Model.Charger.StationName</div>
+            <div><strong>@L["ChargerCode"].Value:</strong> <span style="color: var(--ev-text-main);">@Model.Charger.ChargerCode</span></div>
+            <div><strong>@L["StationName"].Value:</strong> <span style="color: var(--ev-text-main);">@Model.Charger.StationName</span></div>
             <div id="OcppConnectionStatus" data-charge-point-id="@Model.Charger.ChargerCode">
                 <strong>@L["ConnectionStatus"].Value:</strong> <span class="badge bg-secondary">Loading...</span>
             </div>
         </div>
         <div class="row gx-2 gy-2 mb-3">
             <div class="col-6 col-md-2">
-                <div class="border rounded p-2 text-center bg-light">
+                <div class="border rounded p-2 text-center" style="background-color: var(--ev-card-bg); border-color: var(--ev-border) !important;">
                     <div class="text-muted small">@L["ConnectorKpiTotal"].Value</div>
-                    <div id="ConnectorKpiTotal" class="fs-4 fw-bold">@totalConnectors</div>
+                    <div id="ConnectorKpiTotal" class="fs-4 fw-bold" style="color: var(--ev-text-main);">@totalConnectors</div>
                 </div>
             </div>
             <div class="col-6 col-md-2">
-                <div class="border rounded p-2 text-center bg-light">
+                <div class="border rounded p-2 text-center" style="background-color: var(--ev-card-bg); border-color: var(--ev-border) !important;">
                     <div class="text-muted small">@L["ConnectorKpiAvailable"].Value</div>
-                    <div id="ConnectorKpiAvailable" class="fs-4 fw-bold">@availableCount</div>
+                    <div id="ConnectorKpiAvailable" class="fs-4 fw-bold" style="color: var(--ev-text-main);">@availableCount</div>
                 </div>
             </div>
             <div class="col-6 col-md-2">
-                <div class="border rounded p-2 text-center bg-light">
+                <div class="border rounded p-2 text-center" style="background-color: var(--ev-card-bg); border-color: var(--ev-border) !important;">
                     <div class="text-muted small">@L["ConnectorKpiCharging"].Value</div>
-                    <div id="ConnectorKpiCharging" class="fs-4 fw-bold">@chargingCount</div>
+                    <div id="ConnectorKpiCharging" class="fs-4 fw-bold" style="color: var(--ev-text-main);">@chargingCount</div>
                 </div>
             </div>
             <div class="col-6 col-md-2">
-                <div class="border rounded p-2 text-center bg-light">
+                <div class="border rounded p-2 text-center" style="background-color: var(--ev-card-bg); border-color: var(--ev-border) !important;">
                     <div class="text-muted small">@L["ConnectorKpiFault"].Value</div>
-                    <div id="ConnectorKpiFault" class="fs-4 fw-bold">@faultCount</div>
+                    <div id="ConnectorKpiFault" class="fs-4 fw-bold" style="color: var(--ev-text-main);">@faultCount</div>
                 </div>
             </div>
             <div class="col-6 col-md-2">
-                <div class="border rounded p-2 text-center bg-light">
+                <div class="border rounded p-2 text-center" style="background-color: var(--ev-card-bg); border-color: var(--ev-border) !important;">
                     <div class="text-muted small">@L["ConnectorKpiOutOfService"].Value</div>
-                    <div id="ConnectorKpiOutOfService" class="fs-4 fw-bold">@outOfServiceCount</div>
+                    <div id="ConnectorKpiOutOfService" class="fs-4 fw-bold" style="color: var(--ev-text-main);">@outOfServiceCount</div>
                 </div>
             </div>
         </div>
         <div class="table-responsive">
-            <table class="table table-sm align-middle">
+            <table class="table table-sm align-middle" style="color: var(--ev-text-main);">
                 <thead>
                     <tr>
-                        <th>@L["ConnectorNo"].Value</th>
-                        <th>@L["ConnectorType"].Value</th>
-                        <th>@L["PowerType"].Value</th>
-                                <th>@L["Voltage"].Value</th>
-                        <th>@L["Current"].Value</th>
-                        <th>@L["Power"].Value</th>
-                        <th>@L["Energy"].Value</th>
-                        <th>Target</th>
-                        <th>Progress</th>
-                        <th>@L["MaxPower"].Value</th>
-                        <th>@L["Tariff"].Value</th>
-                        <th>@L["Status"].Value</th>
-                        <th>@L["Actions"].Value</th>
-                        <th>@L["QR"].Value</th>
+                        <th style="color: var(--ev-text-main);">@L["ConnectorNo"].Value</th>
+                        <th style="color: var(--ev-text-main);">@L["ConnectorType"].Value</th>
+                        <th style="color: var(--ev-text-main);">@L["PowerType"].Value</th>
+                        <th style="color: var(--ev-text-main);">@L["Voltage"].Value</th>
+                        <th style="color: var(--ev-text-main);">@L["Current"].Value</th>
+                        <th style="color: var(--ev-text-main);">@L["Power"].Value</th>
+                        <th style="color: var(--ev-text-main);">@L["Energy"].Value</th>
+                        <th style="color: var(--ev-text-main);">Target</th>
+                        <th style="color: var(--ev-text-main);">Progress</th>
+                        <th style="color: var(--ev-text-main);">@L["MaxPower"].Value</th>
+                        <th style="color: var(--ev-text-main);">@L["Tariff"].Value</th>
+                        <th style="color: var(--ev-text-main);">@L["Status"].Value</th>
+                        <th style="color: var(--ev-text-main);">@L["Actions"].Value</th>
+                        <th style="color: var(--ev-text-main);">@L["QR"].Value</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -91,7 +91,7 @@
                     {
                         foreach (var connector in Model.Charger.Connectors)
                         {
-                            <tr data-connector-no="@connector.ConnectorNo">
+                            <tr data-connector-no="@connector.ConnectorNo" style="color: var(--ev-text-main);">
                                 <td>@connector.ConnectorNo</td>
                                 <td>@L["Enum:ConnectorType." + (int)connector.ConnectorType].Value</td>
                                 <td>@L["Enum:PowerType." + (int)connector.PowerType].Value</td>
@@ -132,7 +132,7 @@
                     else
                     {
                         <tr>
-                            <td colspan="12" class="text-center text-muted">@L["NoData"].Value</td>
+                            <td colspan="14" class="text-center text-muted">@L["NoData"].Value</td>
                         </tr>
                     }
                 </tbody>
