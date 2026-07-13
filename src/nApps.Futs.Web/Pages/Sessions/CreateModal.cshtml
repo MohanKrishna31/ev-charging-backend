@@ -1,0 +1,24 @@
+@page 
+@using nApps.Futs.Localization
+@inject Microsoft.Extensions.Localization.IStringLocalizer<FutsResource> L
+@model object
+<div class="modal-body">
+    <form id="CreateSessionForm">
+        <div class="mb-3">
+            <label class="form-label">@L["ChargerId"]</label>
+            <input class="form-control" name="chargerId" />
+        </div>
+        <div class="mb-3">
+            <label class="form-label">@L["ConnectorId"]</label>
+            <input class="form-control" name="connectorId" />
+        </div>
+        <div class="mb-3">
+            <label class="form-label">@L["MeterStartWh"]</label>
+            <input class="form-control" name="meterStartWh" />
+        </div>
+    </form>
+</div>
+<div class="modal-footer">
+    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">@L["Close"]</button>
+    <button type="button" class="btn btn-primary" id="CreateSessionSave">@L["Save"]</button>
+</div>
