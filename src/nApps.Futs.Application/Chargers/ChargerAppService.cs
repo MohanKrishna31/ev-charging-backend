@@ -9,6 +9,7 @@ using Volo.Abp.Application.Dtos;
 using Volo.Abp.Authorization;
 using Volo.Abp.Domain.Repositories;
 using System.Linq.Dynamic.Core;
+using Volo.Abp; // for UserFriendlyException
 
 namespace nApps.Futs.Chargers;
 
@@ -38,11 +39,7 @@ public class ChargerAppService : FutsAppService, IChargerAppService
         var queryable = await _repository.GetQueryableAsync();
         queryable = queryable.OrderBy(x => x.ChargerCode);
 
-        var query = queryable
-            .Skip(input.SkipCount)
-            .Take(input.MaxResultCount);
-
-        var items = await AsyncExecuter.ToListAsync(query);
+        var items = await AsyncExecuter.ToListAsync(queryable.Skip(input.SkipCount).Take(input.MaxResultCount));
         var totalCount = await AsyncExecuter.CountAsync(queryable);
 
         return new PagedResultDto<ChargerDto>(totalCount, items.Select(MapToChargerDto).ToList());
@@ -53,16 +50,34 @@ public class ChargerAppService : FutsAppService, IChargerAppService
     {
         EnsureTenantContext();
 
-        var station = await _stationRepository.GetAsync(input.StationId);
+        // Validate that connectors list is not empty
+        if (input.Connectors == null || input.Connectors.Count == 0)
+            throw new UserFriendlyException("At least one connector is required.");
+
+        // Validate Station exists
+        Station station;
+        try
+        {
+            station = await _stationRepository.GetAsync(input.StationId);
+        }
+        catch
+        {
+            throw new UserFriendlyException("The specified station does not exist.");
+        }
         EnsureTenantScopedAccess(station);
 
+        // Map DTO to entity
         var charger = ObjectMapper.Map<CreateUpdateChargerDto, Charger>(input);
         charger.TenantId = CurrentTenant.Id;
         charger.SetStationInfo(station);
 
+        // Filter connectors with ConnectorNo > 0
         charger.Connectors = charger.Connectors
             .Where(x => x.ConnectorNo > 0)
             .ToList();
+
+        if (charger.Connectors.Count == 0)
+            throw new UserFriendlyException("At least one connector with a valid Connector No is required.");
 
         foreach (var connector in charger.Connectors)
         {
@@ -80,24 +95,32 @@ public class ChargerAppService : FutsAppService, IChargerAppService
         var charger = await _repository.GetAsync(id);
         EnsureTenantScopedAccess(charger);
 
+        if (input.Connectors == null || input.Connectors.Count == 0)
+            throw new UserFriendlyException("At least one connector is required.");
+
         if (charger.StationId != input.StationId)
         {
-            var station = await _stationRepository.GetAsync(input.StationId);
+            Station station;
+            try
+            {
+                station = await _stationRepository.GetAsync(input.StationId);
+            }
+            catch
+            {
+                throw new UserFriendlyException("The specified station does not exist.");
+            }
             EnsureTenantScopedAccess(station);
             charger.SetStationInfo(station);
         }
 
         ObjectMapper.Map(input, charger);
 
-        if (charger.StationId != input.StationId)
-        {
-            var station = await _stationRepository.GetAsync(input.StationId);
-            charger.SetStationInfo(station);
-        }
-
         charger.Connectors = charger.Connectors
             .Where(x => x.ConnectorNo > 0)
             .ToList();
+
+        if (charger.Connectors.Count == 0)
+            throw new UserFriendlyException("At least one connector with a valid Connector No is required.");
 
         foreach (var connector in charger.Connectors)
         {
@@ -146,26 +169,20 @@ public class ChargerAppService : FutsAppService, IChargerAppService
     {
         var tenantId = EnsureTenantContext();
         if (charger.TenantId != tenantId)
-        {
-            throw new AbpAuthorizationException("Charger is tenant scoped and not available for this tenant.");
-        }
+            throw new AbpAuthorizationException("Charger is tenant scoped.");
     }
 
     private void EnsureTenantScopedAccess(Station station)
     {
         var tenantId = EnsureTenantContext();
         if (station.TenantId != tenantId)
-        {
-            throw new AbpAuthorizationException("Station is tenant scoped and not available for this tenant.");
-        }
+            throw new AbpAuthorizationException("Station is tenant scoped.");
     }
 
     private Guid EnsureTenantContext()
     {
         if (!CurrentTenant.Id.HasValue)
-        {
-            throw new AbpAuthorizationException("Chargers are tenant scoped and not available for host context.");
-        }
+            throw new AbpAuthorizationException("Chargers are tenant scoped.");
         return CurrentTenant.Id.Value;
     }
 }

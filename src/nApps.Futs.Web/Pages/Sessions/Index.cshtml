@@ -12,9 +12,8 @@
 }
 
 @section scripts{
+    <abp-script src="/Pages/Sessions/SessionForm.js"></abp-script>
     <abp-script src="/Pages/Sessions/Index.js"></abp-script>
-    <abp-script src="/Pages/Sessions/CreateModal.js"></abp-script>
-    <abp-script src="/Pages/Sessions/ViewModal.js"></abp-script>
 }
 
 <abp-card>
@@ -26,12 +25,22 @@
             <abp-column size-md="_4" class="text-end">
                 @if (await AuthorizationService.IsGrantedAsync(FutsPermissions.Sessions.Create))
                 {
-                    <abp-button id="NewSessionButton" text="@L["NewSession"]" icon="plus" button-type="Primary" />
+                    <abp-button id="NewSessionButton" text="@L["NewSession"].Value" icon="plus" button-type="Primary" />
                 }
             </abp-column>
         </abp-row>
     </abp-card-header>
     <abp-card-body>
+        <!-- Filter Buttons -->
+        <div class="mb-3">
+            <div class="btn-group" role="group" aria-label="Session status filter">
+                <button type="button" class="btn btn-outline-primary filter-btn active" data-filter="All">@L["All"]</button>
+                <button type="button" class="btn btn-outline-primary filter-btn" data-filter="Active">@L["Active"]</button>
+                <button type="button" class="btn btn-outline-primary filter-btn" data-filter="Upcoming">@L["Upcoming"]</button>
+                <button type="button" class="btn btn-outline-primary filter-btn" data-filter="Completed">@L["Completed"]</button>
+            </div>
+        </div>
+
         <abp-table striped-rows="true" id="SessionsTable"></abp-table>
     </abp-card-body>
 </abp-card>

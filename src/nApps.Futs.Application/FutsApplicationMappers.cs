@@ -133,18 +133,23 @@ public partial class FutsStationImageToStationImageDtoMapper : MapperBase<Statio
     public override partial void Map(StationImage source, StationImageDto destination);
 }
 
+// ======================== SESSION MAPPERS (UPDATED) ========================
+
 [Mapper(RequiredMappingStrategy = RequiredMappingStrategy.Target)]
 public partial class FutsChargingSessionToChargingSessionDtoMapper : MapperBase<ChargingSession, ChargingSessionDto>
 {
     public override partial ChargingSessionDto Map(ChargingSession source);
-
     public override partial void Map(ChargingSession source, ChargingSessionDto destination);
 }
 
 [Mapper(RequiredMappingStrategy = RequiredMappingStrategy.Target)]
-public partial class FutsCreateChargingSessionDtoToChargingSessionMapper : MapperBase<CreateChargingSessionDto, ChargingSession>
+public partial class FutsCreateUpdateChargingSessionDtoToChargingSessionMapper : MapperBase<CreateUpdateChargingSessionDto, ChargingSession>
 {
-    public override partial ChargingSession Map(CreateChargingSessionDto source);
-
-    public override partial void Map(CreateChargingSessionDto source, ChargingSession destination);
+    // Ignore TenantId because it is set by ABP's multi-tenancy infrastructure.
+    // Navigation properties (Charger, Connector, etc.) are set via foreign keys (ChargerId, ConnectorId, etc.),
+    // so we don't need to ignore them – they will be mapped automatically.
+    [MapperIgnoreTarget(nameof(ChargingSession.TenantId))]
+    public override partial ChargingSession Map(CreateUpdateChargingSessionDto source);
+    [MapperIgnoreTarget(nameof(ChargingSession.TenantId))]
+    public override partial void Map(CreateUpdateChargingSessionDto source, ChargingSession destination);
 }

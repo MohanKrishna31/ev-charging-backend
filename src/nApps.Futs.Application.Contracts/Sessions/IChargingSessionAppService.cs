@@ -6,15 +6,11 @@ namespace nApps.Futs.Sessions;
 
 public interface IChargingSessionAppService
 {
-    Task<ChargingSessionDto> StartAsync(CreateChargingSessionDto input);
-
+    Task<ChargingSessionDto> StartAsync(CreateUpdateChargingSessionDto input);
     Task<ChargingSessionDto> StopAsync(StopChargingSessionDto input);
-
-    Task<PagedResultDto<ChargingSessionDto>> GetListAsync(PagedAndSortedResultRequestDto input);
-
+    Task<ChargingSessionDto> UpdateAsync(Guid id, CreateUpdateChargingSessionDto input);
+    Task<PagedResultDto<ChargingSessionDto>> GetListAsync(GetChargingSessionListDto input);
     Task ApplyMeterAsync(Guid chargerId, int connectorId, long meterWh, DateTime meterTimestamp);
-
     Task<ChargingSessionDto> GetAsync(Guid id);
-
     Task DeleteAsync(Guid id);
 }

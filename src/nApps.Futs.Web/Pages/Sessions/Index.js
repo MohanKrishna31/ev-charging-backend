@@ -1,9 +1,21 @@
 $(function () {
     var l = abp.localization.getResource('Futs');
-    var sessionService = nApps.futs.sessions.chargingSession;
     var createModal = new abp.ModalManager(abp.appPath + 'Sessions/CreateModal');
     var editModal = new abp.ModalManager(abp.appPath + 'Sessions/EditModal');
-    var viewModal = new abp.ModalManager(abp.appPath + 'Sessions/ViewModal');
+    var currentFilter = 'All';
+
+    function initializeSessionForms() {
+        ['#CreateSessionForm', '#EditSessionForm'].forEach(function (selector) {
+            var form = document.querySelector(selector);
+            if (!form || form.dataset.sessionInitialized === 'true') {
+                return;
+            }
+            if (window.nAppsSessionForm) {
+                window.nAppsSessionForm.init(form);
+                form.dataset.sessionInitialized = 'true';
+            }
+        });
+    }
 
     function renderStatusBadge(status) {
         var text = l('Enum:ChargingSessionStatus.' + status);
@@ -28,10 +40,19 @@ $(function () {
             searching: false,
             scrollX: true,
             ajax: abp.libs.datatables.createAjax(function (input) {
+                // Map filter to enum value
+                var statusValue = null;
+                var filterMap = {
+                    'All': null,
+                    'Active': 2,      // Charging
+                    'Upcoming': 0,
+                    'Completed': 4
+                };
+                statusValue = filterMap[currentFilter] !== undefined ? filterMap[currentFilter] : null;
                 return abp.ajax({
                     url: abp.appPath + 'Sessions?handler=List',
                     method: 'GET',
-                    data: input
+                    data: $.extend({}, input, { statusFilter: statusValue })
                 });
             }),
             columnDefs: [
@@ -44,12 +65,6 @@ $(function () {
                                 visible: abp.auth.isGranted('Futs.Sessions.Edit'),
                                 action: function (data) {
                                     editModal.open({ id: data.record.id });
-                                }
-                            },
-                            {
-                                text: l('View'),
-                                action: function (data) {
-                                    viewModal.open({ id: data.record.id });
                                 }
                             },
                             {
@@ -89,9 +104,21 @@ $(function () {
         })
     );
 
+    // Filter button click handlers
+    $('.filter-btn').on('click', function () {
+        $('.filter-btn').removeClass('active');
+        $(this).addClass('active');
+        currentFilter = $(this).data('filter');
+        dataTable.ajax.reload();
+    });
+
     createModal.onResult(function () {
         abp.notify.success(l('CreatedSuccessfully'));
         dataTable.ajax.reload();
+    });
+
+    createModal.onOpen(function () {
+        initializeSessionForms();
     });
 
     editModal.onResult(function () {
@@ -99,8 +126,12 @@ $(function () {
         dataTable.ajax.reload();
     });
 
-    viewModal.onResult(function () {
-        dataTable.ajax.reload();
+    editModal.onOpen(function () {
+        initializeSessionForms();
+    });
+
+    $(document).on('shown.bs.modal', function () {
+        initializeSessionForms();
     });
 
     $('#NewSessionButton').click(function (e) {

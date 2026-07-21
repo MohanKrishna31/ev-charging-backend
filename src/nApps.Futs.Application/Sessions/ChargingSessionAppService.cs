@@ -1,84 +1,181 @@
 using System;
 using System.Linq;
 using System.Threading.Tasks;
-using System.Collections.Generic;
-using Volo.Abp.Application.Services;
-using Volo.Abp.Domain.Repositories;
-using Volo.Abp.Application.Dtos;
-using nApps.Futs.Permissions;
 using Microsoft.AspNetCore.Authorization;
-using Volo.Abp;
+using nApps.Futs.Permissions;
+using nApps.Futs.Stations;
+using nApps.Futs.Chargers;
+using Volo.Abp.Application.Dtos;
 using Volo.Abp.Authorization;
-using Volo.Abp.Threading;
+using Volo.Abp.Domain.Repositories;
+using System.Linq.Dynamic.Core;
+using Volo.Abp; // for UserFriendlyException
 
 namespace nApps.Futs.Sessions;
 
 [Authorize(FutsPermissions.Sessions.Default)]
-public class ChargingSessionAppService : ApplicationService, IChargingSessionAppService
+public class ChargingSessionAppService : FutsAppService, IChargingSessionAppService
 {
     private readonly IRepository<ChargingSession, Guid> _repository;
+    private readonly IRepository<Station, Guid> _stationRepository;
+    private readonly IRepository<Charger, Guid> _chargerRepository;
 
-    public ChargingSessionAppService(IRepository<ChargingSession, Guid> repository)
+    public ChargingSessionAppService(
+        IRepository<ChargingSession, Guid> repository,
+        IRepository<Station, Guid> stationRepository,
+        IRepository<Charger, Guid> chargerRepository)
     {
         _repository = repository;
+        _stationRepository = stationRepository;
+        _chargerRepository = chargerRepository;
     }
 
-    public virtual async Task<ChargingSessionDto> GetAsync(Guid id)
+    [Authorize(FutsPermissions.Sessions.Create)]
+    public async Task<ChargingSessionDto> StartAsync(CreateUpdateChargingSessionDto input)
     {
-        var entity = await _repository.GetAsync(id);
-        return ObjectMapper.Map<ChargingSession, ChargingSessionDto>(entity);
+        EnsureTenantContext();
+
+        // Validate required fields
+        if (!input.StationId.HasValue)
+            throw new UserFriendlyException("Station is required.");
+        if (!input.ChargerId.HasValue)
+            throw new UserFriendlyException("Charger is required.");
+        if (string.IsNullOrWhiteSpace(input.TransactionId))
+            throw new UserFriendlyException("Transaction ID is required.");
+        if (input.StartTime == default)
+            throw new UserFriendlyException("Start time is required.");
+
+        // Validate existence and tenant access
+        var station = await _stationRepository.GetAsync(input.StationId.Value);
+        EnsureTenantScopedAccess(station);
+
+        var charger = await _chargerRepository.GetAsync(input.ChargerId.Value);
+        EnsureTenantScopedAccess(charger);
+
+        // Map and set defaults
+        var session = ObjectMapper.Map<CreateUpdateChargingSessionDto, ChargingSession>(input);
+        session.TenantId = CurrentTenant.Id;
+        session.SessionStatus = ChargingSessionStatus.Preparing;
+        session.PaymentStatus = ChargingPaymentStatus.Pending;
+
+        await _repository.InsertAsync(session, autoSave: true);
+        return ObjectMapper.Map<ChargingSession, ChargingSessionDto>(session);
     }
 
-    public virtual async Task DeleteAsync(Guid id)
+    [Authorize(FutsPermissions.Sessions.Edit)]
+    public async Task<ChargingSessionDto> StopAsync(StopChargingSessionDto input)
     {
-        await _repository.DeleteAsync(id);
+        var session = await _repository.GetAsync(input.Id);
+        EnsureTenantScopedAccess(session);
+
+        session.StopTime = input.StopTime;
+        session.MeterStopWh = input.MeterStopWh;
+        session.EnergyKwh = input.EnergyKwh;
+        session.DurationSeconds = input.DurationSeconds;
+        session.Cost = input.Cost;
+        session.PaymentStatus = input.PaymentStatus;
+        session.SessionStatus = input.SessionStatus;
+        session.Remarks = input.Remarks;
+
+        await _repository.UpdateAsync(session, autoSave: true);
+        return ObjectMapper.Map<ChargingSession, ChargingSessionDto>(session);
     }
 
-    public virtual async Task<ChargingSessionDto> StartAsync(CreateChargingSessionDto input)
+    [Authorize(FutsPermissions.Sessions.Edit)]
+    public async Task<ChargingSessionDto> UpdateAsync(Guid id, CreateUpdateChargingSessionDto input)
     {
-        var entity = ObjectMapper.Map<CreateChargingSessionDto, ChargingSession>(input);
-        // initialize server fields
-        entity.StartTime = DateTime.UtcNow;
-        entity.SessionStatus = ChargingSessionStatus.Preparing;
+        var session = await _repository.GetAsync(id);
+        EnsureTenantScopedAccess(session);
 
-        await _repository.InsertAsync(entity);
-        return ObjectMapper.Map<ChargingSession, ChargingSessionDto>(entity);
+        // Validate existence of Station/Charger if changed
+        if (session.StationId != input.StationId && input.StationId.HasValue)
+        {
+            var station = await _stationRepository.GetAsync(input.StationId.Value);
+            EnsureTenantScopedAccess(station);
+        }
+        if (session.ChargerId != input.ChargerId && input.ChargerId.HasValue)
+        {
+            var charger = await _chargerRepository.GetAsync(input.ChargerId.Value);
+            EnsureTenantScopedAccess(charger);
+        }
+
+        ObjectMapper.Map(input, session);
+        await _repository.UpdateAsync(session, autoSave: true);
+        return ObjectMapper.Map<ChargingSession, ChargingSessionDto>(session);
     }
 
-    public virtual async Task<ChargingSessionDto> StopAsync(StopChargingSessionDto input)
+    [Authorize(FutsPermissions.Sessions.Default)]
+    public async Task<PagedResultDto<ChargingSessionDto>> GetListAsync(GetChargingSessionListDto input)
     {
-        var entity = await _repository.GetAsync(input.Id);
-        entity.StopTime = input.StopTime.ToUniversalTime();
-        entity.MeterStopWh = input.MeterStopWh;
-        entity.DurationSeconds = (int)(entity.StopTime.Value - entity.StartTime).TotalSeconds;
-        entity.EnergyKwh = Math.Round((decimal)((entity.MeterStopWh - entity.MeterStartWh) / 1000.0M), 3);
-        entity.SessionStatus = ChargingSessionStatus.Completed;
+        var queryable = await _repository.GetQueryableAsync();
 
-        await _repository.UpdateAsync(entity);
-        return ObjectMapper.Map<ChargingSession, ChargingSessionDto>(entity);
+        // Apply status filter if provided
+        if (input.StatusFilter.HasValue)
+        {
+            queryable = queryable.Where(x => x.SessionStatus == input.StatusFilter.Value);
+        }
+
+        queryable = queryable.OrderBy(x => x.StartTime);
+        var totalCount = await AsyncExecuter.CountAsync(queryable);
+        var items = await AsyncExecuter.ToListAsync(queryable.Skip(input.SkipCount).Take(input.MaxResultCount));
+        return new PagedResultDto<ChargingSessionDto>(
+            totalCount,
+            items.Select(x => ObjectMapper.Map<ChargingSession, ChargingSessionDto>(x)).ToList()
+        );
     }
 
-    public virtual async Task<PagedResultDto<ChargingSessionDto>> GetListAsync(PagedAndSortedResultRequestDto input)
+    [Authorize(FutsPermissions.Sessions.Edit)]
+    public async Task ApplyMeterAsync(Guid chargerId, int connectorId, long meterWh, DateTime meterTimestamp)
     {
-        var query = await _repository.GetQueryableAsync();
-        var list = query.OrderByDescending(x => x.StartTime);
-
-        var total = list.Count();
-        var items = list.Skip(input.SkipCount).Take(input.MaxResultCount).ToList();
-
-        return new PagedResultDto<ChargingSessionDto>(total, ObjectMapper.Map<List<ChargingSession>, List<ChargingSessionDto>>(items));
-    }
-
-    public virtual async Task ApplyMeterAsync(Guid chargerId, int connectorId, long meterWh, DateTime meterTimestamp)
-    {
-        // find active session for charger+connector
-        var query = await _repository.GetQueryableAsync();
-        var session = query.FirstOrDefault(s => s.ChargerId == chargerId && s.ConnectorId == connectorId && s.SessionStatus == ChargingSessionStatus.Charging);
-        if (session == null) return;
+        var queryable = await _repository.GetQueryableAsync();
+        var session = await AsyncExecuter.FirstOrDefaultAsync(
+            queryable.Where(x => x.ChargerId == chargerId && x.ConnectorId == connectorId && x.StopTime == null)
+        );
+        if (session == null)
+            throw new UserFriendlyException("No active session found for this charger/connector.");
 
         session.MeterStopWh = meterWh;
-        session.DurationSeconds = (int)(DateTime.UtcNow - session.StartTime).TotalSeconds;
-        session.EnergyKwh = Math.Round((decimal)((session.MeterStopWh.GetValueOrDefault() - session.MeterStartWh) / 1000.0M), 3);
-        await _repository.UpdateAsync(session);
+        await _repository.UpdateAsync(session, autoSave: true);
+    }
+
+    [Authorize(FutsPermissions.Sessions.Default)]
+    public async Task<ChargingSessionDto> GetAsync(Guid id)
+    {
+        var session = await _repository.GetAsync(id);
+        EnsureTenantScopedAccess(session);
+        return ObjectMapper.Map<ChargingSession, ChargingSessionDto>(session);
+    }
+
+    [Authorize(FutsPermissions.Sessions.Delete)]
+    public async Task DeleteAsync(Guid id)
+    {
+        var session = await _repository.GetAsync(id);
+        EnsureTenantScopedAccess(session);
+        await _repository.DeleteAsync(session, autoSave: true);
+    }
+
+    private void EnsureTenantScopedAccess(ChargingSession session)
+    {
+        var tenantId = EnsureTenantContext();
+        if (session.TenantId != tenantId)
+            throw new AbpAuthorizationException("Charging Session is tenant scoped.");
+    }
+    private void EnsureTenantScopedAccess(Station station)
+    {
+        var tenantId = EnsureTenantContext();
+        if (station.TenantId != tenantId)
+            throw new AbpAuthorizationException("Station is tenant scoped.");
+    }
+    private void EnsureTenantScopedAccess(Charger charger)
+    {
+        var tenantId = EnsureTenantContext();
+        if (charger.TenantId != tenantId)
+            throw new AbpAuthorizationException("Charger is tenant scoped.");
+    }
+    private Guid EnsureTenantContext()
+    {
+        if (!CurrentTenant.Id.HasValue)
+            throw new AbpAuthorizationException("Charging Sessions are tenant scoped.");
+        return CurrentTenant.Id.Value;
     }
 }
