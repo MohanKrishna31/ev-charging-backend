@@ -19,31 +19,28 @@
 
             <div class="ev-settings-card">
 
-                <!-- Left Sidebar -->
-                <div class="ev-settings-sidebar nav flex-column nav-pills" id="charger-tabs" role="tablist" aria-orientation="vertical">
-                    <button class="nav-link active" id="tab-basic-tab" data-bs-toggle="pill" data-bs-target="#tab-basic" type="button" role="tab" aria-selected="true">
-                        <span class="tab-icon tab-icon-basic"><i class="fa fa-id-badge" aria-hidden="true"></i></span>
-                        Basic
+                <div class="ev-settings-sidebar" role="tablist">
+                    <button class="ev-sidebar-btn active" data-target="tab-basic" type="button" role="tab">
+                        <span class="ev-tab-icon ev-tab-icon-basic"><i class="fa fa-id-badge"></i></span>
+                        <span class="ev-tab-label">Basic</span>
                     </button>
-                    <button class="nav-link" id="tab-connection-tab" data-bs-toggle="pill" data-bs-target="#tab-connection" type="button" role="tab" aria-selected="false">
-                        <span class="tab-icon tab-icon-connection"><i class="fa fa-network-wired" aria-hidden="true"></i></span>
-                        Connection
+                    <button class="ev-sidebar-btn" data-target="tab-connection" type="button" role="tab">
+                        <span class="ev-tab-icon ev-tab-icon-connection"><i class="fa fa-network-wired"></i></span>
+                        <span class="ev-tab-label">Connection</span>
                     </button>
-                    <button class="nav-link" id="tab-status-tab" data-bs-toggle="pill" data-bs-target="#tab-status" type="button" role="tab" aria-selected="false">
-                        <span class="tab-icon tab-icon-status"><i class="fa fa-signal" aria-hidden="true"></i></span>
-                        Status
+                    <button class="ev-sidebar-btn" data-target="tab-status" type="button" role="tab">
+                        <span class="ev-tab-icon ev-tab-icon-status"><i class="fa fa-signal"></i></span>
+                        <span class="ev-tab-label">Status</span>
                     </button>
-                    <button class="nav-link" id="tab-other-tab" data-bs-toggle="pill" data-bs-target="#tab-other" type="button" role="tab" aria-selected="false">
-                        <span class="tab-icon tab-icon-other"><i class="fa fa-list-check" aria-hidden="true"></i></span>
-                        Other Info
+                    <button class="ev-sidebar-btn" data-target="tab-other" type="button" role="tab">
+                        <span class="ev-tab-icon ev-tab-icon-other"><i class="fa fa-list-check"></i></span>
+                        <span class="ev-tab-label">Other Info</span>
                     </button>
                 </div>
 
-                <!-- Right Content -->
-                <div class="ev-settings-content tab-content" id="charger-tabs-content">
+                <div class="ev-settings-content">
 
-                    <!-- Basic Tab -->
-                    <div class="tab-pane fade show active" id="tab-basic" role="tabpanel" tabindex="0">
+                    <div class="ev-tab-pane active" id="tab-basic" role="tabpanel">
                         <h5 class="ev-pane-title">Charger Configuration</h5>
 
                         <abp-row>
@@ -74,8 +71,7 @@
                         </abp-row>
                     </div>
 
-                    <!-- Connection Tab -->
-                    <div class="tab-pane fade" id="tab-connection" role="tabpanel" tabindex="0">
+                    <div class="ev-tab-pane" id="tab-connection" role="tabpanel">
                         <h5 class="ev-pane-title">Connection Settings</h5>
 
                         <abp-row>
@@ -121,8 +117,7 @@
                         </abp-row>
                     </div>
 
-                    <!-- Status Tab -->
-                    <div class="tab-pane fade" id="tab-status" role="tabpanel" tabindex="0">
+                    <div class="ev-tab-pane" id="tab-status" role="tabpanel">
                         <h5 class="ev-pane-title">Status</h5>
 
                         <abp-row>
@@ -132,8 +127,7 @@
                         </abp-row>
                     </div>
 
-                    <!-- Other Info Tab -->
-                    <div class="tab-pane fade" id="tab-other" role="tabpanel" tabindex="0">
+                    <div class="ev-tab-pane" id="tab-other" role="tabpanel">
                         <h5 class="ev-pane-title">Other Information</h5>
 
                         <abp-row>
@@ -169,33 +163,23 @@
 </form>
 
 <script>
-    // Initialize Bootstrap tabs for dynamic content
     (function() {
-        var tabsContainer = document.getElementById('charger-tabs');
-        if (tabsContainer) {
-            var tabButtons = tabsContainer.querySelectorAll('[data-bs-toggle="pill"]');
-            tabButtons.forEach(function(btn) {
-                var tab = new bootstrap.Tab(btn);
-                btn.addEventListener('click', function(e) {
-                    e.preventDefault();
-                    tab.show();
-                });
-            });
-        }
+        var sidebarBtns = document.querySelectorAll('.ev-sidebar-btn');
+        var tabPanes = document.querySelectorAll('.ev-tab-pane');
 
-        var activeTab = document.querySelector('#charger-tabs .nav-link.active');
-        if (!activeTab) {
-            var firstTab = document.querySelector('#charger-tabs .nav-link');
-            if (firstTab) {
-                firstTab.classList.add('active');
-                var target = firstTab.getAttribute('data-bs-target');
-                if (target) {
-                    var pane = document.querySelector(target);
-                    if (pane) {
-                        pane.classList.add('show', 'active');
-                    }
+        sidebarBtns.forEach(function(btn) {
+            btn.addEventListener('click', function() {
+                var target = this.getAttribute('data-target');
+
+                sidebarBtns.forEach(function(b) { b.classList.remove('active'); });
+                this.classList.add('active');
+
+                tabPanes.forEach(function(pane) { pane.classList.remove('active'); });
+                var targetPane = document.getElementById(target);
+                if (targetPane) {
+                    targetPane.classList.add('active');
                 }
-            }
-        }
+            });
+        });
     })();
 </script>

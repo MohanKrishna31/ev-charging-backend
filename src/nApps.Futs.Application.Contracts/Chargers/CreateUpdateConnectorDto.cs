@@ -6,7 +6,7 @@ namespace nApps.Futs.Chargers;
 
 public class CreateUpdateConnectorDto
 {
-    [Required(ErrorMessage = "Charger ID is required")]
+    // ChargerId is assigned dynamically in the backend application service logic
     public Guid ChargerId { get; set; }
 
     [Required(ErrorMessage = "Connector Number is required")]
@@ -19,30 +19,23 @@ public class CreateUpdateConnectorDto
     [Required(ErrorMessage = "Power Type is required")]
     public PowerType PowerType { get; set; } = PowerType.Unknown;
 
-    [Required(ErrorMessage = "Voltage is required")]
     [Range(0, 1500, ErrorMessage = "Voltage must be between 0 and 1500")]
     public int? Voltage { get; set; }
 
-    [Required(ErrorMessage = "Current is required")]
     [Range(0, 1000, ErrorMessage = "Current must be between 0 and 1000")]
     public int? Current { get; set; }
 
-    [Required(ErrorMessage = "Max Power is required")]
     [Range(0, 500, ErrorMessage = "Max Power must be between 0 and 500")]
     public int? MaxPower { get; set; }
 
-    [Required(ErrorMessage = "Target Energy is required")]
     [Range(0, double.MaxValue, ErrorMessage = "Target Energy must be greater than 0")]
     public double? TargetEnergyWh { get; set; }
 
-    [Required(ErrorMessage = "Tariff is required")]
     [StringLength(ChargerConsts.MaxConnectorTariffLength, ErrorMessage = "Tariff cannot exceed {1} characters")]
     public string? Tariff { get; set; }
 
-    [Required(ErrorMessage = "QR Payload is required")]
+    // QrPayload and QrImageBase64 are generated automatically on the backend
     public string? QrPayload { get; set; }
-
-    [Required(ErrorMessage = "QR Image is required")]
     public string? QrImageBase64 { get; set; }
 
     [Required(ErrorMessage = "Connector Status is required")]

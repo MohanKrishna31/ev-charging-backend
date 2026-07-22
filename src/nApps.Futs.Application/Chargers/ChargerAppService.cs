@@ -66,8 +66,10 @@ public class ChargerAppService : FutsAppService, IChargerAppService
         }
         EnsureTenantScopedAccess(station);
 
-        // Map DTO to entity
-        var charger = ObjectMapper.Map<CreateUpdateChargerDto, Charger>(input);
+        // Map DTO to entity using Mapperly
+        var mapper = new FutsCreateUpdateChargerDtoToChargerMapper();
+        var charger = mapper.Map(input);
+
         charger.TenantId = CurrentTenant.Id;
         charger.SetStationInfo(station);
 
@@ -113,7 +115,9 @@ public class ChargerAppService : FutsAppService, IChargerAppService
             charger.SetStationInfo(station);
         }
 
-        ObjectMapper.Map(input, charger);
+        // Map DTO to existing entity using Mapperly
+        var mapper = new FutsCreateUpdateChargerDtoToChargerMapper();
+        mapper.Map(input, charger);
 
         charger.Connectors = charger.Connectors
             .Where(x => x.ConnectorNo > 0)
@@ -150,7 +154,9 @@ public class ChargerAppService : FutsAppService, IChargerAppService
 
     private ChargerDto MapToChargerDto(Charger charger)
     {
-        return ObjectMapper.Map<Charger, ChargerDto>(charger);
+        // Map Entity to DTO using Mapperly
+        var mapper = new FutsChargerToChargerDtoMapper();
+        return mapper.Map(charger);
     }
 
     private void PopulateQrData(Charger charger, Connector connector)

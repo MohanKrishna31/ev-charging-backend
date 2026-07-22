@@ -58,7 +58,9 @@ public class StationAppService : FutsAppService, IStationAppService
     {
         EnsureTenantContext();
 
-        var station = ObjectMapper.Map<CreateUpdateStationDto, Station>(input);
+        var mapper = new FutsCreateUpdateStationDtoToStationMapper();
+        var station = mapper.Map(input);
+
         station.TenantId = CurrentTenant.Id;
 
         await _repository.InsertAsync(station, autoSave: true);
@@ -71,7 +73,9 @@ public class StationAppService : FutsAppService, IStationAppService
         var station = await _repository.GetAsync(id);
         EnsureTenantScopedAccess(station);
 
-        ObjectMapper.Map(input, station);
+        var mapper = new FutsCreateUpdateStationDtoToStationMapper();
+        mapper.Map(input, station);
+
         await _repository.UpdateAsync(station, autoSave: true);
 
         return MapToStationDto(station);
@@ -96,8 +100,10 @@ public class StationAppService : FutsAppService, IStationAppService
         var station = await _repository.GetAsync(id);
         EnsureTenantScopedAccess(station);
 
+        var mapper = new FutsStationImageToStationImageDtoMapper();
+
         return new ListResultDto<StationImageDto>(
-            station.Images.Select(image => ObjectMapper.Map<StationImage, StationImageDto>(image)).ToList()
+            station.Images.Select(image => mapper.Map(image)).ToList()
         );
     }
 
@@ -124,7 +130,8 @@ public class StationAppService : FutsAppService, IStationAppService
         station.Images.Add(image);
         await _repository.UpdateAsync(station, autoSave: true);
 
-        return ObjectMapper.Map<StationImage, StationImageDto>(image);
+        var mapper = new FutsStationImageToStationImageDtoMapper();
+        return mapper.Map(image);
     }
 
     [Authorize(FutsPermissions.Stations.Edit)]
@@ -167,7 +174,9 @@ public class StationAppService : FutsAppService, IStationAppService
 
     private StationDto MapToStationDto(Station station)
     {
-        var dto = ObjectMapper.Map<Station, StationDto>(station);
+        var mapper = new FutsStationToStationDtoMapper();
+        var dto = mapper.Map(station);
+
         dto.ImageCount = station.Images.Count;
         return dto;
     }

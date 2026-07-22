@@ -13,19 +13,15 @@ public class CreateUpdateChargerDto
     [StringLength(ChargerConsts.MaxChargerCodeLength, ErrorMessage = "Charger Code cannot exceed {1} characters")]
     public string ChargerCode { get; set; } = string.Empty;
 
-    [Required(ErrorMessage = "Serial Number is required")]
     [StringLength(ChargerConsts.MaxSerialNumberLength, ErrorMessage = "Serial Number cannot exceed {1} characters")]
     public string? SerialNumber { get; set; }
 
-    [Required(ErrorMessage = "Model is required")]
     [StringLength(ChargerConsts.MaxModelLength, ErrorMessage = "Model cannot exceed {1} characters")]
     public string? Model { get; set; }
 
-    [Required(ErrorMessage = "Manufacturer is required")]
     [StringLength(ChargerConsts.MaxManufacturerLength, ErrorMessage = "Manufacturer cannot exceed {1} characters")]
     public string? Manufacturer { get; set; }
 
-    [Required(ErrorMessage = "Firmware is required")]
     [StringLength(ChargerConsts.MaxFirmwareLength, ErrorMessage = "Firmware cannot exceed {1} characters")]
     public string? Firmware { get; set; }
 
@@ -38,7 +34,6 @@ public class CreateUpdateChargerDto
     [Required(ErrorMessage = "Status is required")]
     public ChargerStatus Status { get; set; } = ChargerStatus.Active;
 
-    [Required(ErrorMessage = "Other Info is required")]
     [StringLength(ChargerConsts.MaxOtherInfoJsonLength, ErrorMessage = "Other Info cannot exceed {1} characters")]
     public string? OtherInfoJson { get; set; }
 

@@ -18,30 +18,29 @@
             <abp-input asp-for="Id" />
 
             <div class="ev-settings-card">
-                <!-- Left Sidebar -->
-                <div class="ev-settings-sidebar nav flex-column nav-pills" id="session-tabs" role="tablist" aria-orientation="vertical">
-                    <button class="nav-link active" id="tab-details-tab" data-bs-toggle="pill" data-bs-target="#tab-details" type="button" role="tab" aria-selected="true">
-                        <span class="tab-icon tab-icon-details"><i class="fa fa-info-circle"></i></span>
-                        Session Details
+
+                <div class="ev-settings-sidebar" role="tablist">
+                    <button class="ev-sidebar-btn active" data-target="tab-details" type="button" role="tab">
+                        <span class="ev-tab-icon ev-tab-icon-details"><i class="fa fa-info-circle"></i></span>
+                        <span class="ev-tab-label">Session Details</span>
                     </button>
-                    <button class="nav-link" id="tab-charger-tab" data-bs-toggle="pill" data-bs-target="#tab-charger" type="button" role="tab" aria-selected="false">
-                        <span class="tab-icon tab-icon-charger"><i class="fa fa-plug"></i></span>
-                        Charger Info
+                    <button class="ev-sidebar-btn" data-target="tab-charger" type="button" role="tab">
+                        <span class="ev-tab-icon ev-tab-icon-charger"><i class="fa fa-plug"></i></span>
+                        <span class="ev-tab-label">Charger Info</span>
                     </button>
-                    <button class="nav-link" id="tab-pricing-tab" data-bs-toggle="pill" data-bs-target="#tab-pricing" type="button" role="tab" aria-selected="false">
-                        <span class="tab-icon tab-icon-pricing"><i class="fa fa-tag"></i></span>
-                        Pricing &amp; Tariff
+                    <button class="ev-sidebar-btn" data-target="tab-pricing" type="button" role="tab">
+                        <span class="ev-tab-icon ev-tab-icon-pricing"><i class="fa fa-tag"></i></span>
+                        <span class="ev-tab-label">Pricing &amp; Tariff</span>
                     </button>
-                    <button class="nav-link" id="tab-remarks-tab" data-bs-toggle="pill" data-bs-target="#tab-remarks" type="button" role="tab" aria-selected="false">
-                        <span class="tab-icon tab-icon-remarks"><i class="fa fa-sticky-note"></i></span>
-                        Remarks
+                    <button class="ev-sidebar-btn" data-target="tab-remarks" type="button" role="tab">
+                        <span class="ev-tab-icon ev-tab-icon-remarks"><i class="fa fa-sticky-note"></i></span>
+                        <span class="ev-tab-label">Remarks</span>
                     </button>
                 </div>
 
-                <!-- Right Content -->
-                <div class="ev-settings-content tab-content" id="session-tabs-content">
-                    <!-- Session Details Tab -->
-                    <div class="tab-pane fade show active" id="tab-details" role="tabpanel" tabindex="0">
+                <div class="ev-settings-content">
+
+                    <div class="ev-tab-pane active" id="tab-details" role="tabpanel">
                         <h5 class="ev-pane-title">@L["SessionDetails"]</h5>
                         <abp-row>
                             <abp-column size-md="_6">
@@ -74,8 +73,7 @@
                         </abp-row>
                     </div>
 
-                    <!-- Charger Info Tab -->
-                    <div class="tab-pane fade" id="tab-charger" role="tabpanel" tabindex="0">
+                    <div class="ev-tab-pane" id="tab-charger" role="tabpanel">
                         <h5 class="ev-pane-title">@L["ChargerInfo"]</h5>
                         <abp-row>
                             <abp-column size-md="_6">
@@ -100,8 +98,7 @@
                         </abp-row>
                     </div>
 
-                    <!-- Pricing & Tariff Tab -->
-                    <div class="tab-pane fade" id="tab-pricing" role="tabpanel" tabindex="0">
+                    <div class="ev-tab-pane" id="tab-pricing" role="tabpanel">
                         <h5 class="ev-pane-title">@L["PricingAndTariff"]</h5>
                         <abp-row>
                             <abp-column size-md="_6">
@@ -134,8 +131,7 @@
                         </abp-row>
                     </div>
 
-                    <!-- Remarks Tab -->
-                    <div class="tab-pane fade" id="tab-remarks" role="tabpanel" tabindex="0">
+                    <div class="ev-tab-pane" id="tab-remarks" role="tabpanel">
                         <h5 class="ev-pane-title">@L["Remarks"]</h5>
                         <abp-row>
                             <abp-column size-md="_12">
@@ -143,6 +139,7 @@
                             </abp-column>
                         </abp-row>
                     </div>
+
                 </div>
             </div>
         </abp-modal-body>
@@ -152,31 +149,22 @@
 
 <script>
     (function() {
-        var tabsContainer = document.getElementById('session-tabs');
-        if (tabsContainer) {
-            var tabButtons = tabsContainer.querySelectorAll('[data-bs-toggle="pill"]');
-            tabButtons.forEach(function(btn) {
-                var tab = new bootstrap.Tab(btn);
-                btn.addEventListener('click', function(e) {
-                    e.preventDefault();
-                    tab.show();
-                });
-            });
-        }
+        var sidebarBtns = document.querySelectorAll('.ev-sidebar-btn');
+        var tabPanes = document.querySelectorAll('.ev-tab-pane');
 
-        var activeTab = document.querySelector('#session-tabs .nav-link.active');
-        if (!activeTab) {
-            var firstTab = document.querySelector('#session-tabs .nav-link');
-            if (firstTab) {
-                firstTab.classList.add('active');
-                var target = firstTab.getAttribute('data-bs-target');
-                if (target) {
-                    var pane = document.querySelector(target);
-                    if (pane) {
-                        pane.classList.add('show', 'active');
-                    }
+        sidebarBtns.forEach(function(btn) {
+            btn.addEventListener('click', function() {
+                var target = this.getAttribute('data-target');
+
+                sidebarBtns.forEach(function(b) { b.classList.remove('active'); });
+                this.classList.add('active');
+
+                tabPanes.forEach(function(pane) { pane.classList.remove('active'); });
+                var targetPane = document.getElementById(target);
+                if (targetPane) {
+                    targetPane.classList.add('active');
                 }
-            }
-        }
+            });
+        });
     })();
 </script>

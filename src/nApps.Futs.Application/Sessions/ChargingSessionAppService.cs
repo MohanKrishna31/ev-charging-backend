@@ -52,14 +52,18 @@ public class ChargingSessionAppService : FutsAppService, IChargingSessionAppServ
         var charger = await _chargerRepository.GetAsync(input.ChargerId.Value);
         EnsureTenantScopedAccess(charger);
 
-        // Map and set defaults
-        var session = ObjectMapper.Map<CreateUpdateChargingSessionDto, ChargingSession>(input);
+        // Map and set defaults using Mapperly
+        var mapper = new FutsCreateUpdateChargingSessionDtoToChargingSessionMapper();
+        var session = mapper.Map(input);
+
         session.TenantId = CurrentTenant.Id;
         session.SessionStatus = ChargingSessionStatus.Preparing;
         session.PaymentStatus = ChargingPaymentStatus.Pending;
 
         await _repository.InsertAsync(session, autoSave: true);
-        return ObjectMapper.Map<ChargingSession, ChargingSessionDto>(session);
+
+        var dtoMapper = new FutsChargingSessionToChargingSessionDtoMapper();
+        return dtoMapper.Map(session);
     }
 
     [Authorize(FutsPermissions.Sessions.Edit)]
@@ -78,7 +82,9 @@ public class ChargingSessionAppService : FutsAppService, IChargingSessionAppServ
         session.Remarks = input.Remarks;
 
         await _repository.UpdateAsync(session, autoSave: true);
-        return ObjectMapper.Map<ChargingSession, ChargingSessionDto>(session);
+
+        var dtoMapper = new FutsChargingSessionToChargingSessionDtoMapper();
+        return dtoMapper.Map(session);
     }
 
     [Authorize(FutsPermissions.Sessions.Edit)]
@@ -99,9 +105,13 @@ public class ChargingSessionAppService : FutsAppService, IChargingSessionAppServ
             EnsureTenantScopedAccess(charger);
         }
 
-        ObjectMapper.Map(input, session);
+        var mapper = new FutsCreateUpdateChargingSessionDtoToChargingSessionMapper();
+        mapper.Map(input, session);
+
         await _repository.UpdateAsync(session, autoSave: true);
-        return ObjectMapper.Map<ChargingSession, ChargingSessionDto>(session);
+
+        var dtoMapper = new FutsChargingSessionToChargingSessionDtoMapper();
+        return dtoMapper.Map(session);
     }
 
     [Authorize(FutsPermissions.Sessions.Default)]
@@ -118,9 +128,12 @@ public class ChargingSessionAppService : FutsAppService, IChargingSessionAppServ
         queryable = queryable.OrderBy(x => x.StartTime);
         var totalCount = await AsyncExecuter.CountAsync(queryable);
         var items = await AsyncExecuter.ToListAsync(queryable.Skip(input.SkipCount).Take(input.MaxResultCount));
+
+        var dtoMapper = new FutsChargingSessionToChargingSessionDtoMapper();
+
         return new PagedResultDto<ChargingSessionDto>(
             totalCount,
-            items.Select(x => ObjectMapper.Map<ChargingSession, ChargingSessionDto>(x)).ToList()
+            items.Select(x => dtoMapper.Map(x)).ToList()
         );
     }
 
@@ -143,7 +156,9 @@ public class ChargingSessionAppService : FutsAppService, IChargingSessionAppServ
     {
         var session = await _repository.GetAsync(id);
         EnsureTenantScopedAccess(session);
-        return ObjectMapper.Map<ChargingSession, ChargingSessionDto>(session);
+
+        var dtoMapper = new FutsChargingSessionToChargingSessionDtoMapper();
+        return dtoMapper.Map(session);
     }
 
     [Authorize(FutsPermissions.Sessions.Delete)]
