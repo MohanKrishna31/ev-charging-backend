@@ -4,6 +4,7 @@ using nApps.Futs.Authors;
 using nApps.Futs.Books;
 using nApps.Futs.Chargers;
 using nApps.Futs.Stations;
+using nApps.Futs.Sessions;
 
 namespace nApps.Futs;
 
@@ -104,18 +105,23 @@ public partial class FutsConnectorToConnectorDtoMapper : MapperBase<Connector, C
 [Mapper(RequiredMappingStrategy = RequiredMappingStrategy.Target)]
 public partial class FutsCreateUpdateConnectorDtoToConnectorMapper : MapperBase<CreateUpdateConnectorDto, Connector>
 {
-    [MapperIgnoreTarget(nameof(Connector.LastMeterEnergyWh))]
-    [MapperIgnoreTarget(nameof(Connector.LastMeterPowerW))]
-    [MapperIgnoreTarget(nameof(Connector.LastMeterCurrentA))]
-    [MapperIgnoreTarget(nameof(Connector.LastMeterVoltageV))]
-    [MapperIgnoreTarget(nameof(Connector.LastMeterTimestamp))]
+    // The Connector DTO contains last meter fields but domain Connector uses different names (LastMeterEnergyWh etc.)
+    // Ensure mapper ignores mapping of meter snapshot fields when creating/updating connectors from DTOs.
+    // The ConnectorDto includes last meter snapshot fields named LastMeterEnergyWh, LastMeterPowerW, LastMeterCurrentA,
+    // LastMeterVoltageV and LastMeterTimestamp. Ensure mapper ignores these when mapping CreateUpdateConnectorDto -> Connector
+    // if the domain Connector does not expose same exact members.
+    [MapperIgnoreTarget("LastMeterEnergyWh")]
+    [MapperIgnoreTarget("LastMeterPowerW")]
+    [MapperIgnoreTarget("LastMeterCurrentA")]
+    [MapperIgnoreTarget("LastMeterVoltageV")]
+    [MapperIgnoreTarget("LastMeterTimestamp")]
     public override partial Connector Map(CreateUpdateConnectorDto source);
 
-    [MapperIgnoreTarget(nameof(Connector.LastMeterEnergyWh))]
-    [MapperIgnoreTarget(nameof(Connector.LastMeterPowerW))]
-    [MapperIgnoreTarget(nameof(Connector.LastMeterCurrentA))]
-    [MapperIgnoreTarget(nameof(Connector.LastMeterVoltageV))]
-    [MapperIgnoreTarget(nameof(Connector.LastMeterTimestamp))]
+    [MapperIgnoreTarget("LastMeterEnergyWh")]
+    [MapperIgnoreTarget("LastMeterPowerW")]
+    [MapperIgnoreTarget("LastMeterCurrentA")]
+    [MapperIgnoreTarget("LastMeterVoltageV")]
+    [MapperIgnoreTarget("LastMeterTimestamp")]
     public override partial void Map(CreateUpdateConnectorDto source, Connector destination);
 }
 
@@ -125,4 +131,20 @@ public partial class FutsStationImageToStationImageDtoMapper : MapperBase<Statio
     public override partial StationImageDto Map(StationImage source);
 
     public override partial void Map(StationImage source, StationImageDto destination);
+}
+
+[Mapper(RequiredMappingStrategy = RequiredMappingStrategy.Target)]
+public partial class FutsChargingSessionToChargingSessionDtoMapper : MapperBase<ChargingSession, ChargingSessionDto>
+{
+    public override partial ChargingSessionDto Map(ChargingSession source);
+
+    public override partial void Map(ChargingSession source, ChargingSessionDto destination);
+}
+
+[Mapper(RequiredMappingStrategy = RequiredMappingStrategy.Target)]
+public partial class FutsCreateChargingSessionDtoToChargingSessionMapper : MapperBase<CreateChargingSessionDto, ChargingSession>
+{
+    public override partial ChargingSession Map(CreateChargingSessionDto source);
+
+    public override partial void Map(CreateChargingSessionDto source, ChargingSession destination);
 }

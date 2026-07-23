@@ -1,0 +1,9 @@
+.session-status-badge{padding:4px 8px;border-radius:4px;color:#fff;display:inline-flex;align-items:center}
+.session-status-upcoming{background:#6c757d}
+.session-status-preparing{background:#0d6efd}
+.session-status-charging{background:#198754}
+.session-status-suspended{background:#ffc107}
+.session-status-completed{background:#0dcaf0}
+.session-status-stopped{background:#6c757d}
+.session-status-cancelled{background:#dc3545}
+.session-status-faulted{background:#6f42c1}

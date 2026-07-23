@@ -6,6 +6,7 @@
     "Menu:Books": "Books",
     "Menu:Authors": "Authors",
     "Menu:Stations": "Stations",
+    "Menu:Sessions": "Sessions",
     "Actions": "Actions",
     "Close": "Close",
     "Delete": "Delete",
@@ -96,6 +97,9 @@
     "Permission:Stations.Create": "Creating stations",
     "Permission:Stations.Edit": "Editing stations",
     "Permission:Stations.Delete": "Deleting stations",
+    "Permission:Sessions.Create": "Creating Sessions",
+    "Permission:Sessions.Edit": "Editing Sessions",
+    "Permission:Sessions.Delete": "Deleting Sessions",
     "Permission:VendorProfile.Manage": "Manage Vendor Profile",
     "Menu:Home": "Home",
     "Menu:VendorProfile": "Vendor Profile",
@@ -140,8 +144,7 @@
     "AdditionalInfoKey": "Key",
     "AdditionalInfoValue": "Value",
     "AddAttribute": "Add Attribute",
-    "Remove": "Remove"
-    ,
+    "Remove": "Remove",
     "ConnectorNo": "Connector No",
     "ConnectorType": "Connector Type",
     "PowerType": "Power Type",
@@ -180,6 +183,6 @@
     "Enum:ConnectorStatus.1": "Available",
     "Enum:ConnectorStatus.2": "Charging",
     "Enum:ConnectorStatus.3": "Fault",
-    "Enum:ConnectorStatus.4": "Out Of Service",
+    "Enum:ConnectorStatus.4": "Out Of Service"
   }
 }

@@ -1,24 +1,21 @@
 <Solution>
-    <Configurations>
-        <Platform Name="Any CPU" />
-    </Configurations>
     <Folder Name="/src/">
-        <Project Path="src/nApps.Futs.Domain/nApps.Futs.Domain.csproj" />
-        <Project Path="src/nApps.Futs.Application/nApps.Futs.Application.csproj" />
-        <Project Path="src/nApps.Futs.Web/nApps.Futs.Web.csproj" />
-        <Project Path="src/nApps.Futs.MongoDB/nApps.Futs.MongoDB.csproj" />
-        <Project Path="src/nApps.Futs.Domain.Shared/nApps.Futs.Domain.Shared.csproj" />
         <Project Path="src/nApps.Futs.Application.Contracts/nApps.Futs.Application.Contracts.csproj" />
-        <Project Path="src/nApps.Futs.HttpApi/nApps.Futs.HttpApi.csproj" />
-        <Project Path="src/nApps.Futs.HttpApi.Client/nApps.Futs.HttpApi.Client.csproj" />
+        <Project Path="src/nApps.Futs.Application/nApps.Futs.Application.csproj" />
         <Project Path="src/nApps.Futs.DbMigrator/nApps.Futs.DbMigrator.csproj" />
+        <Project Path="src/nApps.Futs.Domain.Shared/nApps.Futs.Domain.Shared.csproj" />
+        <Project Path="src/nApps.Futs.Domain/nApps.Futs.Domain.csproj" />
+        <Project Path="src/nApps.Futs.HttpApi.Client/nApps.Futs.HttpApi.Client.csproj" />
+        <Project Path="src/nApps.Futs.HttpApi/nApps.Futs.HttpApi.csproj" />
+        <Project Path="src/nApps.Futs.MongoDB/nApps.Futs.MongoDB.csproj" />
+        <Project Path="src/nApps.Futs.Web/nApps.Futs.Web.csproj" />
     </Folder>
     <Folder Name="/test/">
         <Project Path="test/nApps.Futs.Application.Tests/nApps.Futs.Application.Tests.csproj" />
-        <Project Path="test/nApps.Futs.Web.Tests/nApps.Futs.Web.Tests.csproj" />
-        <Project Path="test/nApps.Futs.TestBase/nApps.Futs.TestBase.csproj" />
         <Project Path="test/nApps.Futs.Domain.Tests/nApps.Futs.Domain.Tests.csproj" />
-        <Project Path="test/nApps.Futs.MongoDB.Tests/nApps.Futs.MongoDB.Tests.csproj" />
         <Project Path="test/nApps.Futs.HttpApi.Client.ConsoleTestApp/nApps.Futs.HttpApi.Client.ConsoleTestApp.csproj" />
+        <Project Path="test/nApps.Futs.MongoDB.Tests/nApps.Futs.MongoDB.Tests.csproj" />
+        <Project Path="test/nApps.Futs.TestBase/nApps.Futs.TestBase.csproj" />
+        <Project Path="test/nApps.Futs.Web.Tests/nApps.Futs.Web.Tests.csproj" />
     </Folder>
 </Solution>

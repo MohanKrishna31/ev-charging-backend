@@ -6,6 +6,7 @@ using nApps.Futs.Authors;
 using nApps.Futs.Books;
 using nApps.Futs.Chargers;
 using nApps.Futs.Stations;
+using nApps.Futs.Sessions;
 
 namespace nApps.Futs.MongoDB;
 
@@ -24,6 +25,8 @@ public class FutsMongoDbContext : AbpMongoDbContext
     public IMongoCollection<Station> Stations => Collection<Station>();
 
     public IMongoCollection<Charger> Chargers => Collection<Charger>();
+
+    public IMongoCollection<ChargingSession> ChargingSessions => Collection<ChargingSession>();
 
     protected override void CreateModel(IMongoModelBuilder modelBuilder)
     {
