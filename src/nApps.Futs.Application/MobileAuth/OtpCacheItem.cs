@@ -17,5 +17,4 @@ public class OtpCacheItem
 
     public int ResendCount { get; set; }
 
-    public bool Verified { get; set; }
 }

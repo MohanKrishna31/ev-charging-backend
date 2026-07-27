@@ -1,6 +1,7 @@
 ﻿using Microsoft.Extensions.Caching.Distributed;
 using Microsoft.Extensions.Options;
 using System;
+using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 using Volo.Abp;
 using Volo.Abp.Caching;
@@ -28,7 +29,10 @@ public class OtpManager : IOtpManager, ITransientDependency
     {
         if (string.IsNullOrWhiteSpace(mobileNumber))
         {
-            throw new BusinessException("Mobile number is required.");
+            throw new BusinessException(FutsDomainErrorCodes.MobileNumberRequired);
+        }
+        if (!IsValidIndianMobile(mobileNumber)) {
+            throw new BusinessException(FutsDomainErrorCodes.ValidNumber);
         }
 
         var cacheKey = GetCacheKey(mobileNumber);
@@ -55,7 +59,6 @@ public class OtpManager : IOtpManager, ITransientDependency
             LastSentAt = _clock.Now,
             Attempts = 0,
             ResendCount = existingOtp?.ResendCount + 1 ?? 1,
-            Verified = false
         };
 
         await _cache.SetAsync(cacheKey, cacheItem,
@@ -68,23 +71,64 @@ public class OtpManager : IOtpManager, ITransientDependency
         return otp;
     }
 
-    public Task<bool> ValidateAsync(string mobileNumber, string otp)
+    public async Task ValidateAsync(string mobileNumber, string otp)
     {
-        throw new NotImplementedException();
-    }
+        if (string.IsNullOrWhiteSpace(mobileNumber))
+        {
+            throw new BusinessException(FutsDomainErrorCodes.OtpNotFound);
+        }
 
-    public Task InvalidateAsync(string mobileNumber)
-    {
-        throw new NotImplementedException();
-    }
+        if (string.IsNullOrWhiteSpace(otp))
+        {
+            throw new BusinessException(FutsDomainErrorCodes.InvalidOtp);
+        }
 
-    public Task ResendAsync(string mobileNumber)
-    {
-        throw new NotImplementedException();
+        var cacheKey = GetCacheKey(mobileNumber);
+
+        var cacheItem = await _cache.GetAsync(cacheKey);
+
+        if (cacheItem == null)
+        {
+            throw new BusinessException(FutsDomainErrorCodes.OtpNotFound);
+        }
+
+        if (cacheItem.ExpireAt <= _clock.Now)
+        {
+            await _cache.RemoveAsync(cacheKey);
+
+            throw new BusinessException(FutsDomainErrorCodes.OtpExpired);
+        }
+
+        if (cacheItem.Attempts >= _options.MaxAttempts)
+        {
+            await _cache.RemoveAsync(cacheKey);
+
+            throw new BusinessException(FutsDomainErrorCodes.OtpAttemptsExceeded);
+        }
+
+        if (!string.Equals(cacheItem.Otp, otp, StringComparison.Ordinal))
+        {
+            cacheItem.Attempts++;
+
+            await _cache.SetAsync(cacheKey,cacheItem,
+                new DistributedCacheEntryOptions
+                {
+                    AbsoluteExpirationRelativeToNow =cacheItem.ExpireAt - _clock.Now
+                });
+
+            throw new BusinessException(FutsDomainErrorCodes.InvalidOtp);
+        }
+
+        // OTP verified successfully
+        await _cache.RemoveAsync(cacheKey);
     }
 
     private static string GetCacheKey(string mobileNumber)
     {
         return $"{OtpConsts.CachePrefix}:{mobileNumber}";
+    }
+    private static bool IsValidIndianMobile(string mobile)
+    {
+        return Regex.IsMatch(mobile, @"^[6-9]\d{9}$");
     }
 }

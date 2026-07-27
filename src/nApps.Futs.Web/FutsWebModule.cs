@@ -1,5 +1,6 @@
-﻿using System.IO;
+﻿using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Builder;
+using Microsoft.AspNetCore.Extensions.DependencyInjection;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.HttpOverrides;
@@ -7,51 +8,55 @@ using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
-using nApps.Futs.MongoDB;
+using Microsoft.OpenApi;
 using nApps.Futs.Localization;
-using nApps.Futs.Web.Ocpp;
+using nApps.Futs.MongoDB;
 using nApps.Futs.MultiTenancy;
 using nApps.Futs.Permissions;
-using nApps.Futs.Web.Menus;
 using nApps.Futs.Web.HealthChecks;
-using Microsoft.OpenApi;
+using nApps.Futs.Web.Menus;
+using nApps.Futs.Web.Ocpp;
+using nApps.Futs.Web.OpenIddict;
+using nApps.Futs.OpenIddict;
+using OpenIddict.Server.AspNetCore;
+using OpenIddict.Validation.AspNetCore;
+using System;
+using System.IO;
+using System.Security.Cryptography.X509Certificates;
+using System.Threading.Tasks;
 using Volo.Abp;
-using Volo.Abp.Studio;
+using Volo.Abp.Account.Web;
 using Volo.Abp.AspNetCore.Mvc;
 using Volo.Abp.AspNetCore.Mvc.Localization;
 using Volo.Abp.AspNetCore.Mvc.UI;
 using Volo.Abp.AspNetCore.Mvc.UI.Bootstrap;
-using Volo.Abp.AspNetCore.Mvc.UI.Theme.Shared;
+using Volo.Abp.AspNetCore.Mvc.UI.Bundling;
 using Volo.Abp.AspNetCore.Mvc.UI.Theme.LeptonXLite;
 using Volo.Abp.AspNetCore.Mvc.UI.Theme.LeptonXLite.Bundling;
-using Volo.Abp.Autofac;
-using Volo.Abp.Mapperly;
-using Volo.Abp.Modularity;
-using Volo.Abp.PermissionManagement;
-using Volo.Abp.PermissionManagement.Web;
-using Volo.Abp.UI.Navigation.Urls;
-using Volo.Abp.UI;
-using Volo.Abp.UI.Navigation;
-using Volo.Abp.VirtualFileSystem;
-using Volo.Abp.Identity.Web;
-using Volo.Abp.FeatureManagement;
-using OpenIddict.Server.AspNetCore;
-using OpenIddict.Validation.AspNetCore;
-using Volo.Abp.TenantManagement.Web;
-using System;
-using System.Security.Cryptography.X509Certificates;
-using Microsoft.AspNetCore.Authentication;
-using Microsoft.AspNetCore.Extensions.DependencyInjection;
-using Volo.Abp.Account.Web;
-using Volo.Abp.AspNetCore.Mvc.UI.Bundling;
+using Volo.Abp.AspNetCore.Mvc.UI.Theme.Shared;
 using Volo.Abp.AspNetCore.Mvc.UI.Theme.Shared.Toolbars;
 using Volo.Abp.AspNetCore.Serilog;
+using Volo.Abp.Autofac;
+using Volo.Abp.FeatureManagement;
 using Volo.Abp.Identity;
-using Volo.Abp.Swashbuckle;
+using Volo.Abp.Identity.Web;
+using Volo.Abp.Mapperly;
+using Volo.Abp.Modularity;
 using Volo.Abp.OpenIddict;
+using Volo.Abp.OpenIddict.ExtensionGrantTypes;
+using Volo.Abp.PermissionManagement;
+using Volo.Abp.PermissionManagement.Web;
 using Volo.Abp.Security.Claims;
 using Volo.Abp.SettingManagement.Web;
+using Volo.Abp.Studio;
 using Volo.Abp.Studio.Client.AspNetCore;
+using Volo.Abp.Swashbuckle;
+using Volo.Abp.TenantManagement.Web;
+using Volo.Abp.UI;
+using Volo.Abp.UI.Navigation;
+using Volo.Abp.UI.Navigation.Urls;
+using Volo.Abp.VirtualFileSystem;
+using nApps.Futs.Hubs;
 
 namespace nApps.Futs.Web;
 
@@ -96,6 +101,11 @@ public class FutsWebModule : AbpModule
                 options.UseLocalServer();
                 options.UseAspNetCore();
             });
+
+            builder.AddServer(server =>
+            {
+                server.AllowCustomFlow(OtpGrantConstants.GrantType);
+            });
         });
 
         if (!hostingEnvironment.IsDevelopment())
@@ -130,7 +140,7 @@ public class FutsWebModule : AbpModule
             {
                 options.DisableTransportSecurityRequirement = true;
             });
-            
+
             Configure<ForwardedHeadersOptions>(options =>
             {
                 options.ForwardedHeaders = ForwardedHeaders.XForwardedProto;
@@ -138,7 +148,10 @@ public class FutsWebModule : AbpModule
                 options.KnownProxies.Clear();
             });
         }
-
+        Configure<AbpOpenIddictExtensionGrantsOptions>(options =>
+        {
+            options.Grants.Add(OtpGrantConstants.GrantType, new OtpTokenExtensionGrant());
+        });
         if (hostingEnvironment.IsDevelopment())
         {
             context.Services.AddRazorPages()
@@ -162,7 +175,7 @@ public class FutsWebModule : AbpModule
         {
             options.IsDynamicPermissionStoreEnabled = true;
         });
-        
+
         Configure<RazorPagesOptions>(options =>
         {
             options.Conventions.AuthorizePage("/Books/Index", FutsPermissions.Books.Default);
@@ -180,7 +193,6 @@ public class FutsWebModule : AbpModule
             options.Conventions.AuthorizePage("/Sessions/EditModal", FutsPermissions.Sessions.Edit);
         });
     }
-
 
     private void ConfigureHealthChecks(ServiceConfigurationContext context)
     {
@@ -239,6 +251,8 @@ public class FutsWebModule : AbpModule
         {
             options.IsDynamicClaimsEnabled = true;
         });
+
+        // Removed the invalid OpenIddictValidationAspNetCoreOptions block here.
     }
 
     private void ConfigureVirtualFileSystem(IWebHostEnvironment hostingEnvironment)
@@ -315,6 +329,9 @@ public class FutsWebModule : AbpModule
         app.UseCorrelationId();
         app.UseRouting();
         app.UseWebSockets();
+
+        // This middleware intercepts requests and moves the access token from the query 
+        // to the Authorization header before OpenIddict validation runs.
         app.Use(next => async context =>
         {
             if (context.Request.Path.StartsWithSegments("/ocpp"))
@@ -323,8 +340,19 @@ public class FutsWebModule : AbpModule
                 await handler.HandleAsync(context);
                 return;
             }
+
+            if (context.Request.Path.StartsWithSegments("/signalr/notifications"))
+            {
+                var accessToken = context.Request.Query["access_token"];
+                if (!string.IsNullOrWhiteSpace(accessToken))
+                {
+                    context.Request.Headers["Authorization"] = $"Bearer {accessToken}";
+                }
+            }
+
             await next(context);
         });
+
         app.MapAbpStaticAssets();
         app.UseAbpStudioLink();
         app.UseAbpSecurityHeaders();
@@ -347,5 +375,9 @@ public class FutsWebModule : AbpModule
         app.UseAuditing();
         app.UseAbpSerilogEnrichers();
         app.UseConfiguredEndpoints();
+        app.UseConfiguredEndpoints(endpoints =>
+        {
+            endpoints.MapHub<NotificationHub>("/signalr/notifications");
+        });
     }
 }

@@ -3,6 +3,7 @@ using Volo.Abp.Mapperly;
 using nApps.Futs.Authors;
 using nApps.Futs.Books;
 using nApps.Futs.Chargers;
+using nApps.Futs.Customers;
 using nApps.Futs.Stations;
 using nApps.Futs.Sessions;
 
@@ -152,4 +153,22 @@ public partial class FutsCreateUpdateChargingSessionDtoToChargingSessionMapper :
     public override partial ChargingSession Map(CreateUpdateChargingSessionDto source);
     [MapperIgnoreTarget(nameof(ChargingSession.TenantId))]
     public override partial void Map(CreateUpdateChargingSessionDto source, ChargingSession destination);
+}
+
+// ======================== CUSTOMER MAPPERS ========================
+
+[Mapper(RequiredMappingStrategy = RequiredMappingStrategy.Target)]
+public partial class FutsCustomerToCustomerDtoMapper : MapperBase<Customer, CustomerDto>
+{
+    public override partial CustomerDto Map(Customer source);
+
+    public override partial void Map(Customer source, CustomerDto destination);
+}
+
+[Mapper(RequiredMappingStrategy = RequiredMappingStrategy.Target)]
+public partial class FutsCustomerToCustomerProfileDtoMapper : MapperBase<Customer, CustomerProfileDto>
+{
+    public override partial CustomerProfileDto Map(Customer source);
+
+    public override partial void Map(Customer source, CustomerProfileDto destination);
 }

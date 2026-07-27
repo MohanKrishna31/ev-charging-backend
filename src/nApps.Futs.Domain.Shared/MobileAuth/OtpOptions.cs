@@ -1,4 +1,6 @@
-﻿public class OtpOptions
+﻿namespace nApps.Futs.MobileAuth;
+
+public class OtpOptions
 {
     public int Length { get; set; } = 6;
 

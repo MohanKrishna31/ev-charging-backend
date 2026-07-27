@@ -8,6 +8,7 @@ using Volo.Abp.DependencyInjection;
 using Volo.Abp.OpenIddict;
 using Volo.Abp.OpenIddict.Applications;
 using Volo.Abp.OpenIddict.Scopes;
+using nApps.Futs;
 using Volo.Abp.Uow;
 
 namespace nApps.Futs.OpenIddict;
@@ -36,10 +37,10 @@ public class OpenIddictDataSeedContributor : OpenIddictDataSeedContributorBase, 
 
     private async Task CreateScopesAsync()
     {
-        await CreateScopesAsync(new OpenIddictScopeDescriptor 
+        await CreateScopesAsync(new OpenIddictScopeDescriptor
         {
-            Name = "Futs", 
-            DisplayName = "Futs API", 
+            Name = "Futs",
+            DisplayName = "Futs API",
             Resources = { "Futs" }
         });
     }
@@ -59,7 +60,7 @@ public class OpenIddictDataSeedContributor : OpenIddictDataSeedContributorBase, 
 
 
         // Console Test / Angular Client
-        
+
         var appClientId = configurationSection["Futs_App:ClientId"];
         if (!appClientId.IsNullOrWhiteSpace())
         {
@@ -76,6 +77,7 @@ public class OpenIddictDataSeedContributor : OpenIddictDataSeedContributorBase, 
                     OpenIddictConstants.GrantTypes.Password,
                     OpenIddictConstants.GrantTypes.ClientCredentials,
                     OpenIddictConstants.GrantTypes.RefreshToken,
+                    OtpGrantConstants.GrantType,
                     "LinkLogin",
                     "Impersonation"
                 },
@@ -87,8 +89,8 @@ public class OpenIddictDataSeedContributor : OpenIddictDataSeedContributorBase, 
             );
         }
 
-        
-        
+
+
 
 
 

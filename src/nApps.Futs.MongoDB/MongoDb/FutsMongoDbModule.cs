@@ -1,15 +1,16 @@
 using Microsoft.Extensions.DependencyInjection;
+using nApps.Futs.Customers;
 using Volo.Abp.AuditLogging.MongoDB;
 using Volo.Abp.BackgroundJobs.MongoDB;
+using Volo.Abp.BlobStoring.Database.MongoDB;
 using Volo.Abp.FeatureManagement.MongoDB;
 using Volo.Abp.Identity.MongoDB;
-using Volo.Abp.OpenIddict.MongoDB;
 using Volo.Abp.Modularity;
+using Volo.Abp.OpenIddict.MongoDB;
 using Volo.Abp.PermissionManagement.MongoDB;
 using Volo.Abp.SettingManagement.MongoDB;
-using Volo.Abp.BlobStoring.Database.MongoDB;
-using Volo.Abp.Uow;
 using Volo.Abp.TenantManagement.MongoDB;
+using Volo.Abp.Uow;
 
 namespace nApps.Futs.MongoDB;
 
@@ -33,7 +34,9 @@ public class FutsMongoDbModule : AbpModule
         {
             options.AddDefaultRepositories();
         });
-
+        // Ensure the domain-specific repository interface is explicitly registered
+        // so Autofac can resolve ICustomerRepository when constructing CustomerManager.
+        context.Services.AddTransient<ICustomerRepository, CustomerMongoDbRepository>();
         context.Services.AddAlwaysDisableUnitOfWorkTransaction();
         Configure<AbpUnitOfWorkDefaultOptions>(options =>
         {

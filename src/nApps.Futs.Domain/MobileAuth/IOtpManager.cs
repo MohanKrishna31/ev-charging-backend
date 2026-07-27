@@ -6,9 +6,6 @@ public interface IOtpManager
 {
     Task<string> GenerateAsync(string mobileNumber);
 
-    Task<bool> ValidateAsync(string mobileNumber, string otp);
+    Task ValidateAsync(string mobileNumber, string otp);
 
-    Task InvalidateAsync(string mobileNumber);
-
-    Task ResendAsync(string mobileNumber);
 }

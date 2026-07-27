@@ -1,9 +1,14 @@
-﻿using System.Threading.Tasks;
+﻿using Microsoft.AspNetCore.Authorization;
+using nApps.Futs.Customers;
+using System;
+using System.Threading.Tasks;
 using Volo.Abp.Application.Services;
+using Volo.Abp.Identity;
+using Volo.Abp.Users;
 
 namespace nApps.Futs.MobileAuth;
 
-public class MobileAuthAppService : ApplicationService,IMobileAuthAppService
+public class MobileAuthAppService : ApplicationService, IMobileAuthAppService
 {
     private readonly IOtpManager _otpManager;
 
@@ -11,6 +16,7 @@ public class MobileAuthAppService : ApplicationService,IMobileAuthAppService
     {
         _otpManager = otpManager;
     }
+
     public async Task<SendOtpResultDto> SendOtpAsync(SendOtpDto input)
     {
         var otp = await _otpManager.GenerateAsync(input.MobileNumber);
@@ -23,23 +29,22 @@ public class MobileAuthAppService : ApplicationService,IMobileAuthAppService
         };
     }
 
-    public Task<LoginResultDto> VerifyOtpAsync(VerifyOtpDto input)
-    {
-        throw new System.NotImplementedException();
-    }
-
-    public Task<LoginResultDto> RefreshAsync(RefreshTokenDto input)
-    {
-        throw new System.NotImplementedException();
-    }
-
+    [Authorize]
     public Task<AuthUserDto> GetMeAsync()
     {
-        throw new System.NotImplementedException();
+        return Task.FromResult(new AuthUserDto
+        {
+            Id = CurrentUser.GetId(),
+            UserName = CurrentUser.UserName ?? string.Empty,
+            MobileNumber = CurrentUser.PhoneNumber ?? string.Empty,
+            Roles = CurrentUser.Roles,
+            TenantId = CurrentUser.TenantId
+        });
     }
 
+    [Authorize]
     public Task LogoutAsync()
     {
-        throw new System.NotImplementedException();
+        return Task.CompletedTask;
     }
 }
